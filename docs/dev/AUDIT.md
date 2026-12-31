@@ -18,7 +18,7 @@ copies of the user's data and the fake client. One figure comes from a Windows r
 | 6 | Low | Pages in the "Sources" window can start a download or ask for permissions. | Read | Fixed in code, to try on Windows |
 | 7 | Low | First launch without internet: "Loading game data…" stays, with no explanation. | Seen | Fixed: the welcome screen says the download failed and is tried again every minute |
 | 8 | Low | Pack import accepts JavaScript built-in names (`constructor`) as a rule kind or condition. The import fails or stores an invalid rule; no code runs. | Read | Fixed: own names only, tag codes cut at 8 characters |
-| 9 | Low | `SECURITY.md` sends reports to a private repository, and overstates the journal masking and the pack limits. | Read | Claims corrected. Contact chosen: the public GitHub repository, opened in phase 15 |
+| 9 | Low | `SECURITY.md` sends reports to a private repository, and overstates the journal masking and the pack limits. | Read | Claims corrected. The contact is the public GitHub repository |
 | 10 | Low | npm audit: 2 moderate, development tools only. | Seen | Fixed: `npm audit` finds nothing |
 
 Hardening ideas: no build cache for release tags, pinned Rust version, tag equal to the package

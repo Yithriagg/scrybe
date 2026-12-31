@@ -98,7 +98,7 @@ Decisions made with the user, taken from [CLAUDE.md](../CLAUDE.md) ("Decisions a
 - **Applied in**: [PLAN.md](PLAN.md) phase 13, [dev/RIOT-REGISTRATION.md](dev/RIOT-REGISTRATION.md).
 
 ## Public repository for the code, docs and issues
-- **When / what**: December 2026, for phase 15. The code becomes public, readable by everyone, with issues open, under a free license (MIT proposed): reuse and forks are welcome. It starts from a new history, without the user's data or the Yorick guide by Kampsycho. Its link is the support contact in the Store.
+- **When / what**: December 2026, for phase 15. The code becomes public, readable by everyone, with issues open, under the MIT license: reuse and forks are welcome. It starts from a new history, without the user's data or the Yorick guide by Kampsycho. Its link is the support contact in the Store.
 - **Why**: people can check the code and report problems in one place, and no personal address is published. A new history, because the current one keeps the removed files and an email address.
 - **Applied in**: [PLAN.md](PLAN.md) phase 15, [SECURITY.md](SECURITY.md).
 

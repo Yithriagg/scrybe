@@ -1,6 +1,6 @@
 [package]
 name = "lol_helper"
-version = "0.1.0"
+version = "0.9.0"
 license = "MIT"
 description = "Personal League of Legends draft companion"
 edition = "2021"

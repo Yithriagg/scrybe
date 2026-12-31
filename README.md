@@ -2,7 +2,7 @@
 
 **Scrybe, your draft coach.** A personal Windows desktop companion for League of Legends (EUW). During champion select it reads the live draft from the local League client, applies **your own hand-written rules** (not internet stats) and recommends a champion from your pool, summoner spells, a rune page, an item build, situational items and game-plan tips. One button pushes the rune page, item set and spells into the client. U.GG, OP.GG, Lolalytics and OneTricks pages for the current matchup open side by side in a separate window; the app never reads them.
 
-Built with Tauri 2 (Rust) and Svelte 5 + TypeScript. Interface in French and English. The repository's working name is `lol_helper`.
+Built with Tauri 2 (Rust) and Svelte 5 + TypeScript. Interface in French and English. In the code, `lol_helper` is the project's earlier working name.
 
 ## Status
 

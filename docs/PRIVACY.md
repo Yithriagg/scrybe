@@ -21,6 +21,6 @@ Uninstalling the app deletes all of it.
 Nothing else is sent.
 
 ## Questions
-Open an issue on the project's GitHub page. Issues are public: do not put personal information in them.
+[Open an issue](https://github.com/Yithriagg/scrybe/issues) on the project's GitHub page. Issues are public: do not put personal information in them.
 
 Scrybe isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.

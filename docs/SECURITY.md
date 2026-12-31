@@ -152,7 +152,7 @@ The export copies the previous and current journal to the downloads folder with 
 
 ## Reporting a problem
 
-The code moves to a public GitHub repository in phase 15, before anyone else installs the app. Security problems are reported there through its private form ("Security" tab, "Report a vulnerability"), never as a public issue. Its address goes here and in the Store listing as the support contact. For ordinary bugs, attach the exported journal (names and PUUIDs are masked).
+Security problems: use the [private form](https://github.com/Yithriagg/scrybe/security/advisories/new) (Security tab, "Report a vulnerability"), never a public issue. Everything else: [open an issue](https://github.com/Yithriagg/scrybe/issues). For ordinary bugs, attach the exported journal (names and PUUIDs are masked).
 
 ## Known limitations
 

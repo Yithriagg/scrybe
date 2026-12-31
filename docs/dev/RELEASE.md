@@ -4,13 +4,13 @@ Scrybe will be distributed through the **Microsoft Store** (decided with the use
 
 ## Branches
 
-**Today.** `develop` is where all work happens. `main` (and `origin/main`) still holds only the first commit. No tags yet.
+**Today.** `develop` is where all work happens. `main` holds the releases; the first one is `v0.9.0`, for the restricted Store test.
 
 `main` receives releases only. Store builds are made only from **tagged commits on `main`**. Work continues on `develop` and is merged into `main` for a release.
 
 ## Version number
 
-**Today.** `0.1.0`, in two places:
+**Today.** `0.9.0`, in two places:
 
 - `package.json`, `"version"`. `src-tauri/tauri.conf.json` reads it from there (`"version": "../package.json"`), so the app and its bundle use it.
 - `src-tauri/Cargo.toml`, `version` under `[package]`. The Rust side prints it in the journal (`env!("CARGO_PKG_VERSION")`).

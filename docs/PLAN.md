@@ -198,6 +198,7 @@ Decided with the user, December 2026: look at security, performance and robustne
     - Commits use GitHub's noreply address. `CLAUDE.md` and the docs are read again for personal details.
     - A free license (the user agrees to reuse and forks; MIT proposed), privacy policy written, issue templates, private vulnerability reports turned on, workflows from outside contributors run only after approval, the Store identity variables set again.
     - Its link is the support contact of the Store listing (Partner Center, submission, Properties, Support info).
+    - Done on 31 December 2026: https://github.com/Yithriagg/scrybe. The private archive is `Yithriagg/lol_helper`; nothing is pushed there any more.
   - To decide: a second public repository with ready-made packs. A guide written by someone else goes there only with its author's permission.
   - The guide import documentation inside the app (Aide tab: how to, one button that copies the request, format and example for the AI, example to save). Done.
 - Publish with restricted visibility (private audience or hidden listing; check what Partner Center offers), first for the user only.

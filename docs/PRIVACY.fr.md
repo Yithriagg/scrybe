@@ -21,6 +21,6 @@ Désinstaller l'application efface tout cela.
 Rien d'autre n'est envoyé.
 
 ## Questions
-Ouvre une issue sur la page GitHub du projet. Les issues sont publiques : n'y mets pas d'informations personnelles.
+[Ouvre une issue](https://github.com/Yithriagg/scrybe/issues) sur la page GitHub du projet. Les issues sont publiques : n'y mets pas d'informations personnelles.
 
 Scrybe n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participant officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques commerciales ou déposées de Riot Games, Inc.
