@@ -6,18 +6,22 @@ someone's own rules; they stay out of the repository.
 
 ## Submission
 
+`0.9.0` was sent for certification by the user on 31 December 2026.
+
 | Page | Field | Value |
 |---|---|---|
 | Pricing and availability | Price | Free |
-| | Visibility | Restricted for phase 15: private audience, or available only with the direct link |
+| | Visibility | Public audience, not discoverable, direct link only (chosen by the user: no list of Microsoft accounts to keep). Discoverable in phase 17 |
 | | Markets | France first, or all |
 | Properties | Category | Utilities & tools |
-| | Does the app access, collect or transmit personal information? | It collects and transmits nothing; it reads a local id to write item sets. Give the policy address in any case |
+| | Does the app access, collect or transmit personal information? | Yes, as Partner Center presets it: it reads a local id and the draft, and transmits nothing |
 | | Privacy policy | `https://github.com/Yithriagg/scrybe/blob/main/docs/PRIVACY.md` |
 | | Website | `https://github.com/Yithriagg/scrybe` |
 | | Support contact | `https://github.com/Yithriagg/scrybe/issues` |
-| Age ratings | Questionnaire | Utility: no violence, no purchases, no chat, no location, no shared content. It opens third-party websites on a click |
-| Packages | File | The unsigned `.msix` built from the tag |
+| | Product declarations | Not tested for accessibility guidelines, no OneDrive backup (the privacy policy says data stays on the PC), clips allowed, other drives allowed, no pen input, no generative AI |
+| | Minimum and recommended hardware, address and phone | Empty |
+| Age ratings | Questionnaire | "All other app types": no violence, no purchases, no chat, no location, no shared content. It opens four third-party websites on a click |
+| Packages | File, device families | The unsigned `.msix` built from the tag, Windows Desktop only |
 | Submission options | Restricted capability `runFullTrust` | Text below |
 | | Notes for certification | Text below |
 

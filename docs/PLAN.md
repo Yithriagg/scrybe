@@ -201,9 +201,9 @@ Decided with the user, December 2026: look at security, performance and robustne
     - Done on 31 December 2026: https://github.com/Yithriagg/scrybe. The private archive is `Yithriagg/lol_helper`; nothing is pushed there any more.
   - To decide: a second public repository with ready-made packs. A guide written by someone else goes there only with its author's permission.
   - The guide import documentation inside the app (Aide tab: how to, one button that copies the request, format and example for the AI, example to save). Done.
-- Publish with restricted visibility (private audience or hidden listing; check what Partner Center offers), first for the user only.
+- Publish with restricted visibility: a public audience, but the app cannot be found, only opened with its direct link (chosen by the user). `0.9.0` sent for certification on 31 December 2026. The user tries it first.
 - Short test checklist on the user's PC, Smart App Control on: installs from the Store without warning, Smart App Control lets it run, connection to the client, a full draft, push to client, sources window, patch check, data kept after an update.
-- Then a few friends in the private audience, with the starter pack, once the Riot registration of phase 13 allows it. Collect feedback through the exported journal.
+- Then a few friends, with the direct link, with the starter pack, once the Riot registration of phase 13 allows it. Collect feedback through the exported journal.
 
 ✅ **Done when**: the user and the test players install and update the app from the Store with Smart App Control on, and nothing breaks.
 
