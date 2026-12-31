@@ -9,6 +9,7 @@ For people who build, test or change Scrybe. Start with the project [README](../
 | [TESTING.md](TESTING.md) | Commands, test suites, guard tests, fixtures, the fake client, headless runs, test profiles, the demo draft. |
 | [CONVENTIONS.md](CONVENTIONS.md) | Languages, i18n how-to, formatting, Svelte style, LCU and client safety rules, commits, dependencies. |
 | [EXTENDING.md](EXTENDING.md) | Step by step: add a rule condition, a rule kind, a screen, an LCU endpoint. |
+| [STORE.md](STORE.md) | The Microsoft Store listing: fields, texts in both languages, notes for certification. |
 | [RELEASE.md](RELEASE.md) | Branches, versioning, and the planned Store release process (phases 13 to 17). |
 
 Related references, kept in sync with the code:
