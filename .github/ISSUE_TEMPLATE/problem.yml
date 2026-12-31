@@ -1,0 +1,26 @@
+name: Problème / Problem
+description: Quelque chose ne marche pas. / Something does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Les issues sont publiques : pas d'informations personnelles. Pour un problème de sécurité, utilise plutôt l'onglet Security.
+        Issues are public: no personal information. For a security problem, use the Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: Que s'est-il passé, et à quoi t'attendais-tu ? / What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version (Paramètres → À propos / Settings → About)
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Journal / Log
+      description: Onglet Aide → Exporter le journal, puis glisse le fichier ici. Noms et identifiants y sont masqués. / Help tab → export the log, then drop the file here. Names and ids are masked in it.

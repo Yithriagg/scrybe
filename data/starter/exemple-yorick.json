@@ -1,0 +1,767 @@
+{
+  "format": "lol-helper-pack",
+  "version": 1,
+  "id": "exemple-yorick",
+  "title": "Exemple : Yorick",
+  "author": "Scrybe",
+  "description": "Règles d’exemple pour voir comment en écrire. Modifie-les ou supprime-les librement.",
+  "patch": "16.24.1",
+  "language": "fr",
+  "tags": [
+    {
+      "code": "AD",
+      "label": "AD",
+      "group": "Dégâts"
+    },
+    {
+      "code": "TK",
+      "label": "Tank",
+      "group": "Classe"
+    },
+    {
+      "code": "BR",
+      "label": "Bruiser",
+      "group": "Classe"
+    },
+    {
+      "code": "JG",
+      "label": "Juggernaut",
+      "group": "Classe"
+    },
+    {
+      "code": "AS",
+      "label": "Assassin",
+      "group": "Classe"
+    },
+    {
+      "code": "FL",
+      "label": "Frontline",
+      "group": "Rôle"
+    },
+    {
+      "code": "EG",
+      "label": "Engage",
+      "group": "Rôle"
+    },
+    {
+      "code": "SP",
+      "label": "Split-push",
+      "group": "Rôle"
+    },
+    {
+      "code": "RG",
+      "label": "Distance",
+      "group": "Profil"
+    },
+    {
+      "code": "MB",
+      "label": "Mobile",
+      "group": "Profil"
+    }
+  ],
+  "champions": {
+    "Yorick": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "SP"
+      ]
+    }
+  },
+  "runePages": [
+    {
+      "id": "yo_r_antipoke",
+      "champion": "Yorick",
+      "name": "Poigne – anti-poke",
+      "primaryTree": 8400,
+      "keystone": 8437,
+      "primaryRunes": [
+        8446,
+        8444,
+        8242
+      ],
+      "secondaryTree": 8000,
+      "secondaryRunes": [
+        9111,
+        9103
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Contre un top à distance qui te harcèle : Second souffle pour tenir la lane, Démolition pour rattraper le retard en tours.\nPlan : farm au Q sous ta tour, ne cours pas après lui, attends le jungler. Ton W l'enferme parfaitement pour un gank.\nPic : niveau 6 et premier item, là tu peux enfin le forcer hors de lane avec la Demoiselle."
+    },
+    {
+      "id": "yo_r_comet",
+      "champion": "Yorick",
+      "name": "Comète – poke / létalité",
+      "primaryTree": 8200,
+      "keystone": 8229,
+      "primaryRunes": [
+        8226,
+        8210,
+        8237
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8446,
+        8473
+      ],
+      "shards": [
+        5008,
+        5008,
+        5011
+      ],
+      "description": "Poke au E en lane et split-push rapide. Fragile : à éviter si l'adversaire peut t'engager facilement."
+    },
+    {
+      "id": "yo_r_conq",
+      "champion": "Yorick",
+      "name": "Conquérant – duel",
+      "primaryTree": 8000,
+      "keystone": 8010,
+      "primaryRunes": [
+        9111,
+        9103,
+        8299
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8446,
+        8473
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Pour les lanes de trades longs et les 1v1 contre des juggernauts. Plus fort en duel une fois l'objet clé acheté, un peu moins sûr en lane."
+    },
+    {
+      "id": "yo_r_conqtank",
+      "champion": "Yorick",
+      "name": "Conquérant – anti-tank",
+      "primaryTree": 8000,
+      "keystone": 8010,
+      "primaryRunes": [
+        8009,
+        9103,
+        8017
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8446,
+        8473
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Contre un tank qui ne te menace pas vraiment en lane : Conquérant se stacke vite sur les longs échanges et Abattage aide à percer les gros PV.\nPlan : pousse, prends les plaques, et force-le à défendre pendant que tu restes devant en farm."
+    },
+    {
+      "id": "yo_r_grasp",
+      "champion": "Yorick",
+      "name": "Poigne – défaut",
+      "primaryTree": 8400,
+      "keystone": 8437,
+      "primaryRunes": [
+        8446,
+        8473,
+        8451
+      ],
+      "secondaryTree": 8000,
+      "secondaryRunes": [
+        9111,
+        9103
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Page la plus sûre : sustain et résistance en lane, Démolition pour le split. À prendre quand tu n'es pas sûr du matchup.\nContre du poke, remplace Plaque d'os par Second souffle."
+    }
+  ],
+  "builds": [
+    {
+      "id": "yo_b_antiad",
+      "champion": "Yorick",
+      "name": "Bruiser anti-AD",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "6333",
+        "3143"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3053",
+        "3075"
+      ],
+      "description": "Compo majoritairement AD : armure tôt pour survivre en split et en teamfight.\nThornmail si les AD ont beaucoup de soins."
+    },
+    {
+      "id": "yo_b_antiap",
+      "champion": "Yorick",
+      "name": "Bruiser anti-AP",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3156",
+        "3065"
+      ],
+      "boots": [
+        "3111"
+      ],
+      "situational": [
+        "4401",
+        "2504"
+      ],
+      "description": "Compo majoritairement AP : Maw te protège des burst, Spirit Visage booste tes soins de Q."
+    },
+    {
+      "id": "yo_b_antiassa",
+      "champion": "Yorick",
+      "name": "Bruiser anti-assassins",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3053",
+        "6333"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3026",
+        "3143"
+      ],
+      "description": "Deux assassins ou plus vont venir te chercher en split. Sterak et Death's Dance tôt pour survivre au burst et laisser tes goules les punir.\nPlan : vision avant de pousser, et tu recules dès qu'un assassin disparaît de la carte."
+    },
+    {
+      "id": "yo_b_antitank",
+      "champion": "Yorick",
+      "name": "Bruiser anti-tank",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3071",
+        "3181"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "6694",
+        "3053"
+      ],
+      "description": "Plusieurs tanks en face : Black Cleaver réduit leur armure pour toi et ton équipe.\nPlan : tu ne gagneras pas un 5v5 contre leur frontline, donc tu split et tu forces deux joueurs à venir te répondre."
+    },
+    {
+      "id": "yo_b_bruiser",
+      "champion": "Yorick",
+      "name": "Bruiser Trinity",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3161",
+        "3181"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3053",
+        "6333",
+        "3065"
+      ],
+      "description": "Build par défaut : bon en duel et en split, assez solide pour les teamfights.\nBottes : Plated Steelcaps par défaut, Mercury's si beaucoup d'AP ou de CC."
+    },
+    {
+      "id": "yo_b_leth",
+      "champion": "Yorick",
+      "name": "Létalité split",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1036",
+        "2003"
+      ],
+      "core": [
+        "6698",
+        "Bastionbreaker",
+        "6694"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3814",
+        "3026"
+      ],
+      "description": "Split-push maximal contre une compo molle sans engage. Tu évites les fights à 5 et tu forces les tours."
+    },
+    {
+      "id": "yo_b_tank",
+      "champion": "Yorick",
+      "name": "Tank frontline",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1054",
+        "2003"
+      ],
+      "core": [
+        "6662",
+        "3068",
+        "3075"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "4401",
+        "6665",
+        "3143",
+        "2504"
+      ],
+      "description": "Quand ton équipe n'a personne pour encaisser : tu deviens la frontline, ton W et tes goules découpent les teamfights.\nRemplace Thornmail par Force of Nature si les dégâts sont surtout AP, et Plated Steelcaps par Mercury's."
+    }
+  ],
+  "rules": [
+    {
+      "id": "pk_yo1",
+      "champion": "Yorick",
+      "name": "Yorick contre un top à distance",
+      "kind": "pick",
+      "priority": 1,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "bonus": -2,
+      "text": "Matchup à distance : Yorick se fait poker"
+    },
+    {
+      "id": "pk_yo2",
+      "champion": "Yorick",
+      "name": "Yorick contre un duelliste",
+      "kind": "pick",
+      "priority": 1,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Fiora",
+            "Camille",
+            "Jax",
+            "Riven",
+            "Irelia",
+            "Gwen"
+          ]
+        }
+      ],
+      "bonus": -1,
+      "text": "Duelliste qui tue tes goules vite"
+    },
+    {
+      "id": "yo_1",
+      "champion": "Yorick",
+      "name": "Runes par défaut",
+      "kind": "runes",
+      "priority": 1,
+      "when": [],
+      "runePage": "yo_r_grasp"
+    },
+    {
+      "id": "yo_10",
+      "champion": "Yorick",
+      "name": "Adversaire tank",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "TK"
+        }
+      ],
+      "runePage": "yo_r_conqtank",
+      "text": "Tank en face : lane calme, Conquérant pour gagner les échanges longs."
+    },
+    {
+      "id": "yo_11",
+      "champion": "Yorick",
+      "name": "Plusieurs tanks en face",
+      "kind": "build",
+      "priority": 4,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "TK",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "build": "yo_b_antitank",
+      "text": "Au moins deux tanks : de la pénétration d'armure."
+    },
+    {
+      "id": "yo_12",
+      "champion": "Yorick",
+      "name": "Compo très AD",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyDamage",
+          "op": ">=",
+          "percent": 65,
+          "damage": "AD"
+        }
+      ],
+      "build": "yo_b_antiad",
+      "text": "Au moins 65 % de dégâts AD en face."
+    },
+    {
+      "id": "yo_13",
+      "champion": "Yorick",
+      "name": "Compo très AP",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyDamage",
+          "op": ">=",
+          "percent": 60,
+          "damage": "AP"
+        }
+      ],
+      "build": "yo_b_antiap",
+      "text": "Au moins 60 % de dégâts AP en face."
+    },
+    {
+      "id": "yo_14",
+      "champion": "Yorick",
+      "name": "Plusieurs assassins",
+      "kind": "build",
+      "priority": 4,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "AS",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "build": "yo_b_antiassa",
+      "text": "Deux assassins ou plus : survivre au burst avant tout."
+    },
+    {
+      "id": "yo_15",
+      "champion": "Yorick",
+      "name": "Duellistes",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Fiora",
+            "Camille",
+            "Jax",
+            "Riven",
+            "Irelia",
+            "Gwen"
+          ]
+        }
+      ],
+      "text": "Ils tuent tes goules vite et te battent en 1v1. Pas d'all-in sans ta Demoiselle (R). Farm, et split du côté opposé quand ils groupent."
+    },
+    {
+      "id": "yo_16",
+      "champion": "Yorick",
+      "name": "Contre un top à distance",
+      "kind": "item",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "text": "Départ Doran's Shield à la place de Doran's Blade."
+    },
+    {
+      "id": "yo_17",
+      "champion": "Yorick",
+      "name": "Gank sur top à distance",
+      "kind": "tip",
+      "priority": 3,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "text": "Farm au Q sous ta tour et ping ton jungler : ton W l'enferme pour un gank presque garanti."
+    },
+    {
+      "id": "yo_18",
+      "champion": "Yorick",
+      "name": "Contre Mordekaiser",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Mordekaiser"
+          ]
+        }
+      ],
+      "text": "Son R t'emmène seul dans son royaume, sans tes goules ni la Demoiselle. Ne t'engage pas quand il a son R."
+    },
+    {
+      "id": "yo_19",
+      "champion": "Yorick",
+      "name": "Contre Tryndamere",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Tryndamere"
+          ]
+        }
+      ],
+      "text": "Pendant son R il ne peut pas mourir : recule ou laisse-le taper tes goules, puis reviens quand l'ult se termine."
+    },
+    {
+      "id": "yo_2",
+      "champion": "Yorick",
+      "name": "Duel contre juggernaut",
+      "kind": "runes",
+      "priority": 5,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "JG"
+        }
+      ],
+      "runePage": "yo_r_conq",
+      "text": "Lane de trades longs : Conquérant pour tenir le duel."
+    },
+    {
+      "id": "yo_20",
+      "champion": "Yorick",
+      "name": "Contre Nasus",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Nasus"
+          ]
+        }
+      ],
+      "text": "Il veut farmer tranquille pour stacker son Q. Pousse fort, prends les plaques tôt et force-le à défendre sous tour."
+    },
+    {
+      "id": "yo_21",
+      "champion": "Yorick",
+      "name": "Beaucoup d'engage en face",
+      "kind": "tip",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "EG",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "text": "Ils peuvent forcer un 4v5 pendant que tu split. Garde ta TP, et split du côté opposé à l'objectif qu'ils menacent."
+    },
+    {
+      "id": "yo_22",
+      "champion": "Yorick",
+      "name": "Assassins : vision",
+      "kind": "tip",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "AS",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "text": "Pose de la vision avant de pousser et recule dès qu'un assassin disparaît de la carte."
+    },
+    {
+      "id": "yo_23",
+      "champion": "Yorick",
+      "name": "Notre équipe a de l'engage",
+      "kind": "tip",
+      "priority": 2,
+      "when": [
+        {
+          "type": "allyCount",
+          "tag": "EG",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "text": "Ton équipe peut lancer les fights : envoie la Demoiselle avec la vague de l'autre côté et rejoins avec la TP au bon moment."
+    },
+    {
+      "id": "yo_3",
+      "champion": "Yorick",
+      "name": "Lane de poke possible",
+      "kind": "runes",
+      "priority": 3,
+      "when": [
+        {
+          "type": "opponentNotTag",
+          "tag": "RG"
+        },
+        {
+          "type": "opponentNotTag",
+          "tag": "MB"
+        },
+        {
+          "type": "opponentTag",
+          "tag": "SP"
+        }
+      ],
+      "runePage": "yo_r_comet",
+      "text": "Adversaire au corps à corps, peu mobile et qui veut split : tu peux le poker au E."
+    },
+    {
+      "id": "yo_4",
+      "champion": "Yorick",
+      "name": "Build par défaut",
+      "kind": "build",
+      "priority": 1,
+      "when": [],
+      "build": "yo_b_bruiser"
+    },
+    {
+      "id": "yo_5",
+      "champion": "Yorick",
+      "name": "Personne ne frontline chez nous",
+      "kind": "build",
+      "priority": 5,
+      "when": [
+        {
+          "type": "allyCount",
+          "tag": "FL",
+          "op": "<=",
+          "count": 0
+        }
+      ],
+      "build": "yo_b_tank",
+      "text": "Aucun allié frontline : c'est toi qui encaisses."
+    },
+    {
+      "id": "yo_6",
+      "champion": "Yorick",
+      "name": "Compo molle sans engage",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "FL",
+          "op": "<=",
+          "count": 1
+        },
+        {
+          "type": "enemyCount",
+          "tag": "EG",
+          "op": "<=",
+          "count": 1
+        }
+      ],
+      "build": "yo_b_leth",
+      "text": "Peu de frontline et d'engage en face : split agressif."
+    },
+    {
+      "id": "yo_7",
+      "champion": "Yorick",
+      "name": "Contre Darius",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Darius"
+          ]
+        }
+      ],
+      "text": "Ne le laisse pas cumuler ses 5 marques : échange court avec tes goules puis recule."
+    },
+    {
+      "id": "yo_8",
+      "champion": "Yorick",
+      "name": "Contre Illaoi",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Illaoi"
+          ]
+        }
+      ],
+      "text": "Esquive son E. Si elle te touche, recule hors de portée des tentacules au lieu de te battre."
+    },
+    {
+      "id": "yo_9",
+      "champion": "Yorick",
+      "name": "Adversaire à distance",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "runePage": "yo_r_antipoke",
+      "text": "Top à distance : tu vas te faire poker, privilégie la tenue de lane."
+    }
+  ]
+}

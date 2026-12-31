@@ -1,0 +1,247 @@
+/*
+ * "Arène dynamique" design (PLAN phase 9, chosen by the user): an esports broadcast look, near
+ * black with an electric lime accent and orange for the enemy side. Dark only.
+ */
+:root {
+  color-scheme: dark;
+  accent-color: var(--accent);
+  --bg: #0c0c10;
+  --panel: #16161d;
+  --panel-2: #1e1e27;
+  --panel-3: #262631;
+  --ink: #ececf1;
+  --muted: #a2a2b0;
+  --line: #2c2c38;
+  --accent: #d4ff3f;
+  --accent-ink: #0c0c10;
+  --ally: #5fb4ff;
+  --ally-bg: #142a42;
+  --enemy: #ff7a59;
+  --enemy-bg: #3a1a16;
+  --warn: #ffc24a;
+  --warn-bg: #3a2c10;
+  --radius: 4px;
+  --font: Barlow, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--font);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.card > h2:first-child {
+  font-size: 22px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.1s;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn.primary:hover:not(:disabled) {
+  border-color: #e8ff8f;
+  background: #e8ff8f;
+}
+
+.btn.small {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.btn.danger {
+  color: var(--enemy);
+}
+
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* Read by screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.toolbar input,
+.toolbar select,
+.field input,
+.field select,
+.field textarea {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+}
+
+.toolbar input[type='search'] {
+  flex: 1 1 220px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.field > label,
+.field > .label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.fields-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 12px;
+}
+
+.warn-text {
+  color: var(--warn);
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Section labels in the Arena style: small condensed capitals in the accent colour. */
+.label-accent {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

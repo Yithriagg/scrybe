@@ -1,0 +1,490 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Yithriagg/Scrybe/docs/import/pack.schema.json",
+  "title": "Scrybe pack (guide ou pack de règles)",
+  "description": "Format d'import de Scrybe, version 1. Voir docs/import/FORMAT.fr.md. Les champions, objets, runes et sorts peuvent être donnés par leur nom (français ou anglais) ou par leur identifiant.",
+  "type": "object",
+  "required": ["format", "version", "id", "title"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "lol-helper-pack"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "Identifiant stable du pack. Réimporter un pack du même id remplace l'import précédent."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "patch": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "Patch du guide, par exemple 16.24."
+    },
+    "language": {
+      "enum": ["fr", "en"],
+      "description": "Langue des textes du pack (fr ou en). / Language of the pack's texts."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,8}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "group": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      }
+    },
+    "champions": {
+      "type": "object",
+      "description": "Lanes et tags proposés pour des champions. Ils ne remplacent jamais ceux que l'utilisateur a déjà.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lanes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/lane"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "runePages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/runePage"
+      }
+    },
+    "builds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/build"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/rule"
+      }
+    }
+  },
+  "definitions": {
+    "ref": {
+      "description": "Un nom (français ou anglais) ou un identifiant Riot.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+    },
+    "lane": {
+      "enum": ["top", "jungle", "mid", "bot", "support"]
+    },
+    "champion": {
+      "description": "Nom ou id du champion, ou « * » pour tous les champions.",
+      "$ref": "#/definitions/ref"
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "runePage": {
+      "type": "object",
+      "required": [
+        "id",
+        "champion",
+        "name",
+        "primaryTree",
+        "keystone",
+        "primaryRunes",
+        "secondaryTree",
+        "secondaryRunes",
+        "shards"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "champion": {
+          "$ref": "#/definitions/champion"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "$ref": "#/definitions/text"
+        },
+        "primaryTree": {
+          "$ref": "#/definitions/ref"
+        },
+        "keystone": {
+          "$ref": "#/definitions/ref"
+        },
+        "primaryRunes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ref"
+          },
+          "maxItems": 3
+        },
+        "secondaryTree": {
+          "$ref": "#/definitions/ref"
+        },
+        "secondaryRunes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ref"
+          },
+          "maxItems": 2
+        },
+        "shards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ref"
+          },
+          "maxItems": 3
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "review": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ref"
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["id", "champion", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "champion": {
+          "$ref": "#/definitions/champion"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "$ref": "#/definitions/text"
+        },
+        "skillOrder": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "start": {
+          "$ref": "#/definitions/items"
+        },
+        "core": {
+          "$ref": "#/definitions/items"
+        },
+        "boots": {
+          "$ref": "#/definitions/items"
+        },
+        "situational": {
+          "$ref": "#/definitions/items"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "review": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "op": {
+      "enum": [">=", "<=", "="]
+    },
+    "condition": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "myTag",
+            "myLane",
+            "opponentIs",
+            "opponentTag",
+            "opponentNotTag",
+            "enemiesInclude",
+            "enemyCount",
+            "allyCount",
+            "enemyDamage",
+            "allyDamage"
+          ]
+        },
+        "tag": {
+          "type": "string"
+        },
+        "lane": {
+          "$ref": "#/definitions/lane"
+        },
+        "champions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ref"
+          },
+          "minItems": 1
+        },
+        "op": {
+          "$ref": "#/definitions/op"
+        },
+        "count": {
+          "type": "number"
+        },
+        "damage": {
+          "enum": ["AD", "AP"]
+        },
+        "percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["myTag", "opponentTag", "opponentNotTag"]
+              }
+            }
+          },
+          "then": {
+            "required": ["tag"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "myLane"
+              }
+            }
+          },
+          "then": {
+            "required": ["lane"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["opponentIs", "enemiesInclude"]
+              }
+            }
+          },
+          "then": {
+            "required": ["champions"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["enemyCount", "allyCount"]
+              }
+            }
+          },
+          "then": {
+            "required": ["tag", "op", "count"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["enemyDamage", "allyDamage"]
+              }
+            }
+          },
+          "then": {
+            "required": ["damage", "op", "percent"]
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id", "champion", "name", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "champion": {
+          "$ref": "#/definitions/champion"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "enum": ["runes", "build", "spells", "item", "tip", "pick"]
+        },
+        "priority": {
+          "type": "number",
+          "description": "La plus haute gagne. 1 par défaut."
+        },
+        "when": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/condition"
+          }
+        },
+        "runePage": {
+          "$ref": "#/definitions/id"
+        },
+        "build": {
+          "$ref": "#/definitions/id"
+        },
+        "spells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ref"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "bonus": {
+          "type": "number"
+        },
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "runes"
+              }
+            }
+          },
+          "then": {
+            "required": ["runePage"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "build"
+              }
+            }
+          },
+          "then": {
+            "required": ["build"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "spells"
+              }
+            }
+          },
+          "then": {
+            "required": ["spells"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "pick"
+              }
+            }
+          },
+          "then": {
+            "required": ["bonus"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": ["item", "tip"]
+              }
+            }
+          },
+          "then": {
+            "required": ["text"]
+          }
+        }
+      ]
+    }
+  }
+}

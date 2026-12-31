@@ -1,0 +1,11 @@
+node_modules
+dist
+package-lock.json
+src-tauri/target
+src-tauri/gen
+src-tauri/icons
+data
+fixtures
+reference
+*.md
+/private/

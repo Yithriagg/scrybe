@@ -1,0 +1,767 @@
+{
+  "format": "lol-helper-pack",
+  "version": 1,
+  "id": "exemple-yorick",
+  "title": "Example: Yorick",
+  "author": "Scrybe",
+  "description": "Example rules to see how to write them. Change or delete them freely.",
+  "patch": "16.24.1",
+  "language": "en",
+  "tags": [
+    {
+      "code": "AD",
+      "label": "AD",
+      "group": "Dégâts"
+    },
+    {
+      "code": "TK",
+      "label": "Tank",
+      "group": "Classe"
+    },
+    {
+      "code": "BR",
+      "label": "Bruiser",
+      "group": "Classe"
+    },
+    {
+      "code": "JG",
+      "label": "Juggernaut",
+      "group": "Classe"
+    },
+    {
+      "code": "AS",
+      "label": "Assassin",
+      "group": "Classe"
+    },
+    {
+      "code": "FL",
+      "label": "Frontline",
+      "group": "Rôle"
+    },
+    {
+      "code": "EG",
+      "label": "Engage",
+      "group": "Rôle"
+    },
+    {
+      "code": "SP",
+      "label": "Split-push",
+      "group": "Rôle"
+    },
+    {
+      "code": "RG",
+      "label": "Ranged",
+      "group": "Profil"
+    },
+    {
+      "code": "MB",
+      "label": "Mobile",
+      "group": "Profil"
+    }
+  ],
+  "champions": {
+    "Yorick": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "SP"
+      ]
+    }
+  },
+  "runePages": [
+    {
+      "id": "yo_r_antipoke",
+      "champion": "Yorick",
+      "name": "Grasp – anti-poke",
+      "primaryTree": 8400,
+      "keystone": 8437,
+      "primaryRunes": [
+        8446,
+        8444,
+        8242
+      ],
+      "secondaryTree": 8000,
+      "secondaryRunes": [
+        9111,
+        9103
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Against a ranged top who harasses you: Second Wind to hold the lane, Demolish to catch up on towers.\nPlan: farm with Q under your tower, don't chase him, wait for your jungler. Your W traps him perfectly for a gank.\nSpike: level 6 and first item, then you can finally force him out of lane with the Maiden."
+    },
+    {
+      "id": "yo_r_comet",
+      "champion": "Yorick",
+      "name": "Comet – poke / lethality",
+      "primaryTree": 8200,
+      "keystone": 8229,
+      "primaryRunes": [
+        8226,
+        8210,
+        8237
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8446,
+        8473
+      ],
+      "shards": [
+        5008,
+        5008,
+        5011
+      ],
+      "description": "E poke in lane and fast split-push. Squishy: avoid it if the opponent can engage on you easily."
+    },
+    {
+      "id": "yo_r_conq",
+      "champion": "Yorick",
+      "name": "Conqueror – duel",
+      "primaryTree": 8000,
+      "keystone": 8010,
+      "primaryRunes": [
+        9111,
+        9103,
+        8299
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8446,
+        8473
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "For long-trade lanes and 1v1s against juggernauts. Stronger in duels once the key item is bought, a bit less safe in lane."
+    },
+    {
+      "id": "yo_r_conqtank",
+      "champion": "Yorick",
+      "name": "Conqueror – anti-tank",
+      "primaryTree": 8000,
+      "keystone": 8010,
+      "primaryRunes": [
+        8009,
+        9103,
+        8017
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8446,
+        8473
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Against a tank who doesn't really threaten you in lane: Conqueror stacks fast in long trades and Cut Down helps you burn through big health bars.\nPlan: push, take the plates, and force him to defend while you stay ahead in farm."
+    },
+    {
+      "id": "yo_r_grasp",
+      "champion": "Yorick",
+      "name": "Grasp – default",
+      "primaryTree": 8400,
+      "keystone": 8437,
+      "primaryRunes": [
+        8446,
+        8473,
+        8451
+      ],
+      "secondaryTree": 8000,
+      "secondaryRunes": [
+        9111,
+        9103
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "The safest page: sustain and durability in lane, Demolish for the split. Take it when you're unsure about the matchup.\nAgainst poke, replace Bone Plating with Second Wind."
+    }
+  ],
+  "builds": [
+    {
+      "id": "yo_b_antiad",
+      "champion": "Yorick",
+      "name": "Anti-AD bruiser",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "6333",
+        "3143"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3053",
+        "3075"
+      ],
+      "description": "Mostly AD team: early armor to survive while split-pushing and in teamfights.\nThornmail if the AD champions have a lot of healing."
+    },
+    {
+      "id": "yo_b_antiap",
+      "champion": "Yorick",
+      "name": "Anti-AP bruiser",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3156",
+        "3065"
+      ],
+      "boots": [
+        "3111"
+      ],
+      "situational": [
+        "4401",
+        "2504"
+      ],
+      "description": "Mostly AP team: Maw of Malmortius protects you from burst, Spirit Visage boosts your Q healing."
+    },
+    {
+      "id": "yo_b_antiassa",
+      "champion": "Yorick",
+      "name": "Anti-assassin bruiser",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3053",
+        "6333"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3026",
+        "3143"
+      ],
+      "description": "Two or more assassins will come for you while you split. Sterak's Gage and Death's Dance early to survive the burst and let your ghouls punish them.\nPlan: ward before you push, and back off as soon as an assassin goes missing from the map."
+    },
+    {
+      "id": "yo_b_antitank",
+      "champion": "Yorick",
+      "name": "Anti-tank bruiser",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3071",
+        "3181"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "6694",
+        "3053"
+      ],
+      "description": "Several tanks on the enemy team: Black Cleaver shreds their armor for you and your team.\nPlan: you won't win a 5v5 against their frontline, so you split and force two players to answer you."
+    },
+    {
+      "id": "yo_b_bruiser",
+      "champion": "Yorick",
+      "name": "Trinity bruiser",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1055",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3161",
+        "3181"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3053",
+        "6333",
+        "3065"
+      ],
+      "description": "Default build: good in duels and in the split, sturdy enough for teamfights.\nBoots: Plated Steelcaps by default, Mercury's Treads against lots of AP or CC."
+    },
+    {
+      "id": "yo_b_leth",
+      "champion": "Yorick",
+      "name": "Lethality split",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1036",
+        "2003"
+      ],
+      "core": [
+        "6698",
+        "Bastionbreaker",
+        "6694"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3814",
+        "3026"
+      ],
+      "description": "All-out split-push against a squishy team with no engage. Avoid 5v5 fights and force towers."
+    },
+    {
+      "id": "yo_b_tank",
+      "champion": "Yorick",
+      "name": "Frontline tank",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1054",
+        "2003"
+      ],
+      "core": [
+        "6662",
+        "3068",
+        "3075"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "4401",
+        "6665",
+        "3143",
+        "2504"
+      ],
+      "description": "When your team has nobody to soak damage: you become the frontline, your W and your ghouls cut teamfights apart.\nReplace Thornmail with Force of Nature if the damage is mostly AP, and Plated Steelcaps with Mercury's Treads."
+    }
+  ],
+  "rules": [
+    {
+      "id": "pk_yo1",
+      "champion": "Yorick",
+      "name": "Yorick against a ranged top",
+      "kind": "pick",
+      "priority": 1,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "bonus": -2,
+      "text": "Ranged matchup: Yorick gets poked"
+    },
+    {
+      "id": "pk_yo2",
+      "champion": "Yorick",
+      "name": "Yorick against a duelist",
+      "kind": "pick",
+      "priority": 1,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Fiora",
+            "Camille",
+            "Jax",
+            "Riven",
+            "Irelia",
+            "Gwen"
+          ]
+        }
+      ],
+      "bonus": -1,
+      "text": "Duelist who kills your ghouls fast"
+    },
+    {
+      "id": "yo_1",
+      "champion": "Yorick",
+      "name": "Default runes",
+      "kind": "runes",
+      "priority": 1,
+      "when": [],
+      "runePage": "yo_r_grasp"
+    },
+    {
+      "id": "yo_10",
+      "champion": "Yorick",
+      "name": "Tank opponent",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "TK"
+        }
+      ],
+      "runePage": "yo_r_conqtank",
+      "text": "Tank in lane: quiet lane, Conqueror to win long trades."
+    },
+    {
+      "id": "yo_11",
+      "champion": "Yorick",
+      "name": "Several tanks on the enemy team",
+      "kind": "build",
+      "priority": 4,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "TK",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "build": "yo_b_antitank",
+      "text": "At least two tanks: get armor penetration."
+    },
+    {
+      "id": "yo_12",
+      "champion": "Yorick",
+      "name": "Heavy AD team",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyDamage",
+          "op": ">=",
+          "percent": 65,
+          "damage": "AD"
+        }
+      ],
+      "build": "yo_b_antiad",
+      "text": "At least 65% AD damage on the enemy team."
+    },
+    {
+      "id": "yo_13",
+      "champion": "Yorick",
+      "name": "Heavy AP team",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyDamage",
+          "op": ">=",
+          "percent": 60,
+          "damage": "AP"
+        }
+      ],
+      "build": "yo_b_antiap",
+      "text": "At least 60% AP damage on the enemy team."
+    },
+    {
+      "id": "yo_14",
+      "champion": "Yorick",
+      "name": "Several assassins",
+      "kind": "build",
+      "priority": 4,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "AS",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "build": "yo_b_antiassa",
+      "text": "Two or more assassins: surviving the burst comes first."
+    },
+    {
+      "id": "yo_15",
+      "champion": "Yorick",
+      "name": "Duelists",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Fiora",
+            "Camille",
+            "Jax",
+            "Riven",
+            "Irelia",
+            "Gwen"
+          ]
+        }
+      ],
+      "text": "They kill your ghouls fast and beat you 1v1. No all-in without your Maiden (R). Farm, and split on the opposite side when they group."
+    },
+    {
+      "id": "yo_16",
+      "champion": "Yorick",
+      "name": "Against a ranged top",
+      "kind": "item",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "text": "Start Doran's Shield instead of Doran's Blade."
+    },
+    {
+      "id": "yo_17",
+      "champion": "Yorick",
+      "name": "Gank on a ranged top",
+      "kind": "tip",
+      "priority": 3,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "text": "Farm with Q under your tower and ping your jungler: your W traps him for an almost guaranteed gank."
+    },
+    {
+      "id": "yo_18",
+      "champion": "Yorick",
+      "name": "Against Mordekaiser",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Mordekaiser"
+          ]
+        }
+      ],
+      "text": "His R takes you alone into his realm, without your ghouls or the Maiden. Don't commit while he has his R."
+    },
+    {
+      "id": "yo_19",
+      "champion": "Yorick",
+      "name": "Against Tryndamere",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Tryndamere"
+          ]
+        }
+      ],
+      "text": "He can't die during his R: back off or let him hit your ghouls, then come back when the ult ends."
+    },
+    {
+      "id": "yo_2",
+      "champion": "Yorick",
+      "name": "Duel against a juggernaut",
+      "kind": "runes",
+      "priority": 5,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "JG"
+        }
+      ],
+      "runePage": "yo_r_conq",
+      "text": "Long-trade lane: Conqueror to hold the duel."
+    },
+    {
+      "id": "yo_20",
+      "champion": "Yorick",
+      "name": "Against Nasus",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Nasus"
+          ]
+        }
+      ],
+      "text": "He wants to farm in peace to stack his Q. Push hard, take plates early and force him to defend under tower."
+    },
+    {
+      "id": "yo_21",
+      "champion": "Yorick",
+      "name": "Lots of engage on the enemy team",
+      "kind": "tip",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "EG",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "text": "They can force a 4v5 while you split. Keep your Teleport, and split on the side opposite the objective they threaten."
+    },
+    {
+      "id": "yo_22",
+      "champion": "Yorick",
+      "name": "Assassins: vision",
+      "kind": "tip",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "AS",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "text": "Ward before you push and back off as soon as an assassin goes missing from the map."
+    },
+    {
+      "id": "yo_23",
+      "champion": "Yorick",
+      "name": "Our team has engage",
+      "kind": "tip",
+      "priority": 2,
+      "when": [
+        {
+          "type": "allyCount",
+          "tag": "EG",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "text": "Your team can start fights: send the Maiden down the other side with the wave and join with Teleport at the right moment."
+    },
+    {
+      "id": "yo_3",
+      "champion": "Yorick",
+      "name": "Poke lane possible",
+      "kind": "runes",
+      "priority": 3,
+      "when": [
+        {
+          "type": "opponentNotTag",
+          "tag": "RG"
+        },
+        {
+          "type": "opponentNotTag",
+          "tag": "MB"
+        },
+        {
+          "type": "opponentTag",
+          "tag": "SP"
+        }
+      ],
+      "runePage": "yo_r_comet",
+      "text": "Melee opponent, not very mobile, who wants to split: you can poke him with E."
+    },
+    {
+      "id": "yo_4",
+      "champion": "Yorick",
+      "name": "Default build",
+      "kind": "build",
+      "priority": 1,
+      "when": [],
+      "build": "yo_b_bruiser"
+    },
+    {
+      "id": "yo_5",
+      "champion": "Yorick",
+      "name": "Nobody on our team frontlines",
+      "kind": "build",
+      "priority": 5,
+      "when": [
+        {
+          "type": "allyCount",
+          "tag": "FL",
+          "op": "<=",
+          "count": 0
+        }
+      ],
+      "build": "yo_b_tank",
+      "text": "No frontline ally: you're the one soaking damage."
+    },
+    {
+      "id": "yo_6",
+      "champion": "Yorick",
+      "name": "Squishy team with no engage",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "FL",
+          "op": "<=",
+          "count": 1
+        },
+        {
+          "type": "enemyCount",
+          "tag": "EG",
+          "op": "<=",
+          "count": 1
+        }
+      ],
+      "build": "yo_b_leth",
+      "text": "Little frontline and engage on the enemy team: aggressive split."
+    },
+    {
+      "id": "yo_7",
+      "champion": "Yorick",
+      "name": "Against Darius",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Darius"
+          ]
+        }
+      ],
+      "text": "Don't let him stack his 5 marks: trade short with your ghouls, then back off."
+    },
+    {
+      "id": "yo_8",
+      "champion": "Yorick",
+      "name": "Against Illaoi",
+      "kind": "tip",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Illaoi"
+          ]
+        }
+      ],
+      "text": "Dodge her E. If she hits you, back out of her tentacles' range instead of fighting."
+    },
+    {
+      "id": "yo_9",
+      "champion": "Yorick",
+      "name": "Ranged opponent",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "runePage": "yo_r_antipoke",
+      "text": "Ranged top: you're going to get poked, focus on holding the lane."
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "depart": {
+    "title": "Starter pack",
+    "description": "Tags, lanes and tags of every champion, and general rules that apply to every champion. Add your own rules on top.",
+    "tags": {
+      "AD": "AD",
+      "AP": "AP",
+      "HY": "Hybrid",
+      "TK": "Tank",
+      "BR": "Bruiser",
+      "JG": "Juggernaut",
+      "AS": "Assassin",
+      "MG": "Mage",
+      "CA": "Carry",
+      "EN": "Enchanter",
+      "FL": "Frontline",
+      "EG": "Engage",
+      "PE": "Peel",
+      "CC": "Heavy CC",
+      "PK": "Poke",
+      "SP": "Split-push",
+      "HL": "Healing / sustain",
+      "SH": "Shields",
+      "RG": "Ranged",
+      "MB": "Mobile",
+      "ET": "Strong early",
+      "LT": "Late scaling",
+      "TP": "Health tank",
+      "AA": "Auto-attacks"
+    },
+    "rules": {
+      "g_1": {
+        "name": "Lots of AP on the enemy team",
+        "text": "Mercury's Treads + an early magic resist item (Force of Nature, Spirit Visage, Kaenic Rookern)."
+      },
+      "g_2": {
+        "name": "Several healers on the enemy team",
+        "text": "Early anti-heal: Executioner's Calling, then Chempunk Chainsword."
+      },
+      "g_3": {
+        "name": "Lots of CC on the enemy team",
+        "text": "Mercury's Treads for the tenacity."
+      },
+      "g_4": {
+        "name": "Lots of AD on the enemy team",
+        "text": "Plated Steelcaps and an early armor item."
+      },
+      "g_5": {
+        "name": "Shields on the enemy team",
+        "text": "In a lethality build: Serpent's Fang cuts down their shields."
+      },
+      "sp_bot": { "name": "Default spells – bot" },
+      "sp_bot_assa": {
+        "name": "Bot against assassins",
+        "text": "Barrier to survive the burst."
+      },
+      "sp_bot_cc": {
+        "name": "Bot against lots of CC",
+        "text": "Cleanse to get out of crowd control."
+      },
+      "sp_jg": { "name": "Default spells – jungle" },
+      "sp_mid": { "name": "Default spells – mid" },
+      "sp_sup": { "name": "Default spells – support" },
+      "sp_t_early": {
+        "name": "Top, strong early",
+        "text": "Your champion dominates the first levels: Ignite turns your trades into kills."
+      },
+      "sp_t_exh": {
+        "name": "Top against an all-in duelist",
+        "text": "Exhaust cuts his damage during his all-in: keep it for the moment he commits."
+      },
+      "sp_t_heal": {
+        "name": "Top against a healing opponent",
+        "text": "Ignite cuts his healing during trades."
+      },
+      "sp_t_poke": {
+        "name": "Top against a ranged opponent",
+        "text": "Poke lane: Teleport brings you back to lane without losing too much farm or XP."
+      },
+      "sp_t_split": {
+        "name": "Top split-pusher",
+        "text": "Teleport lets you split on one side and come back for objectives."
+      },
+      "sp_top": { "name": "Default spells – top" }
+    }
+  },
+  "exemple-dr-mundo": {
+    "title": "Example: Dr. Mundo",
+    "description": "Example rules to see how to write them. Change or delete them freely.",
+    "tags": {
+      "AD": "AD",
+      "TK": "Tank",
+      "BR": "Bruiser",
+      "JG": "Juggernaut",
+      "FL": "Frontline",
+      "HL": "Healing / sustain",
+      "RG": "Ranged",
+      "TP": "Health tank"
+    },
+    "runePages": {
+      "mu_r_conq": {
+        "name": "Conqueror – melee lane",
+        "description": "Against a melee bruiser: you win long trades thanks to your regeneration."
+      },
+      "mu_r_grasp": {
+        "name": "Grasp – default",
+        "description": "Standard tank page: Grasp of the Undying and Overgrowth stack health all game.\nPlan: farm with Q from range in the first levels, your real power spike comes with your first health item."
+      }
+    },
+    "builds": {
+      "mu_b_antiad": {
+        "name": "Anti-AD tank",
+        "description": "Heavy AD team: armor early. Thornmail also cuts the attackers' healing.",
+        "skillOrder": "Q > E > W"
+      },
+      "mu_b_antiap": {
+        "name": "Anti-AP tank",
+        "description": "Heavy AP team: early magic resist and Mercury's Treads.",
+        "skillOrder": "Q > E > W"
+      },
+      "mu_b_tank": {
+        "name": "Heartsteel tank",
+        "description": "Default build: lots of health, Spirit Visage boosts all your regeneration.\nMercury's Treads instead of Plated Steelcaps against lots of AP or CC.",
+        "skillOrder": "Q > E > W"
+      }
+    },
+    "rules": {
+      "mu_1": { "name": "Default runes" },
+      "mu_2": {
+        "name": "Lane against a melee bruiser",
+        "text": "Long melee trades: Conqueror."
+      },
+      "mu_3": { "name": "Default build" },
+      "mu_4": {
+        "name": "Heavy AD team",
+        "text": "At least 65% AD damage on the enemy team."
+      },
+      "mu_5": {
+        "name": "Heavy AP team",
+        "text": "At least 60% AP damage on the enemy team."
+      },
+      "mu_6": {
+        "name": "Game plan",
+        "text": "Farm with Q from range early, avoid big trades before your first health item."
+      },
+      "pk_mu1": {
+        "name": "Mundo against a ranged top",
+        "text": "Soaks up the poke and regenerates"
+      },
+      "sp_mu": {
+        "name": "Mundo top",
+        "text": "Ghost to stick to your target in fights, since Mundo has no dash."
+      }
+    }
+  },
+  "exemple-gnar": {
+    "title": "Example: Gnar",
+    "description": "Example rules to see how to write them. Change or delete them freely.",
+    "tags": {
+      "AD": "AD",
+      "BR": "Bruiser",
+      "FL": "Frontline",
+      "EG": "Engage",
+      "CC": "Heavy CC",
+      "RG": "Ranged"
+    },
+    "runePages": {
+      "gn_r_fleet": {
+        "name": "Fleet Footwork – ranged lane",
+        "description": "Against another ranged top: sustain and mobility to win auto-attack trades."
+      },
+      "gn_r_grasp": {
+        "name": "Grasp – default",
+        "description": "Standard page: Grasp of the Undying procs easily with your ranged attacks as Mini Gnar."
+      }
+    },
+    "builds": {
+      "gn_b_antiap": {
+        "name": "Anti-AP bruiser",
+        "description": "Heavy AP team: Maw of Malmortius and Spirit Visage, Mercury's Treads.",
+        "skillOrder": "Q > W > E"
+      },
+      "gn_b_trinity": {
+        "name": "Trinity bruiser",
+        "description": "Default build: damage as Mini Gnar, sturdiness as Mega Gnar.",
+        "skillOrder": "Q > W > E"
+      }
+    },
+    "rules": {
+      "gn_1": { "name": "Default runes" },
+      "gn_2": {
+        "name": "Ranged opponent",
+        "text": "Auto-attack duel: Fleet Footwork."
+      },
+      "gn_3": { "name": "Default build" },
+      "gn_4": {
+        "name": "Heavy AP team",
+        "text": "At least 60% AP damage on the enemy team."
+      },
+      "gn_5": {
+        "name": "Game plan",
+        "text": "Manage your rage bar: save the Mega Gnar transformation for an engage, ideally knocking enemies into a wall with your R."
+      },
+      "pk_gn1": {
+        "name": "Gnar against a melee bruiser",
+        "text": "Kites melee bruisers"
+      }
+    }
+  },
+  "exemple-nasus": {
+    "title": "Example: Nasus",
+    "description": "Example rules to see how to write them. Change or delete them freely.",
+    "tags": {
+      "AD": "AD",
+      "TK": "Tank",
+      "JG": "Juggernaut",
+      "FL": "Frontline",
+      "SP": "Split-push",
+      "HL": "Healing / sustain",
+      "RG": "Ranged",
+      "LT": "Late scaling",
+      "TP": "Health tank"
+    },
+    "runePages": {
+      "na_r_grasp": {
+        "name": "Grasp – default",
+        "description": "Safe page to hold the lane and stack. Legend: Haste lowers your Q cooldown."
+      },
+      "na_r_phase": {
+        "name": "Stormraider's Surge – hard lane",
+        "description": "Against a ranged top: the speed lets you stick to your target with W and escape the poke.\nPlan: take your stacks safely, this lane isn't one to win, only to survive."
+      }
+    },
+    "builds": {
+      "na_b_iceborn": {
+        "name": "Iceborn tank",
+        "description": "Default build: you get very tanky and your Q does the rest. Good if your team needs a frontline.",
+        "skillOrder": "Q > E > W"
+      },
+      "na_b_trinity": {
+        "name": "Trinity split",
+        "description": "When your team already has its frontline: more damage to take down towers while split-pushing.",
+        "skillOrder": "Q > E > W"
+      }
+    },
+    "rules": {
+      "na_1": { "name": "Default runes" },
+      "na_2": {
+        "name": "Ranged opponent",
+        "text": "Hard lane: survive and stack."
+      },
+      "na_3": { "name": "Default build" },
+      "na_4": {
+        "name": "Frontline already covered",
+        "text": "Your team already has two frontliners: play the split."
+      },
+      "na_5": {
+        "name": "Game plan",
+        "text": "Every Q last hit counts: don't give up stacks for a trade. In fights, keep your W for the enemy carry or duelist."
+      },
+      "pk_na1": {
+        "name": "Nasus against a ranged top",
+        "text": "Gets poked and can't stack his Q"
+      },
+      "pk_na2": {
+        "name": "Nasus against a tank",
+        "text": "Quiet lane to stack his Q"
+      },
+      "sp_na": {
+        "name": "Nasus top",
+        "text": "Ghost to stick to your target with W and Q."
+      }
+    }
+  },
+  "exemple-yorick": {
+    "title": "Example: Yorick",
+    "description": "Example rules to see how to write them. Change or delete them freely.",
+    "tags": {
+      "AD": "AD",
+      "TK": "Tank",
+      "BR": "Bruiser",
+      "JG": "Juggernaut",
+      "AS": "Assassin",
+      "FL": "Frontline",
+      "EG": "Engage",
+      "SP": "Split-push",
+      "RG": "Ranged",
+      "MB": "Mobile"
+    },
+    "runePages": {
+      "yo_r_antipoke": {
+        "name": "Grasp – anti-poke",
+        "description": "Against a ranged top who harasses you: Second Wind to hold the lane, Demolish to catch up on towers.\nPlan: farm with Q under your tower, don't chase him, wait for your jungler. Your W traps him perfectly for a gank.\nSpike: level 6 and first item, then you can finally force him out of lane with the Maiden."
+      },
+      "yo_r_comet": {
+        "name": "Comet – poke / lethality",
+        "description": "E poke in lane and fast split-push. Squishy: avoid it if the opponent can engage on you easily."
+      },
+      "yo_r_conq": {
+        "name": "Conqueror – duel",
+        "description": "For long-trade lanes and 1v1s against juggernauts. Stronger in duels once the key item is bought, a bit less safe in lane."
+      },
+      "yo_r_conqtank": {
+        "name": "Conqueror – anti-tank",
+        "description": "Against a tank who doesn't really threaten you in lane: Conqueror stacks fast in long trades and Cut Down helps you burn through big health bars.\nPlan: push, take the plates, and force him to defend while you stay ahead in farm."
+      },
+      "yo_r_grasp": {
+        "name": "Grasp – default",
+        "description": "The safest page: sustain and durability in lane, Demolish for the split. Take it when you're unsure about the matchup.\nAgainst poke, replace Bone Plating with Second Wind."
+      }
+    },
+    "builds": {
+      "yo_b_antiad": {
+        "name": "Anti-AD bruiser",
+        "description": "Mostly AD team: early armor to survive while split-pushing and in teamfights.\nThornmail if the AD champions have a lot of healing.",
+        "skillOrder": "Q > E > W"
+      },
+      "yo_b_antiap": {
+        "name": "Anti-AP bruiser",
+        "description": "Mostly AP team: Maw of Malmortius protects you from burst, Spirit Visage boosts your Q healing.",
+        "skillOrder": "Q > E > W"
+      },
+      "yo_b_antiassa": {
+        "name": "Anti-assassin bruiser",
+        "description": "Two or more assassins will come for you while you split. Sterak's Gage and Death's Dance early to survive the burst and let your ghouls punish them.\nPlan: ward before you push, and back off as soon as an assassin goes missing from the map.",
+        "skillOrder": "Q > E > W"
+      },
+      "yo_b_antitank": {
+        "name": "Anti-tank bruiser",
+        "description": "Several tanks on the enemy team: Black Cleaver shreds their armor for you and your team.\nPlan: you won't win a 5v5 against their frontline, so you split and force two players to answer you.",
+        "skillOrder": "Q > E > W"
+      },
+      "yo_b_bruiser": {
+        "name": "Trinity bruiser",
+        "description": "Default build: good in duels and in the split, sturdy enough for teamfights.\nBoots: Plated Steelcaps by default, Mercury's Treads against lots of AP or CC.",
+        "skillOrder": "Q > E > W"
+      },
+      "yo_b_leth": {
+        "name": "Lethality split",
+        "description": "All-out split-push against a squishy team with no engage. Avoid 5v5 fights and force towers.",
+        "skillOrder": "Q > E > W"
+      },
+      "yo_b_tank": {
+        "name": "Frontline tank",
+        "description": "When your team has nobody to soak damage: you become the frontline, your W and your ghouls cut teamfights apart.\nReplace Thornmail with Force of Nature if the damage is mostly AP, and Plated Steelcaps with Mercury's Treads.",
+        "skillOrder": "Q > E > W"
+      }
+    },
+    "rules": {
+      "pk_yo1": {
+        "name": "Yorick against a ranged top",
+        "text": "Ranged matchup: Yorick gets poked"
+      },
+      "pk_yo2": {
+        "name": "Yorick against a duelist",
+        "text": "Duelist who kills your ghouls fast"
+      },
+      "yo_1": { "name": "Default runes" },
+      "yo_10": {
+        "name": "Tank opponent",
+        "text": "Tank in lane: quiet lane, Conqueror to win long trades."
+      },
+      "yo_11": {
+        "name": "Several tanks on the enemy team",
+        "text": "At least two tanks: get armor penetration."
+      },
+      "yo_12": {
+        "name": "Heavy AD team",
+        "text": "At least 65% AD damage on the enemy team."
+      },
+      "yo_13": {
+        "name": "Heavy AP team",
+        "text": "At least 60% AP damage on the enemy team."
+      },
+      "yo_14": {
+        "name": "Several assassins",
+        "text": "Two or more assassins: surviving the burst comes first."
+      },
+      "yo_15": {
+        "name": "Duelists",
+        "text": "They kill your ghouls fast and beat you 1v1. No all-in without your Maiden (R). Farm, and split on the opposite side when they group."
+      },
+      "yo_16": {
+        "name": "Against a ranged top",
+        "text": "Start Doran's Shield instead of Doran's Blade."
+      },
+      "yo_17": {
+        "name": "Gank on a ranged top",
+        "text": "Farm with Q under your tower and ping your jungler: your W traps him for an almost guaranteed gank."
+      },
+      "yo_18": {
+        "name": "Against Mordekaiser",
+        "text": "His R takes you alone into his realm, without your ghouls or the Maiden. Don't commit while he has his R."
+      },
+      "yo_19": {
+        "name": "Against Tryndamere",
+        "text": "He can't die during his R: back off or let him hit your ghouls, then come back when the ult ends."
+      },
+      "yo_2": {
+        "name": "Duel against a juggernaut",
+        "text": "Long-trade lane: Conqueror to hold the duel."
+      },
+      "yo_20": {
+        "name": "Against Nasus",
+        "text": "He wants to farm in peace to stack his Q. Push hard, take plates early and force him to defend under tower."
+      },
+      "yo_21": {
+        "name": "Lots of engage on the enemy team",
+        "text": "They can force a 4v5 while you split. Keep your Teleport, and split on the side opposite the objective they threaten."
+      },
+      "yo_22": {
+        "name": "Assassins: vision",
+        "text": "Ward before you push and back off as soon as an assassin goes missing from the map."
+      },
+      "yo_23": {
+        "name": "Our team has engage",
+        "text": "Your team can start fights: send the Maiden down the other side with the wave and join with Teleport at the right moment."
+      },
+      "yo_3": {
+        "name": "Poke lane possible",
+        "text": "Melee opponent, not very mobile, who wants to split: you can poke him with E."
+      },
+      "yo_4": { "name": "Default build" },
+      "yo_5": {
+        "name": "Nobody on our team frontlines",
+        "text": "No frontline ally: you're the one soaking damage."
+      },
+      "yo_6": {
+        "name": "Squishy team with no engage",
+        "text": "Little frontline and engage on the enemy team: aggressive split."
+      },
+      "yo_7": {
+        "name": "Against Darius",
+        "text": "Don't let him stack his 5 marks: trade short with your ghouls, then back off."
+      },
+      "yo_8": {
+        "name": "Against Illaoi",
+        "text": "Dodge her E. If she hits you, back out of her tentacles' range instead of fighting."
+      },
+      "yo_9": {
+        "name": "Ranged opponent",
+        "text": "Ranged top: you're going to get poked, focus on holding the lane."
+      }
+    }
+  }
+}

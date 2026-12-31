@@ -1,0 +1,36 @@
+// French messages: backend area (PLAN phase 10). Keys start with "backend.".
+// Messages produced by the Rust side (src-tauri/src), read by `fromBackend`.
+export const backend = {
+  'backend.push.runesDone': 'Page de runes « {page} » appliquée et sélectionnée.',
+  'backend.push.runesFailed': 'Runes non appliquées : {reason}.',
+  'backend.push.itemSetDone': 'Set d’objets « {title} » appliqué.',
+  'backend.push.itemSetFailed': 'Set d’objets non appliqué : {reason}.',
+  'backend.push.spellsDone': 'Sorts d’invocateur appliqués.',
+  'backend.push.spellsFailed': 'Sorts non appliqués : {reason}.',
+  'backend.push.clientClosed': 'Le client League n’est pas ouvert.',
+  'backend.push.unreachable': 'Client injoignable : {reason}.',
+  'backend.push.inGame': 'Une partie est en cours : rien n’est envoyé au client pendant le jeu.',
+  'backend.reason.pageGone': 'la page choisie n’existe plus, réessaie',
+  'backend.reason.unexpectedItemSets': 'réponse inattendue du client (itemSets)',
+  'backend.reason.badSetTitle': 'titre de set invalide',
+  'backend.reason.noAnswer': 'le client ne répond pas (détails dans le journal)',
+  'backend.reason.offline': 'le client ne répond plus',
+  'backend.reason.refused': 'le client a refusé la demande (détails dans le journal)',
+  'backend.reason.incompletePage': 'page incomplète',
+  'backend.reason.pageNotKept': 'le client n’a pas gardé la page telle quelle',
+  'backend.reason.createdPageMissing': 'page créée introuvable',
+  'backend.reason.noSummonerId': 'identifiant d’invocateur introuvable',
+  'backend.reason.readBackFailed': 'relecture impossible',
+  'backend.reason.setsNotKept': 'le client n’a pas gardé les sets tels quels',
+  'backend.reason.spellsOnlyInChampSelect':
+    'les sorts ne se changent qu’en sélection des champions',
+  'backend.reason.seatMissing': 'ta place dans la sélection est introuvable',
+  'backend.reason.spellsNotKept': 'le client n’a pas gardé ces sorts',
+  'backend.file.tooBig': 'Fichier trop gros.',
+  'backend.file.badName': 'Nom de fichier refusé : {name}',
+  'backend.sources.badAddress': 'Adresse invalide : {address}',
+  'backend.sources.notAllowed': 'Site non prévu pour les sources : {address}',
+  'backend.sources.openFailed': 'Impossible d’ouvrir la fenêtre des sources : {error}',
+  'backend.ddragon.downloadFailed':
+    'Impossible de télécharger les données du jeu (Data Dragon). Vérifie ta connexion : nouvel essai dans une minute.',
+} as const;

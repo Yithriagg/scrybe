@@ -1,0 +1,279 @@
+{
+  "format": "lol-helper-pack",
+  "version": 1,
+  "id": "exemple-nasus",
+  "title": "Exemple : Nasus",
+  "author": "Scrybe",
+  "description": "Règles d’exemple pour voir comment en écrire. Modifie-les ou supprime-les librement.",
+  "patch": "16.24.1",
+  "language": "fr",
+  "tags": [
+    {
+      "code": "AD",
+      "label": "AD",
+      "group": "Dégâts"
+    },
+    {
+      "code": "TK",
+      "label": "Tank",
+      "group": "Classe"
+    },
+    {
+      "code": "JG",
+      "label": "Juggernaut",
+      "group": "Classe"
+    },
+    {
+      "code": "FL",
+      "label": "Frontline",
+      "group": "Rôle"
+    },
+    {
+      "code": "SP",
+      "label": "Split-push",
+      "group": "Rôle"
+    },
+    {
+      "code": "HL",
+      "label": "Soins / sustain",
+      "group": "Profil"
+    },
+    {
+      "code": "RG",
+      "label": "Distance",
+      "group": "Profil"
+    },
+    {
+      "code": "LT",
+      "label": "Scaling late",
+      "group": "Profil"
+    },
+    {
+      "code": "TP",
+      "label": "Tank PV",
+      "group": "Profil"
+    }
+  ],
+  "champions": {
+    "Nasus": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "SP",
+        "LT",
+        "HL",
+        "TP"
+      ]
+    }
+  },
+  "runePages": [
+    {
+      "id": "na_r_grasp",
+      "champion": "Nasus",
+      "name": "Poigne – défaut",
+      "primaryTree": 8400,
+      "keystone": 8437,
+      "primaryRunes": [
+        8446,
+        8444,
+        8451
+      ],
+      "secondaryTree": 8000,
+      "secondaryRunes": [
+        9111,
+        9105
+      ],
+      "shards": [
+        5007,
+        5001,
+        5011
+      ],
+      "description": "Page sûre pour tenir la lane et stacker. Légende : accélération réduit le délai de ton Q."
+    },
+    {
+      "id": "na_r_phase",
+      "champion": "Nasus",
+      "name": "Assaut du maraudeur – lane difficile",
+      "primaryTree": 8200,
+      "keystone": 8230,
+      "primaryRunes": [
+        8226,
+        8234,
+        8236
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8444,
+        8242
+      ],
+      "shards": [
+        5007,
+        5001,
+        5011
+      ],
+      "description": "Contre un top à distance : la vitesse te permet de coller ta cible avec le W et de fuir le poke.\nPlan : prends les stacks sans risque, la lane n'est pas à gagner, seulement à survivre."
+    }
+  ],
+  "builds": [
+    {
+      "id": "na_b_iceborn",
+      "champion": "Nasus",
+      "name": "Iceborn tank",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1054",
+        "2003"
+      ],
+      "core": [
+        "6662",
+        "3065",
+        "3110"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "3143",
+        "4401",
+        "6665",
+        "3075"
+      ],
+      "description": "Build par défaut : tu deviens très solide et ton Q fait le reste. Bon si ton équipe a besoin d'une frontline."
+    },
+    {
+      "id": "na_b_trinity",
+      "champion": "Nasus",
+      "name": "Trinity split",
+      "skillOrder": "Q > E > W",
+      "start": [
+        "1054",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3053",
+        "3065"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "6333",
+        "3143"
+      ],
+      "description": "Quand ton équipe a déjà sa frontline : plus de dégâts pour détruire les tours en split."
+    }
+  ],
+  "rules": [
+    {
+      "id": "na_1",
+      "champion": "Nasus",
+      "name": "Runes par défaut",
+      "kind": "runes",
+      "priority": 1,
+      "when": [],
+      "runePage": "na_r_grasp"
+    },
+    {
+      "id": "na_2",
+      "champion": "Nasus",
+      "name": "Adversaire à distance",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "runePage": "na_r_phase",
+      "text": "Lane difficile : survivre et stacker."
+    },
+    {
+      "id": "na_3",
+      "champion": "Nasus",
+      "name": "Build par défaut",
+      "kind": "build",
+      "priority": 1,
+      "when": [],
+      "build": "na_b_iceborn"
+    },
+    {
+      "id": "na_4",
+      "champion": "Nasus",
+      "name": "Frontline déjà assurée",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "allyCount",
+          "tag": "FL",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "build": "na_b_trinity",
+      "text": "Ton équipe a déjà deux frontlines : joue le split."
+    },
+    {
+      "id": "na_5",
+      "champion": "Nasus",
+      "name": "Plan de jeu",
+      "kind": "tip",
+      "priority": 1,
+      "when": [],
+      "text": "Chaque last hit au Q compte : ne sacrifie pas tes stacks pour un échange. En fight, garde ton W pour le carry ou le duelliste adverse."
+    },
+    {
+      "id": "pk_na1",
+      "champion": "Nasus",
+      "name": "Nasus contre un top à distance",
+      "kind": "pick",
+      "priority": 1,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "bonus": -2,
+      "text": "Se fait poker et ne peut pas stacker son Q"
+    },
+    {
+      "id": "pk_na2",
+      "champion": "Nasus",
+      "name": "Nasus contre un tank",
+      "kind": "pick",
+      "priority": 1,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "TK"
+        }
+      ],
+      "bonus": 1,
+      "text": "Lane calme pour stacker son Q"
+    },
+    {
+      "id": "sp_na",
+      "champion": "Nasus",
+      "name": "Nasus top",
+      "kind": "spells",
+      "priority": 4,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "top"
+        }
+      ],
+      "spells": [
+        6,
+        12
+      ],
+      "text": "Fantôme pour coller ta cible avec le W et le Q."
+    }
+  ]
+}

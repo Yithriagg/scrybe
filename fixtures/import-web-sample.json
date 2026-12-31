@@ -1,0 +1,368 @@
+{
+  "format": "grimoire-web-export",
+  "version": 1,
+  "exportedAt": "2026-01-01",
+  "_note": "Invented data in the format of the web prototype, for the tests.",
+  "tags": [
+    {
+      "c": "AD",
+      "l": "AD",
+      "g": "Dégâts"
+    },
+    {
+      "c": "AP",
+      "l": "AP",
+      "g": "Dégâts"
+    },
+    {
+      "c": "HY",
+      "l": "Hybride",
+      "g": "Dégâts"
+    },
+    {
+      "c": "TK",
+      "l": "Tank",
+      "g": "Classe"
+    },
+    {
+      "c": "BR",
+      "l": "Bruiser",
+      "g": "Classe"
+    },
+    {
+      "c": "JG",
+      "l": "Juggernaut",
+      "g": "Classe"
+    },
+    {
+      "c": "AS",
+      "l": "Assassin",
+      "g": "Classe"
+    },
+    {
+      "c": "MG",
+      "l": "Mage",
+      "g": "Classe"
+    },
+    {
+      "c": "CA",
+      "l": "Carry",
+      "g": "Classe"
+    },
+    {
+      "c": "EN",
+      "l": "Enchanteur",
+      "g": "Classe"
+    },
+    {
+      "c": "FL",
+      "l": "Frontline",
+      "g": "Rôle"
+    },
+    {
+      "c": "EG",
+      "l": "Engage",
+      "g": "Rôle"
+    },
+    {
+      "c": "PE",
+      "l": "Peel",
+      "g": "Rôle"
+    },
+    {
+      "c": "CC",
+      "l": "CC lourd",
+      "g": "Rôle"
+    },
+    {
+      "c": "PK",
+      "l": "Poke",
+      "g": "Rôle"
+    },
+    {
+      "c": "SP",
+      "l": "Split-push",
+      "g": "Rôle"
+    },
+    {
+      "c": "HL",
+      "l": "Soins / sustain",
+      "g": "Profil"
+    },
+    {
+      "c": "SH",
+      "l": "Boucliers",
+      "g": "Profil"
+    },
+    {
+      "c": "RG",
+      "l": "Distance",
+      "g": "Profil"
+    },
+    {
+      "c": "MB",
+      "l": "Mobile",
+      "g": "Profil"
+    },
+    {
+      "c": "ET",
+      "l": "Fort en early",
+      "g": "Profil"
+    },
+    {
+      "c": "LT",
+      "l": "Scaling late",
+      "g": "Profil"
+    }
+  ],
+  "ov": {},
+  "rules": [
+    {
+      "id": "g_ap",
+      "champ": "*",
+      "kind": "item",
+      "name": "AP en face",
+      "conds": [
+        {
+          "t": "e_dmg",
+          "dmg": "AP",
+          "op": ">=",
+          "n": 60
+        }
+      ],
+      "prio": 2,
+      "set": "",
+      "text": "Mercury's Treads puis Spirit Visage."
+    },
+    {
+      "id": "g_ad",
+      "champ": "*",
+      "kind": "item",
+      "name": "AD en face",
+      "conds": [
+        {
+          "t": "e_dmg",
+          "dmg": "AD",
+          "op": ">=",
+          "n": 70
+        }
+      ],
+      "prio": 2,
+      "set": "",
+      "text": "Plated Steelcaps tôt."
+    },
+    {
+      "id": "sp_top",
+      "champ": "*",
+      "kind": "sorts",
+      "name": "Sorts du top",
+      "conds": [
+        {
+          "t": "my_lane",
+          "lane": "top"
+        }
+      ],
+      "prio": 0,
+      "set": "",
+      "text": "",
+      "spells": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "y_duel",
+      "champ": "Yorick",
+      "kind": "pick",
+      "name": "Duelliste en face",
+      "conds": [
+        {
+          "t": "opp_is",
+          "names": "Fiora, Jax, Wukong"
+        }
+      ],
+      "prio": 1,
+      "set": "",
+      "text": "Duel difficile",
+      "bonus": -1
+    },
+    {
+      "id": "y_runes",
+      "champ": "Yorick",
+      "kind": "runes",
+      "name": "Runes par défaut",
+      "conds": [],
+      "prio": 1,
+      "set": "s_grasp",
+      "text": ""
+    },
+    {
+      "id": "y_runes_jg",
+      "champ": "Yorick",
+      "kind": "runes",
+      "name": "Contre un juggernaut",
+      "conds": [
+        {
+          "t": "opp_tag",
+          "tag": "JG"
+        }
+      ],
+      "prio": 5,
+      "set": "s_conq",
+      "text": ""
+    },
+    {
+      "id": "y_build",
+      "champ": "Yorick",
+      "kind": "build",
+      "name": "Build par défaut",
+      "conds": [],
+      "prio": 1,
+      "set": "s_damage",
+      "text": ""
+    },
+    {
+      "id": "y_build_fl",
+      "champ": "Yorick",
+      "kind": "build",
+      "name": "Peu de frontline chez nous",
+      "conds": [
+        {
+          "t": "a_count",
+          "tag": "FL",
+          "op": "<=",
+          "n": 1
+        }
+      ],
+      "prio": 3,
+      "set": "s_tank",
+      "text": ""
+    },
+    {
+      "id": "m_tip",
+      "champ": "Dr. Mundo",
+      "kind": "conseil",
+      "name": "Conseil",
+      "conds": [],
+      "prio": 1,
+      "set": "",
+      "text": "Récupère tes vagues."
+    }
+  ],
+  "sets": [
+    {
+      "id": "s_grasp",
+      "champ": "Yorick",
+      "kind": "runes",
+      "name": "Poigne exemple",
+      "desc": "",
+      "p": 8400,
+      "key": 8437,
+      "pr": [
+        8446,
+        8444,
+        8451
+      ],
+      "s": 8000,
+      "sr": [
+        9111,
+        9104
+      ],
+      "sh": [
+        5005,
+        5008,
+        5011
+      ]
+    },
+    {
+      "id": "s_conq",
+      "champ": "Yorick",
+      "kind": "runes",
+      "name": "Conquérant exemple",
+      "desc": "",
+      "p": 8000,
+      "key": 8010,
+      "pr": [
+        9111,
+        9104,
+        8299
+      ],
+      "s": 8400,
+      "sr": [
+        8444,
+        8451
+      ],
+      "sh": [
+        5005,
+        5008,
+        5011
+      ]
+    },
+    {
+      "id": "s_damage",
+      "champ": "Yorick",
+      "kind": "build",
+      "name": "Dégâts exemple",
+      "desc": "",
+      "items": {
+        "start": [
+          "1054",
+          "2003"
+        ],
+        "boots": [
+          "3047"
+        ],
+        "core": [
+          "3078",
+          "3071"
+        ],
+        "sit": [
+          "3065"
+        ]
+      },
+      "sorts": ""
+    },
+    {
+      "id": "s_tank",
+      "champ": "Yorick",
+      "kind": "build",
+      "name": "Tank exemple",
+      "desc": "",
+      "items": {
+        "start": [
+          "1054",
+          "2003"
+        ],
+        "boots": [
+          "3047"
+        ],
+        "core": [
+          "3068",
+          "Bastionbreaker"
+        ],
+        "sit": [
+          "3065"
+        ]
+      },
+      "sorts": ""
+    }
+  ],
+  "pool": [
+    {
+      "name": "Yorick",
+      "lvl": "main"
+    },
+    {
+      "name": "Dr. Mundo",
+      "lvl": "conf"
+    },
+    {
+      "name": "Gnar",
+      "lvl": "dep"
+    },
+    {
+      "name": "Nasus",
+      "lvl": "dep"
+    }
+  ]
+}

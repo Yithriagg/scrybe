@@ -1,0 +1,121 @@
+{
+  "actions": [
+    [
+      {
+        "actorCellId": 0,
+        "championId": 45,
+        "completed": true,
+        "duration": 0,
+        "id": 0,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+      }
+    ]
+  ],
+  "allowBattleBoost": false,
+  "allowDuplicatePicks": false,
+  "allowLockedEvents": false,
+  "allowPlayerPickSameChampion": false,
+  "allowRerolling": false,
+  "allowSkinSelection": true,
+  "allowSubsetChampionPicks": false,
+  "bans": {
+    "myTeamBans": [],
+    "numBans": 0,
+    "theirTeamBans": []
+  },
+  "benchChampions": [],
+  "benchEnabled": false,
+  "boostableSkinCount": 0,
+  "chatDetails": {
+    "mucJwtDto": {
+      "channelClaim": "<chat-1>",
+      "domain": "<chat-2>",
+      "jwt": "<chat-3>",
+      "targetRegion": "<chat-4>"
+    },
+    "multiUserChatId": "<chat-1>",
+    "multiUserChatPassword": "<chat-3>"
+  },
+  "counter": 5,
+  "disallowBanningTeammateHoveredChampions": true,
+  "gameId": "<game>",
+  "hasSimultaneousBans": true,
+  "hasSimultaneousPicks": true,
+  "id": "<uuid-5>",
+  "isCustomGame": true,
+  "isLegacyChampSelect": false,
+  "isSpectating": false,
+  "localPlayerCellId": 0,
+  "lockedEventIndex": -1,
+  "myTeam": [
+    {
+      "assignedPosition": "top",
+      "cellId": 0,
+      "championId": 45,
+      "championPickIntent": 0,
+      "gameName": "<name-6>",
+      "internalName": "",
+      "isAutofilled": false,
+      "isHumanoid": false,
+      "nameVisibilityType": "VISIBLE",
+      "obfuscatedPuuid": "",
+      "obfuscatedSummonerId": 0,
+      "pickMode": 0,
+      "pickTurn": 0,
+      "playerAlias": "",
+      "playerType": "",
+      "puuid": "<puuid-7>",
+      "selectedSkinId": 45008,
+      "spell1Id": 14,
+      "spell2Id": 4,
+      "summonerId": "<summoner-8>",
+      "tagLine": "<tag-9>",
+      "team": 1,
+      "wardSkinId": -1
+    }
+  ],
+  "pickOrderSwaps": [],
+  "positionSwaps": [],
+  "queueId": 3100,
+  "rerollsRemaining": 0,
+  "showQuitButton": true,
+  "skipChampionSelect": false,
+  "theirTeam": [
+    {
+      "assignedPosition": "",
+      "cellId": 1,
+      "championId": 0,
+      "championPickIntent": 0,
+      "gameName": "",
+      "internalName": "",
+      "isAutofilled": false,
+      "isHumanoid": false,
+      "nameVisibilityType": "HIDDEN",
+      "obfuscatedPuuid": "",
+      "obfuscatedSummonerId": 0,
+      "pickMode": 0,
+      "pickTurn": 0,
+      "playerAlias": "",
+      "playerType": "",
+      "puuid": "",
+      "selectedSkinId": 0,
+      "spell1Id": 0,
+      "spell2Id": 0,
+      "summonerId": 0,
+      "tagLine": "",
+      "team": 2,
+      "wardSkinId": -1
+    }
+  ],
+  "timer": {
+    "adjustedTimeLeftInPhase": 10000,
+    "internalNowInEpochMs": 0,
+    "isInfinite": false,
+    "phase": "FINALIZATION",
+    "totalTimeInPhase": 10000
+  },
+  "trades": []
+}

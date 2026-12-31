@@ -1,0 +1,194 @@
+{
+  "format": "grimoire-guide-import",
+  "version": 1,
+  "champ": "Yorick",
+  "source": "Guide Yorick d'exemple",
+  "_note": "Invented guide, for the tests.",
+  "tags": [
+    {
+      "c": "TP",
+      "l": "Tank PV",
+      "g": "Profil"
+    },
+    {
+      "c": "AA",
+      "l": "Auto-attaques",
+      "g": "Profil"
+    }
+  ],
+  "removeRules": [
+    "y_duel",
+    "y_runes",
+    "y_runes_jg"
+  ],
+  "sets": [
+    {
+      "id": "e_r1",
+      "champ": "Yorick",
+      "kind": "runes",
+      "name": "Page exemple",
+      "desc": "",
+      "p": 8400,
+      "key": 8437,
+      "pr": [
+        8446,
+        8473,
+        8453
+      ],
+      "s": 8000,
+      "sr": [
+        9111,
+        9104
+      ],
+      "sh": [
+        5005,
+        5008,
+        5011
+      ],
+      "source": "Guide Yorick d'exemple, p. 1"
+    },
+    {
+      "id": "e_r2",
+      "champ": "Yorick",
+      "kind": "runes",
+      "name": "Page à vérifier",
+      "desc": "",
+      "p": 8000,
+      "key": 8010,
+      "pr": [
+        9111,
+        9104,
+        8299
+      ],
+      "s": 8400,
+      "sr": [
+        8444,
+        8451
+      ],
+      "sh": [
+        5005,
+        5008,
+        5011
+      ],
+      "source": "Guide Yorick d'exemple, p. 2",
+      "review": "Fragment à vérifier"
+    },
+    {
+      "id": "e_b1",
+      "champ": "Yorick",
+      "kind": "build",
+      "name": "Build exemple",
+      "desc": "",
+      "items": {
+        "start": [
+          "1054",
+          "2003"
+        ],
+        "boots": [
+          "3047"
+        ],
+        "core": [
+          "3078",
+          "3053"
+        ],
+        "sit": [
+          "3065"
+        ]
+      },
+      "sorts": "",
+      "source": "Guide Yorick d'exemple, p. 3"
+    }
+  ],
+  "rules": [
+    {
+      "id": "e_1",
+      "champ": "Yorick",
+      "kind": "runes",
+      "name": "Défaut – runes",
+      "conds": [],
+      "prio": 1,
+      "set": "e_r1",
+      "text": "",
+      "source": "Guide Yorick d'exemple"
+    },
+    {
+      "id": "e_2",
+      "champ": "Yorick",
+      "kind": "runes",
+      "name": "Darius – runes",
+      "conds": [
+        {
+          "t": "opp_is",
+          "names": "Darius"
+        }
+      ],
+      "prio": 5,
+      "set": "e_r2",
+      "text": "",
+      "source": "Guide Yorick d'exemple"
+    },
+    {
+      "id": "e_3",
+      "champ": "Yorick",
+      "kind": "build",
+      "name": "Darius – build",
+      "conds": [
+        {
+          "t": "opp_is",
+          "names": "Darius"
+        }
+      ],
+      "prio": 5,
+      "set": "e_b1",
+      "text": "",
+      "source": "Guide Yorick d'exemple"
+    },
+    {
+      "id": "e_4",
+      "champ": "Yorick",
+      "kind": "sorts",
+      "name": "Darius – sorts",
+      "conds": [
+        {
+          "t": "opp_is",
+          "names": "Darius"
+        }
+      ],
+      "prio": 5,
+      "set": "",
+      "text": "",
+      "spells": [
+        14,
+        6
+      ],
+      "source": "Guide Yorick d'exemple"
+    },
+    {
+      "id": "e_5",
+      "champ": "Yorick",
+      "kind": "conseil",
+      "name": "Contre les tanks",
+      "conds": [
+        {
+          "t": "opp_is",
+          "names": "Dr. Mundo, Ornn"
+        }
+      ],
+      "prio": 2,
+      "set": "",
+      "text": "Joue les échanges longs.",
+      "source": "Guide Yorick d'exemple"
+    },
+    {
+      "id": "e_6",
+      "champ": "Yorick",
+      "kind": "conseil",
+      "name": "Toujours",
+      "conds": [],
+      "prio": 1,
+      "set": "",
+      "text": "Pose le mur derrière lui.",
+      "source": "Guide Yorick d'exemple"
+    }
+  ]
+}

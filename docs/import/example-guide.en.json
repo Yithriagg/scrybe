@@ -1,0 +1,135 @@
+{
+  "format": "lol-helper-pack",
+  "version": 1,
+  "id": "nasus-example",
+  "title": "Nasus top (conversion example)",
+  "author": "Scrybe",
+  "source": "Made-up example for the documentation",
+  "description": "A small Nasus guide converted by hand to show the format.",
+  "patch": "16.24",
+  "language": "en",
+  "runePages": [
+    {
+      "id": "grasp",
+      "champion": "Nasus",
+      "name": "Grasp – default",
+      "description": "Safe page to hold the lane and stack.",
+      "primaryTree": "Resolve",
+      "keystone": "Grasp of the Undying",
+      "primaryRunes": ["Demolish", "Second Wind", "Overgrowth"],
+      "secondaryTree": "Precision",
+      "secondaryRunes": ["Triumph", "Legend: Alacrity"],
+      "shards": ["Ability Haste", "Health Scaling", "Health"],
+      "source": "Runes section"
+    },
+    {
+      "id": "surge",
+      "champion": "Nasus",
+      "name": "Stormraider's Surge – ranged lane",
+      "description": "To catch up with a ranged opponent who harasses you.",
+      "primaryTree": "Sorcery",
+      "keystone": "Stormraider's Surge",
+      "primaryRunes": ["Nimbus Cloak", "Celerity", "Waterwalking"],
+      "secondaryTree": "Resolve",
+      "secondaryRunes": ["Second Wind", "Overgrowth"],
+      "shards": ["Ability Haste", "Move Speed", "Health"],
+      "source": "Matchups section",
+      "review": "The guide also mentions Conqueror: check depending on how comfortable you are."
+    }
+  ],
+  "builds": [
+    {
+      "id": "iceborn",
+      "champion": "Nasus",
+      "name": "Iceborn Gauntlet – default",
+      "skillOrder": "Q > E > W",
+      "start": ["Doran's Shield", "Health Potion"],
+      "core": ["Iceborn Gauntlet", "Spirit Visage", "Frozen Heart"],
+      "boots": ["Plated Steelcaps"],
+      "situational": ["Randuin's Omen", "Force of Nature", "Thornmail"],
+      "source": "Items section"
+    }
+  ],
+  "rules": [
+    {
+      "id": "runes-default",
+      "champion": "Nasus",
+      "name": "Default runes",
+      "kind": "runes",
+      "priority": 1,
+      "runePage": "grasp",
+      "source": "Runes section"
+    },
+    {
+      "id": "runes-ranged",
+      "champion": "Nasus",
+      "name": "Ranged opponent",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        { "type": "myLane", "lane": "top" },
+        { "type": "opponentTag", "tag": "RG" }
+      ],
+      "runePage": "surge",
+      "text": "Hard lane: farm with Q under your tower and wait for level 6.",
+      "source": "Matchups section"
+    },
+    {
+      "id": "build-default",
+      "champion": "Nasus",
+      "name": "Default build",
+      "kind": "build",
+      "priority": 1,
+      "build": "iceborn",
+      "source": "Items section"
+    },
+    {
+      "id": "spells-default",
+      "champion": "Nasus",
+      "name": "Default summoner spells",
+      "kind": "spells",
+      "priority": 1,
+      "spells": ["Flash", "Teleport"],
+      "source": "Spells section"
+    },
+    {
+      "id": "spells-duel",
+      "champion": "Nasus",
+      "name": "Against a duelist",
+      "kind": "spells",
+      "priority": 4,
+      "when": [{ "type": "opponentIs", "champions": ["Fiora", "Camille", "Jax"] }],
+      "spells": ["Flash", "Ghost"],
+      "text": "Ghost to stick to your target with your W and R.",
+      "source": "Matchups section"
+    },
+    {
+      "id": "anti-heal",
+      "champion": "Nasus",
+      "name": "Lots of healing on the enemy team",
+      "kind": "item",
+      "priority": 2,
+      "when": [{ "type": "enemyCount", "tag": "HL", "op": ">=", "count": 2 }],
+      "text": "Thornmail as your second item.",
+      "source": "Items section"
+    },
+    {
+      "id": "stacks",
+      "champion": "Nasus",
+      "name": "Stacks",
+      "kind": "tip",
+      "text": "Aim for 100 stacks at 10 minutes: don't miss a single minion with Q.",
+      "source": "Lane section"
+    },
+    {
+      "id": "pick-tanks",
+      "champion": "Nasus",
+      "name": "Lots of tanks on the enemy team",
+      "kind": "pick",
+      "when": [{ "type": "enemyCount", "tag": "TK", "op": ">=", "count": 2 }],
+      "bonus": 1,
+      "text": "Your W and your stacks melt tanks.",
+      "source": "Picks section"
+    }
+  ]
+}

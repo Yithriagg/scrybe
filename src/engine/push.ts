@@ -1,0 +1,93 @@
+/**
+ * What "Appliquer dans le client" sends (SPEC §7), built from the chosen rules and sets. Pure:
+ * the Rust side (src-tauri/src/lcu/push.rs) only talks to the client.
+ */
+
+import { t, type MessageKey } from '../lib/i18n.svelte';
+import { isItemId, isLegacy, type AnySet, type BuildList, type Rule } from '../lib/model';
+import { spellSlots } from './recommend';
+
+/** Mirrors `RunePage` in src-tauri/src/lcu/push.rs. */
+export interface RunePage {
+  primaryStyleId: number;
+  subStyleId: number;
+  /** Keystone, 3 primary runes, 2 secondary runes, 3 shards. */
+  selectedPerkIds: number[];
+}
+
+/** Mirrors `ItemSet` in src-tauri/src/lcu/push.rs. */
+export interface ItemSet {
+  championKey: number;
+  title: string;
+  blocks: { type: string; items: string[] }[];
+}
+
+/** Mirrors `Spells` in src-tauri/src/lcu/push.rs: spell1Id is on D, spell2Id on F. */
+export interface Spells {
+  spell1Id: number;
+  spell2Id: number;
+}
+
+/** Mirrors `PushRequest` in src-tauri/src/lcu/push.rs. */
+export interface PushRequest {
+  runes?: RunePage;
+  /** A page the user agreed to replace when no page slot is free. */
+  replacePageId?: number;
+  itemSet?: ItemSet;
+  spells?: Spells;
+}
+
+export const ITEM_SET_PREFIX = 'Grimoire – ';
+/** Item set blocks, titled in the interface language (the titles show in the client). */
+const BLOCKS: [BuildList, MessageKey][] = [
+  ['start', 'draft.push.block.start'],
+  ['core', 'draft.push.block.core'],
+  ['boots', 'draft.push.block.boots'],
+  ['sit', 'draft.push.block.sit'],
+];
+const SETS_TAB = () => ({ tab: t('common.tab.sets') });
+
+/** A part that cannot be sent, with the reason in the interface language. */
+export interface Problem {
+  problem: string;
+}
+
+export function runePage(set: AnySet | undefined): RunePage | Problem {
+  if (!set) return { problem: t('draft.push.noRunes') };
+  if (isLegacy(set) || set.kind !== 'runes') {
+    return { problem: t('draft.push.legacyRunes', SETS_TAB()) };
+  }
+  const ids = [set.key, ...set.pr, ...set.sr, ...set.sh];
+  if (ids.length !== 9 || ids.some((id) => !id) || !set.p || !set.s) {
+    return { problem: t('draft.push.incompleteRunes', SETS_TAB()) };
+  }
+  return { primaryStyleId: set.p, subStyleId: set.s, selectedPerkIds: ids as number[] };
+}
+
+export function itemSet(
+  set: AnySet | undefined,
+  championKey: number,
+): (ItemSet & { skipped: string[] }) | Problem {
+  if (!set) return { problem: t('draft.push.noBuild') };
+  if (isLegacy(set) || set.kind !== 'build') {
+    return { problem: t('draft.push.legacyBuild', SETS_TAB()) };
+  }
+  const skipped: string[] = [];
+  const blocks = BLOCKS.map(([list, key]) => {
+    const entries = set.items[list] ?? [];
+    skipped.push(...entries.filter((e) => !isItemId(e)));
+    return { type: t(key), items: entries.filter(isItemId) };
+  }).filter((block) => block.items.length > 0);
+  if (!blocks.length) return { problem: t('draft.push.noItems') };
+  return { championKey, title: `${ITEM_SET_PREFIX}${set.name}`, blocks, skipped };
+}
+
+export function spells(rule: Rule | undefined, flashKey: 'D' | 'F'): Spells | Problem {
+  const slots = spellSlots(rule?.spells ?? [], flashKey);
+  if (!slots) return { problem: t('draft.push.noSpells') };
+  return { spell1Id: slots[0], spell2Id: slots[1] };
+}
+
+export function isProblem<T extends object>(value: T | Problem): value is Problem {
+  return 'problem' in value;
+}

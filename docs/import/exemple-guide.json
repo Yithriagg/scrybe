@@ -1,0 +1,135 @@
+{
+  "format": "lol-helper-pack",
+  "version": 1,
+  "id": "nasus-exemple",
+  "title": "Nasus top (exemple de conversion)",
+  "author": "Scrybe",
+  "source": "Exemple fictif pour la documentation",
+  "description": "Petit guide Nasus converti à la main pour montrer le format.",
+  "patch": "16.24",
+  "language": "fr",
+  "runePages": [
+    {
+      "id": "poigne",
+      "champion": "Nasus",
+      "name": "Poigne – défaut",
+      "description": "Page sûre pour tenir la lane et stacker.",
+      "primaryTree": "Volonté",
+      "keystone": "Poigne de l'immortel",
+      "primaryRunes": ["Démolition", "Second souffle", "Surcroissance"],
+      "secondaryTree": "Précision",
+      "secondaryRunes": ["Triomphe", "Légende : alacrité"],
+      "shards": ["Accélération de compétence", "PV croissants", "PV"],
+      "source": "partie Runes"
+    },
+    {
+      "id": "phase",
+      "champion": "Nasus",
+      "name": "Assaut du maraudeur – lane à distance",
+      "description": "Pour revenir sur un adversaire à distance qui te harcèle.",
+      "primaryTree": "Sorcery",
+      "keystone": "Stormraider's Surge",
+      "primaryRunes": ["Nimbus Cloak", "Celerity", "Waterwalking"],
+      "secondaryTree": "Resolve",
+      "secondaryRunes": ["Second Wind", "Overgrowth"],
+      "shards": ["Ability Haste", "Move Speed", "Health"],
+      "source": "partie Matchups",
+      "review": "Le guide cite aussi Conquérant : à vérifier selon ton aisance."
+    }
+  ],
+  "builds": [
+    {
+      "id": "givre",
+      "champion": "Nasus",
+      "name": "Gantelet givrant – défaut",
+      "skillOrder": "Q > E > W",
+      "start": ["Bouclier de Doran", "Potion de soin"],
+      "core": ["Gantelet givrant", "Visage spirituel", "Cœur gelé"],
+      "boots": ["Coques en acier"],
+      "situational": ["Présage de Randuin", "Force de la nature", "Cotte épineuse"],
+      "source": "partie Objets"
+    }
+  ],
+  "rules": [
+    {
+      "id": "runes-defaut",
+      "champion": "Nasus",
+      "name": "Runes par défaut",
+      "kind": "runes",
+      "priority": 1,
+      "runePage": "poigne",
+      "source": "partie Runes"
+    },
+    {
+      "id": "runes-distance",
+      "champion": "Nasus",
+      "name": "Adversaire à distance",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        { "type": "myLane", "lane": "top" },
+        { "type": "opponentTag", "tag": "RG" }
+      ],
+      "runePage": "phase",
+      "text": "Lane difficile : farme au Q sous ta tour et attends le niveau 6.",
+      "source": "partie Matchups"
+    },
+    {
+      "id": "build-defaut",
+      "champion": "Nasus",
+      "name": "Build par défaut",
+      "kind": "build",
+      "priority": 1,
+      "build": "givre",
+      "source": "partie Objets"
+    },
+    {
+      "id": "sorts-defaut",
+      "champion": "Nasus",
+      "name": "Sorts par défaut",
+      "kind": "spells",
+      "priority": 1,
+      "spells": ["Saut éclair", "Téléportation"],
+      "source": "partie Sorts"
+    },
+    {
+      "id": "sorts-duel",
+      "champion": "Nasus",
+      "name": "Contre un duelliste",
+      "kind": "spells",
+      "priority": 4,
+      "when": [{ "type": "opponentIs", "champions": ["Fiora", "Camille", "Jax"] }],
+      "spells": ["Flash", "Ghost"],
+      "text": "Fantôme pour coller ta cible avec ton W et ton R.",
+      "source": "partie Matchups"
+    },
+    {
+      "id": "anti-heal",
+      "champion": "Nasus",
+      "name": "Beaucoup de soins en face",
+      "kind": "item",
+      "priority": 2,
+      "when": [{ "type": "enemyCount", "tag": "HL", "op": ">=", "count": 2 }],
+      "text": "Cotte épineuse en deuxième objet.",
+      "source": "partie Objets"
+    },
+    {
+      "id": "stacks",
+      "champion": "Nasus",
+      "name": "Stacks",
+      "kind": "tip",
+      "text": "Vise 100 stacks à 10 minutes : ne rate aucun sbire au Q.",
+      "source": "partie Lane"
+    },
+    {
+      "id": "pick-tanks",
+      "champion": "Nasus",
+      "name": "Beaucoup de tanks en face",
+      "kind": "pick",
+      "when": [{ "type": "enemyCount", "tag": "TK", "op": ">=", "count": 2 }],
+      "bonus": 1,
+      "text": "Ton W et tes stacks font fondre les tanks.",
+      "source": "partie Picks"
+    }
+  ]
+}

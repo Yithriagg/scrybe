@@ -1,0 +1,234 @@
+{
+  "format": "lol-helper-pack",
+  "version": 1,
+  "id": "exemple-gnar",
+  "title": "Example: Gnar",
+  "author": "Scrybe",
+  "description": "Example rules to see how to write them. Change or delete them freely.",
+  "patch": "16.24.1",
+  "language": "en",
+  "tags": [
+    {
+      "code": "AD",
+      "label": "AD",
+      "group": "Dégâts"
+    },
+    {
+      "code": "BR",
+      "label": "Bruiser",
+      "group": "Classe"
+    },
+    {
+      "code": "FL",
+      "label": "Frontline",
+      "group": "Rôle"
+    },
+    {
+      "code": "EG",
+      "label": "Engage",
+      "group": "Rôle"
+    },
+    {
+      "code": "CC",
+      "label": "Heavy CC",
+      "group": "Rôle"
+    },
+    {
+      "code": "RG",
+      "label": "Ranged",
+      "group": "Profil"
+    }
+  ],
+  "champions": {
+    "Gnar": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "FL",
+        "EG",
+        "CC",
+        "RG"
+      ]
+    }
+  },
+  "runePages": [
+    {
+      "id": "gn_r_fleet",
+      "champion": "Gnar",
+      "name": "Fleet Footwork – ranged lane",
+      "primaryTree": 8000,
+      "keystone": 8021,
+      "primaryRunes": [
+        9111,
+        9104,
+        8299
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8444,
+        8242
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Against another ranged top: sustain and mobility to win auto-attack trades."
+    },
+    {
+      "id": "gn_r_grasp",
+      "champion": "Gnar",
+      "name": "Grasp – default",
+      "primaryTree": 8400,
+      "keystone": 8437,
+      "primaryRunes": [
+        8446,
+        8444,
+        8451
+      ],
+      "secondaryTree": 8000,
+      "secondaryRunes": [
+        9111,
+        9104
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Standard page: Grasp of the Undying procs easily with your ranged attacks as Mini Gnar."
+    }
+  ],
+  "builds": [
+    {
+      "id": "gn_b_antiap",
+      "champion": "Gnar",
+      "name": "Anti-AP bruiser",
+      "skillOrder": "Q > W > E",
+      "start": [
+        "1054",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3156",
+        "3065"
+      ],
+      "boots": [
+        "3111"
+      ],
+      "situational": [
+        "3053",
+        "4401"
+      ],
+      "description": "Heavy AP team: Maw of Malmortius and Spirit Visage, Mercury's Treads."
+    },
+    {
+      "id": "gn_b_trinity",
+      "champion": "Gnar",
+      "name": "Trinity bruiser",
+      "skillOrder": "Q > W > E",
+      "start": [
+        "1054",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3071",
+        "3053"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "6333",
+        "3065",
+        "3143"
+      ],
+      "description": "Default build: damage as Mini Gnar, sturdiness as Mega Gnar."
+    }
+  ],
+  "rules": [
+    {
+      "id": "gn_1",
+      "champion": "Gnar",
+      "name": "Default runes",
+      "kind": "runes",
+      "priority": 1,
+      "when": [],
+      "runePage": "gn_r_grasp"
+    },
+    {
+      "id": "gn_2",
+      "champion": "Gnar",
+      "name": "Ranged opponent",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "runePage": "gn_r_fleet",
+      "text": "Auto-attack duel: Fleet Footwork."
+    },
+    {
+      "id": "gn_3",
+      "champion": "Gnar",
+      "name": "Default build",
+      "kind": "build",
+      "priority": 1,
+      "when": [],
+      "build": "gn_b_trinity"
+    },
+    {
+      "id": "gn_4",
+      "champion": "Gnar",
+      "name": "Heavy AP team",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyDamage",
+          "op": ">=",
+          "percent": 60,
+          "damage": "AP"
+        }
+      ],
+      "build": "gn_b_antiap",
+      "text": "At least 60% AP damage on the enemy team."
+    },
+    {
+      "id": "gn_5",
+      "champion": "Gnar",
+      "name": "Game plan",
+      "kind": "tip",
+      "priority": 1,
+      "when": [],
+      "text": "Manage your rage bar: save the Mega Gnar transformation for an engage, ideally knocking enemies into a wall with your R."
+    },
+    {
+      "id": "pk_gn1",
+      "champion": "Gnar",
+      "name": "Gnar against a melee bruiser",
+      "kind": "pick",
+      "priority": 1,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "BR"
+        },
+        {
+          "type": "opponentNotTag",
+          "tag": "RG"
+        }
+      ],
+      "bonus": 1,
+      "text": "Kites melee bruisers"
+    }
+  ]
+}

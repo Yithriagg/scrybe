@@ -1,0 +1,234 @@
+{
+  "format": "lol-helper-pack",
+  "version": 1,
+  "id": "exemple-gnar",
+  "title": "Exemple : Gnar",
+  "author": "Scrybe",
+  "description": "Règles d’exemple pour voir comment en écrire. Modifie-les ou supprime-les librement.",
+  "patch": "16.24.1",
+  "language": "fr",
+  "tags": [
+    {
+      "code": "AD",
+      "label": "AD",
+      "group": "Dégâts"
+    },
+    {
+      "code": "BR",
+      "label": "Bruiser",
+      "group": "Classe"
+    },
+    {
+      "code": "FL",
+      "label": "Frontline",
+      "group": "Rôle"
+    },
+    {
+      "code": "EG",
+      "label": "Engage",
+      "group": "Rôle"
+    },
+    {
+      "code": "CC",
+      "label": "CC lourd",
+      "group": "Rôle"
+    },
+    {
+      "code": "RG",
+      "label": "Distance",
+      "group": "Profil"
+    }
+  ],
+  "champions": {
+    "Gnar": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "FL",
+        "EG",
+        "CC",
+        "RG"
+      ]
+    }
+  },
+  "runePages": [
+    {
+      "id": "gn_r_fleet",
+      "champion": "Gnar",
+      "name": "Jeu de jambes – lane à distance",
+      "primaryTree": 8000,
+      "keystone": 8021,
+      "primaryRunes": [
+        9111,
+        9104,
+        8299
+      ],
+      "secondaryTree": 8400,
+      "secondaryRunes": [
+        8444,
+        8242
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Contre un autre top à distance : sustain et mobilité pour gagner les échanges d'auto-attaques."
+    },
+    {
+      "id": "gn_r_grasp",
+      "champion": "Gnar",
+      "name": "Poigne – défaut",
+      "primaryTree": 8400,
+      "keystone": 8437,
+      "primaryRunes": [
+        8446,
+        8444,
+        8451
+      ],
+      "secondaryTree": 8000,
+      "secondaryRunes": [
+        9111,
+        9104
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ],
+      "description": "Page standard : Poigne se déclenche facilement avec tes attaques à distance en mini Gnar."
+    }
+  ],
+  "builds": [
+    {
+      "id": "gn_b_antiap",
+      "champion": "Gnar",
+      "name": "Bruiser anti-AP",
+      "skillOrder": "Q > W > E",
+      "start": [
+        "1054",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3156",
+        "3065"
+      ],
+      "boots": [
+        "3111"
+      ],
+      "situational": [
+        "3053",
+        "4401"
+      ],
+      "description": "Compo très AP : Maw et Visage spirituel, Mercury's."
+    },
+    {
+      "id": "gn_b_trinity",
+      "champion": "Gnar",
+      "name": "Bruiser Trinity",
+      "skillOrder": "Q > W > E",
+      "start": [
+        "1054",
+        "2003"
+      ],
+      "core": [
+        "3078",
+        "3071",
+        "3053"
+      ],
+      "boots": [
+        "3047"
+      ],
+      "situational": [
+        "6333",
+        "3065",
+        "3143"
+      ],
+      "description": "Build par défaut : dégâts en mini Gnar, solidité en Méga Gnar."
+    }
+  ],
+  "rules": [
+    {
+      "id": "gn_1",
+      "champion": "Gnar",
+      "name": "Runes par défaut",
+      "kind": "runes",
+      "priority": 1,
+      "when": [],
+      "runePage": "gn_r_grasp"
+    },
+    {
+      "id": "gn_2",
+      "champion": "Gnar",
+      "name": "Adversaire à distance",
+      "kind": "runes",
+      "priority": 4,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "runePage": "gn_r_fleet",
+      "text": "Duel d'auto-attaques : Jeu de jambes."
+    },
+    {
+      "id": "gn_3",
+      "champion": "Gnar",
+      "name": "Build par défaut",
+      "kind": "build",
+      "priority": 1,
+      "when": [],
+      "build": "gn_b_trinity"
+    },
+    {
+      "id": "gn_4",
+      "champion": "Gnar",
+      "name": "Compo très AP",
+      "kind": "build",
+      "priority": 3,
+      "when": [
+        {
+          "type": "enemyDamage",
+          "op": ">=",
+          "percent": 60,
+          "damage": "AP"
+        }
+      ],
+      "build": "gn_b_antiap",
+      "text": "Au moins 60 % de dégâts AP en face."
+    },
+    {
+      "id": "gn_5",
+      "champion": "Gnar",
+      "name": "Plan de jeu",
+      "kind": "tip",
+      "priority": 1,
+      "when": [],
+      "text": "Gère ta jauge de rage : garde la transformation en Méga Gnar pour un engage, idéalement en envoyant les ennemis contre un mur avec ton R."
+    },
+    {
+      "id": "pk_gn1",
+      "champion": "Gnar",
+      "name": "Gnar contre un bruiser au corps à corps",
+      "kind": "pick",
+      "priority": 1,
+      "when": [
+        {
+          "type": "opponentTag",
+          "tag": "BR"
+        },
+        {
+          "type": "opponentNotTag",
+          "tag": "RG"
+        }
+      ],
+      "bonus": 1,
+      "text": "Kite les bruisers au corps à corps"
+    }
+  ]
+}

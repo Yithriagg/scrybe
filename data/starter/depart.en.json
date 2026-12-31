@@ -1,0 +1,2520 @@
+{
+  "format": "lol-helper-pack",
+  "version": 1,
+  "id": "depart",
+  "title": "Starter pack",
+  "author": "Scrybe",
+  "description": "Tags, lanes and tags of every champion, and general rules that apply to every champion. Add your own rules on top.",
+  "patch": "16.24.1",
+  "language": "en",
+  "tags": [
+    {
+      "code": "AD",
+      "label": "AD",
+      "group": "Dégâts"
+    },
+    {
+      "code": "AP",
+      "label": "AP",
+      "group": "Dégâts"
+    },
+    {
+      "code": "HY",
+      "label": "Hybrid",
+      "group": "Dégâts"
+    },
+    {
+      "code": "TK",
+      "label": "Tank",
+      "group": "Classe"
+    },
+    {
+      "code": "BR",
+      "label": "Bruiser",
+      "group": "Classe"
+    },
+    {
+      "code": "JG",
+      "label": "Juggernaut",
+      "group": "Classe"
+    },
+    {
+      "code": "AS",
+      "label": "Assassin",
+      "group": "Classe"
+    },
+    {
+      "code": "MG",
+      "label": "Mage",
+      "group": "Classe"
+    },
+    {
+      "code": "CA",
+      "label": "Carry",
+      "group": "Classe"
+    },
+    {
+      "code": "EN",
+      "label": "Enchanter",
+      "group": "Classe"
+    },
+    {
+      "code": "FL",
+      "label": "Frontline",
+      "group": "Rôle"
+    },
+    {
+      "code": "EG",
+      "label": "Engage",
+      "group": "Rôle"
+    },
+    {
+      "code": "PE",
+      "label": "Peel",
+      "group": "Rôle"
+    },
+    {
+      "code": "CC",
+      "label": "Heavy CC",
+      "group": "Rôle"
+    },
+    {
+      "code": "PK",
+      "label": "Poke",
+      "group": "Rôle"
+    },
+    {
+      "code": "SP",
+      "label": "Split-push",
+      "group": "Rôle"
+    },
+    {
+      "code": "HL",
+      "label": "Healing / sustain",
+      "group": "Profil"
+    },
+    {
+      "code": "SH",
+      "label": "Shields",
+      "group": "Profil"
+    },
+    {
+      "code": "RG",
+      "label": "Ranged",
+      "group": "Profil"
+    },
+    {
+      "code": "MB",
+      "label": "Mobile",
+      "group": "Profil"
+    },
+    {
+      "code": "ET",
+      "label": "Strong early",
+      "group": "Profil"
+    },
+    {
+      "code": "LT",
+      "label": "Late scaling",
+      "group": "Profil"
+    },
+    {
+      "code": "TP",
+      "label": "Health tank",
+      "group": "Profil"
+    },
+    {
+      "code": "AA",
+      "label": "Auto-attacks",
+      "group": "Profil"
+    }
+  ],
+  "champions": {
+    "Aatrox": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "FL",
+        "HL"
+      ]
+    },
+    "Ahri": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "MB",
+        "CC",
+        "PK"
+      ]
+    },
+    "Akali": {
+      "lanes": [
+        "mid",
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "MB"
+      ]
+    },
+    "Akshan": {
+      "lanes": [
+        "mid",
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "RG",
+        "MB"
+      ]
+    },
+    "Alistar": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC",
+        "PE",
+        "HL"
+      ]
+    },
+    "Ambessa": {
+      "lanes": [
+        "top",
+        "mid"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "MB"
+      ]
+    },
+    "Amumu": {
+      "lanes": [
+        "jungle",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC"
+      ]
+    },
+    "Anivia": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC",
+        "LT"
+      ]
+    },
+    "Annie": {
+      "lanes": [
+        "mid",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC",
+        "EG"
+      ]
+    },
+    "Aphelios": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "LT",
+        "AA"
+      ]
+    },
+    "Ashe": {
+      "lanes": [
+        "bot",
+        "support"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "CC",
+        "EG",
+        "AA"
+      ]
+    },
+    "AurelionSol": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "LT",
+        "PK"
+      ]
+    },
+    "Aurora": {
+      "lanes": [
+        "mid",
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "MB"
+      ]
+    },
+    "Azir": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "RG",
+        "LT"
+      ]
+    },
+    "Bard": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "CC",
+        "PE",
+        "MB"
+      ]
+    },
+    "Belveth": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "CA",
+        "LT"
+      ]
+    },
+    "Blitzcrank": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "EG",
+        "CC"
+      ]
+    },
+    "Brand": {
+      "lanes": [
+        "support",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK"
+      ]
+    },
+    "Braum": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AD",
+        "TK",
+        "FL",
+        "PE",
+        "CC",
+        "SH"
+      ]
+    },
+    "Briar": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "HL",
+        "EG"
+      ]
+    },
+    "Caitlyn": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "PK",
+        "AA"
+      ]
+    },
+    "Camille": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "SP",
+        "MB",
+        "EG"
+      ]
+    },
+    "Cassiopeia": {
+      "lanes": [
+        "mid",
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "LT"
+      ]
+    },
+    "Chogath": {
+      "lanes": [
+        "top",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "CC",
+        "HL",
+        "TP"
+      ]
+    },
+    "Corki": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "PK",
+        "AA"
+      ]
+    },
+    "Darius": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "BR",
+        "FL",
+        "HL",
+        "ET"
+      ]
+    },
+    "Diana": {
+      "lanes": [
+        "jungle",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "BR",
+        "EG",
+        "MB"
+      ]
+    },
+    "DrMundo": {
+      "lanes": [
+        "top",
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "TK",
+        "FL",
+        "HL",
+        "JG",
+        "TP"
+      ]
+    },
+    "Draven": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "ET",
+        "AA"
+      ]
+    },
+    "Ekko": {
+      "lanes": [
+        "jungle",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "MB",
+        "SH"
+      ]
+    },
+    "Elise": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "ET",
+        "CC"
+      ]
+    },
+    "Evelynn": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "AS"
+      ]
+    },
+    "Ezreal": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "PK",
+        "MB",
+        "AA"
+      ]
+    },
+    "Fiddlesticks": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "EG",
+        "CC",
+        "HL"
+      ]
+    },
+    "Fiora": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "SP",
+        "HL",
+        "MB",
+        "AA"
+      ]
+    },
+    "Fizz": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "MB"
+      ]
+    },
+    "Galio": {
+      "lanes": [
+        "mid",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC",
+        "SH"
+      ]
+    },
+    "Gangplank": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "SP",
+        "LT",
+        "PK"
+      ]
+    },
+    "Garen": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "FL",
+        "BR",
+        "SH"
+      ]
+    },
+    "Gnar": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "FL",
+        "EG",
+        "CC",
+        "RG"
+      ]
+    },
+    "Gragas": {
+      "lanes": [
+        "jungle",
+        "top",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "BR",
+        "FL",
+        "EG",
+        "CC"
+      ]
+    },
+    "Graves": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "AA"
+      ]
+    },
+    "Gwen": {
+      "lanes": [
+        "top",
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "BR",
+        "SP",
+        "HL"
+      ]
+    },
+    "Hecarim": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "FL",
+        "EG",
+        "MB",
+        "HL"
+      ]
+    },
+    "Heimerdinger": {
+      "lanes": [
+        "mid",
+        "top",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK"
+      ]
+    },
+    "Hwei": {
+      "lanes": [
+        "mid",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK",
+        "CC"
+      ]
+    },
+    "Illaoi": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "BR",
+        "HL",
+        "SP"
+      ]
+    },
+    "Irelia": {
+      "lanes": [
+        "top",
+        "mid"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "MB",
+        "HL"
+      ]
+    },
+    "Ivern": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "SH",
+        "PE"
+      ]
+    },
+    "Janna": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "PE",
+        "SH",
+        "CC"
+      ]
+    },
+    "JarvanIV": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "EG",
+        "CC",
+        "FL"
+      ]
+    },
+    "Jax": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "SP",
+        "LT",
+        "AA"
+      ]
+    },
+    "Jayce": {
+      "lanes": [
+        "top",
+        "mid"
+      ],
+      "tags": [
+        "AD",
+        "PK",
+        "RG",
+        "ET"
+      ]
+    },
+    "Jhin": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "PK",
+        "CC",
+        "AA"
+      ]
+    },
+    "Jinx": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "LT",
+        "AA"
+      ]
+    },
+    "KSante": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "TK",
+        "FL",
+        "CC",
+        "TP"
+      ]
+    },
+    "Kaisa": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "HY",
+        "CA",
+        "RG",
+        "MB",
+        "LT"
+      ]
+    },
+    "Kalista": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "ET",
+        "MB",
+        "AA"
+      ]
+    },
+    "Karma": {
+      "lanes": [
+        "support",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "PK",
+        "SH"
+      ]
+    },
+    "Karthus": {
+      "lanes": [
+        "jungle",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "LT"
+      ]
+    },
+    "Kassadin": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "MB",
+        "LT"
+      ]
+    },
+    "Katarina": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "MB"
+      ]
+    },
+    "Kayle": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "HY",
+        "CA",
+        "RG",
+        "LT",
+        "AA"
+      ]
+    },
+    "Kayn": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "BR",
+        "MB"
+      ]
+    },
+    "Kennen": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "EG",
+        "CC",
+        "RG"
+      ]
+    },
+    "Khazix": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "MB"
+      ]
+    },
+    "Kindred": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "AA"
+      ]
+    },
+    "Kled": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "EG",
+        "ET",
+        "MB"
+      ]
+    },
+    "KogMaw": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "HY",
+        "CA",
+        "RG",
+        "LT"
+      ]
+    },
+    "Leblanc": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "MB"
+      ]
+    },
+    "LeeSin": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "AS",
+        "MB",
+        "ET"
+      ]
+    },
+    "Leona": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC"
+      ]
+    },
+    "Lillia": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "MB"
+      ]
+    },
+    "Lissandra": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "EG",
+        "CC"
+      ]
+    },
+    "Locke": {
+      "lanes": [
+        "mid",
+        "jungle",
+        "support"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "MG"
+      ]
+    },
+    "Lucian": {
+      "lanes": [
+        "bot",
+        "mid"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "MB",
+        "ET",
+        "AA"
+      ]
+    },
+    "Lulu": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "PE",
+        "SH",
+        "CC"
+      ]
+    },
+    "Lux": {
+      "lanes": [
+        "support",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK",
+        "CC",
+        "SH"
+      ]
+    },
+    "Malphite": {
+      "lanes": [
+        "top",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC"
+      ]
+    },
+    "Malzahar": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC"
+      ]
+    },
+    "Maokai": {
+      "lanes": [
+        "support",
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC",
+        "HL"
+      ]
+    },
+    "MasterYi": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "HL",
+        "AA"
+      ]
+    },
+    "Mel": {
+      "lanes": [
+        "mid",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK"
+      ]
+    },
+    "Milio": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "PE",
+        "HL",
+        "SH"
+      ]
+    },
+    "MissFortune": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "AA"
+      ]
+    },
+    "MonkeyKing": {
+      "lanes": [
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "EG",
+        "FL"
+      ]
+    },
+    "Mordekaiser": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "JG",
+        "BR",
+        "SH"
+      ]
+    },
+    "Morgana": {
+      "lanes": [
+        "support",
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC",
+        "PE",
+        "SH"
+      ]
+    },
+    "Naafiri": {
+      "lanes": [
+        "mid",
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "MB"
+      ]
+    },
+    "Nami": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "HL",
+        "CC"
+      ]
+    },
+    "Nasus": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "SP",
+        "LT",
+        "HL",
+        "TP"
+      ]
+    },
+    "Nautilus": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC",
+        "SH"
+      ]
+    },
+    "Neeko": {
+      "lanes": [
+        "mid",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "EG",
+        "CC"
+      ]
+    },
+    "Nidalee": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "PK",
+        "MB"
+      ]
+    },
+    "Nilah": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "HL",
+        "SH"
+      ]
+    },
+    "Nocturne": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "EG"
+      ]
+    },
+    "Nunu": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "HL"
+      ]
+    },
+    "Olaf": {
+      "lanes": [
+        "top",
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "BR",
+        "HL",
+        "ET"
+      ]
+    },
+    "Orianna": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC",
+        "SH"
+      ]
+    },
+    "Ornn": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC",
+        "TP"
+      ]
+    },
+    "Pantheon": {
+      "lanes": [
+        "support",
+        "mid",
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "ET",
+        "EG"
+      ]
+    },
+    "Poppy": {
+      "lanes": [
+        "top",
+        "jungle",
+        "support"
+      ],
+      "tags": [
+        "AD",
+        "TK",
+        "FL",
+        "CC",
+        "PE"
+      ]
+    },
+    "Pyke": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "EG",
+        "CC"
+      ]
+    },
+    "Qiyana": {
+      "lanes": [
+        "mid",
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "MB",
+        "CC"
+      ]
+    },
+    "Quinn": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "RG",
+        "SP",
+        "MB"
+      ]
+    },
+    "Rakan": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "EG",
+        "CC",
+        "MB",
+        "HL"
+      ]
+    },
+    "Rammus": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC"
+      ]
+    },
+    "RekSai": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "EG"
+      ]
+    },
+    "Rell": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC"
+      ]
+    },
+    "Renata": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "PE",
+        "SH"
+      ]
+    },
+    "Renekton": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "ET",
+        "HL",
+        "MB"
+      ]
+    },
+    "Rengar": {
+      "lanes": [
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "MB"
+      ]
+    },
+    "Riven": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "SP",
+        "MB",
+        "SH"
+      ]
+    },
+    "Rumble": {
+      "lanes": [
+        "top",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "BR"
+      ]
+    },
+    "Ryze": {
+      "lanes": [
+        "mid",
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "LT",
+        "SH"
+      ]
+    },
+    "Samira": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "MB"
+      ]
+    },
+    "Sejuani": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC"
+      ]
+    },
+    "Senna": {
+      "lanes": [
+        "support",
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "EN",
+        "RG",
+        "HL",
+        "LT",
+        "SH"
+      ]
+    },
+    "Seraphine": {
+      "lanes": [
+        "support",
+        "bot"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "MG",
+        "HL",
+        "SH",
+        "CC"
+      ]
+    },
+    "Sett": {
+      "lanes": [
+        "top",
+        "support"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "BR",
+        "FL",
+        "EG",
+        "SH"
+      ]
+    },
+    "Shaco": {
+      "lanes": [
+        "jungle",
+        "support"
+      ],
+      "tags": [
+        "HY",
+        "AS"
+      ]
+    },
+    "Shen": {
+      "lanes": [
+        "top",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "PE",
+        "SH",
+        "TP"
+      ]
+    },
+    "Shyvana": {
+      "lanes": [
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "HY",
+        "BR",
+        "FL"
+      ]
+    },
+    "Singed": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "SP"
+      ]
+    },
+    "Sion": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "TK",
+        "FL",
+        "EG",
+        "CC",
+        "SH",
+        "TP"
+      ]
+    },
+    "Sivir": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "LT",
+        "AA"
+      ]
+    },
+    "Skarner": {
+      "lanes": [
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "TK",
+        "FL",
+        "EG",
+        "CC"
+      ]
+    },
+    "Smolder": {
+      "lanes": [
+        "bot",
+        "mid"
+      ],
+      "tags": [
+        "HY",
+        "CA",
+        "RG",
+        "LT"
+      ]
+    },
+    "Sona": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "HL",
+        "PE"
+      ]
+    },
+    "Soraka": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "HL",
+        "PE"
+      ]
+    },
+    "Swain": {
+      "lanes": [
+        "mid",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "FL",
+        "HL",
+        "CC"
+      ]
+    },
+    "Sylas": {
+      "lanes": [
+        "mid",
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "AS",
+        "BR",
+        "HL"
+      ]
+    },
+    "Syndra": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC"
+      ]
+    },
+    "TahmKench": {
+      "lanes": [
+        "top",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "PE",
+        "HL",
+        "SH"
+      ]
+    },
+    "Taliyah": {
+      "lanes": [
+        "jungle",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC"
+      ]
+    },
+    "Talon": {
+      "lanes": [
+        "mid",
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "MB"
+      ]
+    },
+    "Taric": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "EN",
+        "PE",
+        "HL",
+        "SH",
+        "CC"
+      ]
+    },
+    "Teemo": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "SP",
+        "RG",
+        "PK"
+      ]
+    },
+    "Thresh": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "EG",
+        "CC",
+        "PE",
+        "SH"
+      ]
+    },
+    "Tristana": {
+      "lanes": [
+        "bot",
+        "mid"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "MB",
+        "LT",
+        "AA"
+      ]
+    },
+    "Trundle": {
+      "lanes": [
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "BR",
+        "SP",
+        "HL",
+        "AA"
+      ]
+    },
+    "Tryndamere": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "SP",
+        "AA",
+        "MB"
+      ]
+    },
+    "TwistedFate": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC"
+      ]
+    },
+    "Twitch": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "HY",
+        "CA",
+        "RG",
+        "LT"
+      ]
+    },
+    "Udyr": {
+      "lanes": [
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "HY",
+        "BR",
+        "FL"
+      ]
+    },
+    "Urgot": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "JG",
+        "BR",
+        "FL",
+        "SH"
+      ]
+    },
+    "Varus": {
+      "lanes": [
+        "bot",
+        "mid"
+      ],
+      "tags": [
+        "HY",
+        "CA",
+        "RG",
+        "PK",
+        "CC"
+      ]
+    },
+    "Vayne": {
+      "lanes": [
+        "bot",
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "LT",
+        "MB",
+        "AA"
+      ]
+    },
+    "Veigar": {
+      "lanes": [
+        "mid",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "CC",
+        "LT"
+      ]
+    },
+    "Velkoz": {
+      "lanes": [
+        "support",
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK"
+      ]
+    },
+    "Vex": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "MB",
+        "CC"
+      ]
+    },
+    "Vi": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "EG",
+        "CC"
+      ]
+    },
+    "Viego": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "AS",
+        "HL"
+      ]
+    },
+    "Viktor": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "LT"
+      ]
+    },
+    "Vladimir": {
+      "lanes": [
+        "mid",
+        "top"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "HL",
+        "LT"
+      ]
+    },
+    "Volibear": {
+      "lanes": [
+        "top",
+        "jungle"
+      ],
+      "tags": [
+        "HY",
+        "BR",
+        "FL",
+        "EG",
+        "HL"
+      ]
+    },
+    "Warwick": {
+      "lanes": [
+        "jungle",
+        "top"
+      ],
+      "tags": [
+        "HY",
+        "BR",
+        "HL"
+      ]
+    },
+    "Xayah": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "AA"
+      ]
+    },
+    "Xerath": {
+      "lanes": [
+        "mid",
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK"
+      ]
+    },
+    "XinZhao": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "EG",
+        "HL"
+      ]
+    },
+    "Yasuo": {
+      "lanes": [
+        "mid",
+        "top",
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "MB",
+        "SH",
+        "AA"
+      ]
+    },
+    "Yone": {
+      "lanes": [
+        "mid",
+        "top"
+      ],
+      "tags": [
+        "HY",
+        "CA",
+        "MB",
+        "SH",
+        "AA"
+      ]
+    },
+    "Yorick": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR",
+        "SP"
+      ]
+    },
+    "Yunara": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "AA"
+      ]
+    },
+    "Yuumi": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "HL",
+        "SH"
+      ]
+    },
+    "Zaahen": {
+      "lanes": [
+        "top"
+      ],
+      "tags": [
+        "AD",
+        "BR"
+      ]
+    },
+    "Zac": {
+      "lanes": [
+        "jungle"
+      ],
+      "tags": [
+        "AP",
+        "TK",
+        "FL",
+        "EG",
+        "CC",
+        "HL"
+      ]
+    },
+    "Zed": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AD",
+        "AS",
+        "MB"
+      ]
+    },
+    "Zeri": {
+      "lanes": [
+        "bot"
+      ],
+      "tags": [
+        "AD",
+        "CA",
+        "RG",
+        "MB",
+        "LT",
+        "AA"
+      ]
+    },
+    "Ziggs": {
+      "lanes": [
+        "mid",
+        "bot"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK",
+        "SP"
+      ]
+    },
+    "Zilean": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "EN",
+        "PE"
+      ]
+    },
+    "Zoe": {
+      "lanes": [
+        "mid"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK"
+      ]
+    },
+    "Zyra": {
+      "lanes": [
+        "support"
+      ],
+      "tags": [
+        "AP",
+        "MG",
+        "PK",
+        "CC"
+      ]
+    }
+  },
+  "runePages": [],
+  "builds": [],
+  "rules": [
+    {
+      "id": "g_1",
+      "champion": "*",
+      "name": "Lots of AP on the enemy team",
+      "kind": "item",
+      "priority": 2,
+      "when": [
+        {
+          "type": "enemyDamage",
+          "op": ">=",
+          "percent": 60,
+          "damage": "AP"
+        }
+      ],
+      "text": "Mercury's Treads + an early magic resist item (Force of Nature, Spirit Visage, Kaenic Rookern)."
+    },
+    {
+      "id": "g_2",
+      "champion": "*",
+      "name": "Several healers on the enemy team",
+      "kind": "item",
+      "priority": 2,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "HL",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "text": "Early anti-heal: Executioner's Calling, then Chempunk Chainsword."
+    },
+    {
+      "id": "g_3",
+      "champion": "*",
+      "name": "Lots of CC on the enemy team",
+      "kind": "item",
+      "priority": 2,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "CC",
+          "op": ">=",
+          "count": 3
+        }
+      ],
+      "text": "Mercury's Treads for the tenacity."
+    },
+    {
+      "id": "g_4",
+      "champion": "*",
+      "name": "Lots of AD on the enemy team",
+      "kind": "item",
+      "priority": 2,
+      "when": [
+        {
+          "type": "enemyDamage",
+          "op": ">=",
+          "percent": 70,
+          "damage": "AD"
+        }
+      ],
+      "text": "Plated Steelcaps and an early armor item."
+    },
+    {
+      "id": "g_5",
+      "champion": "*",
+      "name": "Shields on the enemy team",
+      "kind": "item",
+      "priority": 1,
+      "when": [
+        {
+          "type": "enemyCount",
+          "tag": "SH",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "text": "In a lethality build: Serpent's Fang cuts down their shields."
+    },
+    {
+      "id": "sp_bot",
+      "champion": "*",
+      "name": "Default spells – bot",
+      "kind": "spells",
+      "priority": 0,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "bot"
+        }
+      ],
+      "spells": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "sp_bot_assa",
+      "champion": "*",
+      "name": "Bot against assassins",
+      "kind": "spells",
+      "priority": 2,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "bot"
+        },
+        {
+          "type": "enemyCount",
+          "tag": "AS",
+          "op": ">=",
+          "count": 2
+        }
+      ],
+      "spells": [
+        4,
+        21
+      ],
+      "text": "Barrier to survive the burst."
+    },
+    {
+      "id": "sp_bot_cc",
+      "champion": "*",
+      "name": "Bot against lots of CC",
+      "kind": "spells",
+      "priority": 1,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "bot"
+        },
+        {
+          "type": "enemyCount",
+          "tag": "CC",
+          "op": ">=",
+          "count": 3
+        }
+      ],
+      "spells": [
+        4,
+        1
+      ],
+      "text": "Cleanse to get out of crowd control."
+    },
+    {
+      "id": "sp_jg",
+      "champion": "*",
+      "name": "Default spells – jungle",
+      "kind": "spells",
+      "priority": 0,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "jungle"
+        }
+      ],
+      "spells": [
+        4,
+        11
+      ]
+    },
+    {
+      "id": "sp_mid",
+      "champion": "*",
+      "name": "Default spells – mid",
+      "kind": "spells",
+      "priority": 0,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "mid"
+        }
+      ],
+      "spells": [
+        4,
+        14
+      ]
+    },
+    {
+      "id": "sp_sup",
+      "champion": "*",
+      "name": "Default spells – support",
+      "kind": "spells",
+      "priority": 0,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "support"
+        }
+      ],
+      "spells": [
+        4,
+        14
+      ]
+    },
+    {
+      "id": "sp_t_early",
+      "champion": "*",
+      "name": "Top, strong early",
+      "kind": "spells",
+      "priority": 2,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "top"
+        },
+        {
+          "type": "myTag",
+          "tag": "ET"
+        }
+      ],
+      "spells": [
+        4,
+        14
+      ],
+      "text": "Your champion dominates the first levels: Ignite turns your trades into kills."
+    },
+    {
+      "id": "sp_t_exh",
+      "champion": "*",
+      "name": "Top against an all-in duelist",
+      "kind": "spells",
+      "priority": 5,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "top"
+        },
+        {
+          "type": "opponentIs",
+          "champions": [
+            "Tryndamere",
+            "Fiora",
+            "Jax",
+            "Riven",
+            "Irelia",
+            "Camille",
+            "Yone",
+            "Yasuo",
+            "Olaf"
+          ]
+        }
+      ],
+      "spells": [
+        4,
+        3
+      ],
+      "text": "Exhaust cuts his damage during his all-in: keep it for the moment he commits."
+    },
+    {
+      "id": "sp_t_heal",
+      "champion": "*",
+      "name": "Top against a healing opponent",
+      "kind": "spells",
+      "priority": 2,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "top"
+        },
+        {
+          "type": "opponentTag",
+          "tag": "HL"
+        }
+      ],
+      "spells": [
+        4,
+        14
+      ],
+      "text": "Ignite cuts his healing during trades."
+    },
+    {
+      "id": "sp_t_poke",
+      "champion": "*",
+      "name": "Top against a ranged opponent",
+      "kind": "spells",
+      "priority": 3,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "top"
+        },
+        {
+          "type": "opponentTag",
+          "tag": "RG"
+        }
+      ],
+      "spells": [
+        4,
+        12
+      ],
+      "text": "Poke lane: Teleport brings you back to lane without losing too much farm or XP."
+    },
+    {
+      "id": "sp_t_split",
+      "champion": "*",
+      "name": "Top split-pusher",
+      "kind": "spells",
+      "priority": 3,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "top"
+        },
+        {
+          "type": "myTag",
+          "tag": "SP"
+        }
+      ],
+      "spells": [
+        4,
+        12
+      ],
+      "text": "Teleport lets you split on one side and come back for objectives."
+    },
+    {
+      "id": "sp_top",
+      "champion": "*",
+      "name": "Default spells – top",
+      "kind": "spells",
+      "priority": 0,
+      "when": [
+        {
+          "type": "myLane",
+          "lane": "top"
+        }
+      ],
+      "spells": [
+        4,
+        12
+      ]
+    }
+  ]
+}
