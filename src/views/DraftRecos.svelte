@@ -10,7 +10,13 @@
   import HelpTip from '../components/HelpTip.svelte';
   import SetDetail from '../components/SetDetail.svelte';
   import * as build from '../engine/push';
-  import { choose, spellSlots, type Choice, type Recommendations } from '../engine/recommend';
+  import {
+    choose,
+    skillKeys,
+    spellSlots,
+    type Choice,
+    type Recommendations,
+  } from '../engine/recommend';
   import { conditionText, spellsText, type Names } from '../lib/describe';
   import { draft, type PickKind } from '../lib/draft.svelte';
   import { gameData } from '../lib/gameData.svelte';
@@ -69,7 +75,34 @@
   const label = (kind: PickKind, rule: Rule) =>
     kind === 'sorts' ? spellsText(rule, names) : (setOf(rule)?.name ?? rule.name);
 
-  type Part = 'runes' | 'itemSet' | 'spells';
+  type Part = build.Part;
+
+  /** The skill order of the build shown, next to the summoner spells. */
+  const skills = $derived.by(() => {
+    const set = setOf(builds.rule);
+    return set && 'sorts' in set && set.sorts ? set.sorts : '';
+  });
+
+  /** What "Envoyer" would send now, to compare with what was sent. */
+  const now = $derived.by(() => {
+    const out: build.Sent = {};
+    const page = build.runePage(setOf(runes.rule));
+    if (!build.isProblem(page)) out.runes = JSON.stringify(page);
+    const set = championKey ? build.itemSet(setOf(builds.rule), championKey) : null;
+    if (set && !build.isProblem(set)) {
+      out.itemSet = JSON.stringify({ ...set, skipped: undefined });
+    }
+    const pair = build.spells(spells.rule, flashKey);
+    if (!build.isProblem(pair)) out.spells = JSON.stringify(pair);
+    return out;
+  });
+  /** Sent earlier in this draft, but the recommendation has changed since. */
+  const outdated = $derived(inChampSelect ? build.changedParts(draft.sent, now) : []);
+  const PART_LABELS = {
+    spells: 'draft.recos.part.spells',
+    runes: 'draft.recos.part.runes',
+    itemSet: 'draft.recos.part.itemSet',
+  } as const;
 
   /** Builds the request for the asked parts; what cannot be sent becomes a ✗ line. */
   async function apply(parts: Part[]) {
@@ -231,7 +264,21 @@
   </p>
   {#if provisional}<p class="muted small">{provisional}</p>{/if}
 
-  {#if push.lines.length}
+  {#if outdated.length}
+    <div class="outdated" role="status">
+      <p>
+        <strong>{t('draft.recos.outdated')}</strong>
+        {t('draft.recos.outdatedParts', {
+          parts: outdated.map((part) => t(PART_LABELS[part])).join(', '),
+        })}
+      </p>
+      <button class="btn primary" onclick={() => apply(outdated)} disabled={push.busy}>
+        {t('draft.recos.resend')}
+      </button>
+    </div>
+  {/if}
+
+  {#if push.lines.length && !(outdated.length && push.lines.every((line) => line.ok))}
     <ul class="report" aria-live="polite">
       {#each push.lines as line, i (i)}
         <li class:ok={line.ok}>{line.ok ? '✓' : '✗'} {line.text}</li>
@@ -274,6 +321,22 @@
         {:else}
           {@render none('sorts')}
         {/if}
+        {#if skills}
+          {@const keys = skillKeys(skills)}
+          <div class="skills">
+            <h4>{t('draft.recos.skillOrder')}</h4>
+            {#if keys}
+              <p class="keys">
+                {#each keys as key, i (i)}
+                  {#if i}<span aria-hidden="true">›</span>{/if}
+                  <kbd class="skill">{key}</kbd>
+                {/each}
+              </p>
+            {:else}
+              <p>{skills}</p>
+            {/if}
+          </div>
+        {/if}
       </div>
     {/key}
 
@@ -296,7 +359,7 @@
           </div>
           {#if rule}
             <p class="set-name">{set?.name ?? t('draft.recos.setMissing')}</p>
-            {#if set}<SetDetail {set} />{/if}
+            {#if set}<SetDetail {set} skills={false} />{/if}
             {@render alternatives(group.kind as PickKind, group.choice)}
             {@render why(rule, set)}
           {:else}
@@ -537,6 +600,61 @@
     background: var(--panel-3);
     font-size: 13px;
     font-weight: 700;
+  }
+
+  .skills {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .skills h4 {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .skills p {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .skills .keys {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 22px;
+  }
+
+  kbd.skill {
+    width: 38px;
+    height: 38px;
+    border-color: var(--accent);
+    color: var(--accent);
+    font-size: 20px;
+  }
+
+  .outdated {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-left: 4px solid var(--warn);
+    border-radius: var(--radius);
+    background: var(--warn-bg);
+  }
+
+  .outdated p {
+    flex: 1 1 260px;
+    margin: 0;
+  }
+
+  .outdated strong {
+    color: var(--warn);
   }
 
   .alts {

@@ -91,3 +91,15 @@ export function spells(rule: Rule | undefined, flashKey: 'D' | 'F'): Spells | Pr
 export function isProblem<T extends object>(value: T | Problem): value is Problem {
   return 'problem' in value;
 }
+
+export type Part = 'runes' | 'itemSet' | 'spells';
+
+/** What was sent for each part, or would be sent now, as comparable text. */
+export type Sent = Partial<Record<Part, string>>;
+
+/** The parts already sent that would now be sent differently. */
+export function changedParts(sent: Sent, now: Sent): Part[] {
+  return (['spells', 'runes', 'itemSet'] as const).filter(
+    (part) => sent[part] !== undefined && now[part] !== undefined && sent[part] !== now[part],
+  );
+}

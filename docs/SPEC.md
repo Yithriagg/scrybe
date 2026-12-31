@@ -172,6 +172,7 @@ interface Draft {
 - **Allies**: in ranked or normal draft, the LCU gives `assignedPosition` for the user's team. Use it. In blind or custom games it is empty: fall back to lane guessing.
 - **Enemies**: the LCU does not give enemy positions. Use **lane guessing** (below) and let the user fix it by **drag and drop** (plus a tap-to-swap alternative). After a manual change, set `manual = true` and stop auto-guessing until reset.
 - In the app (`src/engine/draft.ts`), a manual swap freezes every champion already shown in that column on its lane. A champion picked later is still guessed, among the free lanes only. Allies can be swapped the same way (useful in blind and custom games, where they are guessed too). Manual changes are dropped when a new champion select starts.
+- While a slot is being moved, the possible slots are dashed, the other team is dimmed and the slot under the pointer says what will happen. The move follows the champion's seat, not its lane: a new pick can make the app guess the lanes again meanwhile. Once every enemy is known, the app asks to **confirm the lane opponent**, until the user confirms or swaps enemy lanes (not in blind pick).
 - **Blind pick** (`hasSimultaneousPicks` in the session): the client never reveals enemy champions during champion select. The enemy column says so, and the user can set **supposed enemies** by hand, one per lane (a champion picker; drag to move). They are marked "supposé", count as enemies for the rules and the recommendations, are never sent to the client, and are dropped when a new champion select starts. Outside blind pick they are ignored.
 - The user's lane opponent is `enemy[me]`.
 - A champion can appear only once in the draft.
@@ -260,6 +261,8 @@ Round to 0.1. Sort descending. Show each component as a labelled chip (+/−), s
 
 ---
 
+Champions that are banned, picked by the enemy or locked by an ally stay in the list with their score, small and grey. The best one still available is highlighted. A champion an ally only hovers still counts as available.
+
 ## 7. Pushing to the client (Phase 5)
 
 All through a single **"Appliquer dans le client"** button. Each part (runes, items, spells) can also be applied on its own.
@@ -282,6 +285,8 @@ As built (`src/engine/push.ts` builds the request, `src-tauri/src/lcu/push.rs` t
 - Writes are recorded in the journal, with the summoner id masked in the item set path.
 
 ---
+
+The app remembers what it sent during the draft. When the recommendation for a part already sent changes while champion select is live, it says so and offers to send that part again (always on a click).
 
 ## 8. Internet sources (simple option)
 

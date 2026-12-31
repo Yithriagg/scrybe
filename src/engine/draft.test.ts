@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   buildBoard,
   guessLanes,
+  movingLane,
+  opponentToConfirm,
   progress,
   swapLanes,
   swapSupposed,
+  unavailable,
   type ChampSelect,
   type Seat,
 } from './draft';
@@ -180,5 +183,75 @@ describe('progress', () => {
     const blind = select([seat(0, 83)], [seat(5)], 0, true);
     const p = progress(buildBoard(blind, lanesOf, none, { 0: 122 }), blind);
     expect([p.enemiesKnown, p.complete]).toEqual([0, false]);
+  });
+});
+
+describe('moving a slot', () => {
+  const slot = (cellId: number, championId = 1) =>
+    ({ cellId, championId, state: 'locked', isMe: false }) as const;
+
+  it('follows the champion when its lane is guessed again during the move', () => {
+    const moving = { lane: 0, cellId: 5 };
+    expect(movingLane([slot(5), slot(6), null, null, null], moving)).toBe(0);
+    expect(movingLane([slot(7), slot(6), slot(5), null, null], moving)).toBe(2);
+    expect(movingLane([slot(7), slot(6), null, null, null], moving)).toBe(-1);
+  });
+
+  it('keeps an empty lane until a champion takes it', () => {
+    const moving = { lane: 2, cellId: null };
+    expect(movingLane([slot(5), null, null, null, null], moving)).toBe(2);
+    expect(movingLane([slot(5), null, slot(6), null, null], moving)).toBe(-1);
+  });
+});
+
+describe('unavailable champions', () => {
+  const seat = (cellId: number, championId: number, locked = true): Seat => ({
+    cellId,
+    championId,
+    locked,
+    intentId: 0,
+    position: null,
+    spell1Id: 0,
+    spell2Id: 0,
+  });
+  const select: ChampSelect = {
+    localCellId: 0,
+    myTeam: [seat(0, 83), seat(1, 64), seat(2, 103, false)],
+    theirTeam: [seat(5, 122), seat(6, 0)],
+    myBans: [39],
+    theirBans: [92, 0],
+    timerPhase: 'BAN_PICK',
+    timeLeftMs: 0,
+    isCustomGame: false,
+    queueId: 400,
+    blind: false,
+  };
+
+  it('tells bans, enemy picks and locked allies', () => {
+    expect(unavailable(39, select)).toBe('banned');
+    expect(unavailable(92, select)).toBe('banned');
+    expect(unavailable(122, select)).toBe('enemy');
+    expect(unavailable(64, select)).toBe('ally');
+  });
+
+  it('leaves the user’s own pick, hovered champions and the others available', () => {
+    expect(unavailable(83, select)).toBeNull();
+    expect(unavailable(103, select)).toBeNull();
+    expect(unavailable(75, select)).toBeNull();
+    expect(unavailable(0, select)).toBeNull();
+  });
+
+  it('asks to confirm the lane opponent once every enemy is known', () => {
+    const none = { ally: {}, enemy: {} };
+    const lanesOf = (id: number) => LANES[id] ?? [];
+    const mine = { ...select, myTeam: [{ ...seat(0, 83), position: 'top' }] };
+    const partial = buildBoard(mine, lanesOf, none);
+    expect(opponentToConfirm(partial, mine, 0)).toBe(0);
+    const full = { ...mine, theirTeam: [seat(5, 122), seat(6, 254)] };
+    const board = buildBoard(full, lanesOf, none);
+    expect(opponentToConfirm(board, full, 0)).toBe(122);
+    expect(opponentToConfirm(board, full, 122)).toBe(0);
+    expect(opponentToConfirm({ ...board, blind: true }, full, 0)).toBe(0);
+    expect(opponentToConfirm({ ...board, me: -1 }, full, 0)).toBe(0);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { i18n } from '../lib/i18n.svelte';
 import type { BuildSet, LegacySet, Rule, RuneSet } from '../lib/model';
-import { isProblem, itemSet, runePage, spells } from './push';
+import { changedParts, isProblem, itemSet, runePage, spells } from './push';
 
 const page: RuneSet = {
   id: 'r',
@@ -100,5 +100,16 @@ describe('spells', () => {
     expect(spells(rule([4, 12]), 'F')).toEqual({ spell1Id: 12, spell2Id: 4 });
     expect(spells(rule([4, 12]), 'D')).toEqual({ spell1Id: 4, spell2Id: 12 });
     expect(isProblem(spells(undefined, 'F'))).toBe(true);
+  });
+});
+
+describe('changedParts', () => {
+  it('lists only the parts sent that would now differ', () => {
+    const sent = { runes: 'a', spells: 'x' };
+    expect(changedParts(sent, { runes: 'a', spells: 'x', itemSet: 'new' })).toEqual([]);
+    expect(changedParts(sent, { runes: 'b', spells: 'y' })).toEqual(['spells', 'runes']);
+    // Nothing to send instead: no reminder.
+    expect(changedParts(sent, { spells: 'x' })).toEqual([]);
+    expect(changedParts({}, { runes: 'b' })).toEqual([]);
   });
 });

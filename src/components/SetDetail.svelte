@@ -7,7 +7,14 @@
   import { labels, t } from '../lib/i18n.svelte';
   import { BUILD_LISTS, isItemId, isLegacy, type AnySet } from '../lib/model';
 
-  let { set }: { set: AnySet } = $props();
+  let {
+    set,
+    skills = true,
+  }: {
+    set: AnySet;
+    /** Show the skill order (the draft shows it elsewhere, larger). */
+    skills?: boolean;
+  } = $props();
 
   const LEGACY_LABELS: Record<string, string> = labels({
     p: 'edit.setDetail.primary',
@@ -109,10 +116,10 @@
         </ul>
       </div>
     {/each}
-    {#if set.sorts || cost}
+    {#if (skills && set.sorts) || cost}
       <p class="meta">
-        {#if set.sorts}{t('edit.setDetail.skills', { skills: set.sorts })}{/if}
-        {#if set.sorts && cost}·{/if}
+        {#if skills && set.sorts}{t('edit.setDetail.skills', { skills: set.sorts })}{/if}
+        {#if skills && set.sorts && cost}·{/if}
         {#if cost}{t('edit.setDetail.coreCost', { gold: cost })}{/if}
       </p>
     {/if}

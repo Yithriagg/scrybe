@@ -14,6 +14,7 @@ import {
   rankPool,
   recommend,
   scorePick,
+  skillKeys,
   spellSlots,
 } from './recommend';
 import { stats } from './rules';
@@ -212,5 +213,19 @@ describe('choose', () => {
       r('z', { kind: 'build', set: 's2' }),
     ];
     expect(choose(builds).others.map((o) => o.id)).toEqual(['z']);
+  });
+});
+
+describe('skillKeys', () => {
+  it('reads a skill order written as keys', () => {
+    expect(skillKeys('Q > E > W')).toEqual(['Q', 'E', 'W']);
+    expect(skillKeys('a>e>z')).toEqual(['A', 'E', 'Z']);
+  });
+
+  it('leaves free text alone', () => {
+    expect(skillKeys('3 points en W avant le niveau 5')).toBeNull();
+    expect(skillKeys('Q > E, puis W')).toBeNull();
+    expect(skillKeys('Q')).toBeNull();
+    expect(skillKeys('')).toBeNull();
   });
 });

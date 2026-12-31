@@ -225,3 +225,9 @@ export function choose(list: Rule[], pickedId?: string): Choice {
   });
   return { rule, picked: !!pickedRule && pickedRule !== list[0], others };
 }
+
+/** A skill order written as keys ("Q > E > W"), or null when it is free text. */
+export function skillKeys(order: string): string[] | null {
+  const keys = order.split('>').map((key) => key.trim().toUpperCase());
+  return keys.length > 1 && keys.every((key) => /^[A-Z]$/.test(key)) ? keys : null;
+}

@@ -2,6 +2,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import {
   buildBoard,
+  opponentToConfirm,
   swapLanes,
   swapSupposed,
   type Board,
@@ -9,6 +10,7 @@ import {
   type Overrides,
   type Supposed,
 } from '../engine/draft';
+import type { Sent } from '../engine/push';
 import type { LaneDraft } from '../engine/rules';
 import { nextStage, type Stage } from '../engine/stage';
 import { demoSelect } from './demo';
@@ -39,6 +41,14 @@ class DraftStore {
     rules: {},
   });
 
+  /** What was sent to the client during this draft, to tell when it is out of date. */
+  sent = $state<Sent>({});
+  /** The lane opponent the user confirmed or set by hand (champion id). */
+  confirmed = $state(0);
+
+  /** Set by the push store, to forget the report of the previous draft. */
+  onReset = () => {};
+
   board: Board | null = $derived(
     this.select
       ? buildBoard(this.select, (key) => this.#lanes(key), this.overrides, this.supposed)
@@ -57,6 +67,13 @@ class DraftStore {
           me: this.board.me,
         }
       : null,
+  );
+
+  /** The lane opponent the user should confirm before the end of champion select, else 0. */
+  toConfirm: number = $derived(
+    this.live && this.board && this.select
+      ? opponentToConfirm(this.board, this.select, this.confirmed)
+      : 0,
   );
 
   /** The user's lanes for a champion (editable in Champions et tags), else the defaults. */
@@ -118,6 +135,9 @@ class DraftStore {
     this.overrides = { ally: {}, enemy: {} };
     this.supposed = {};
     this.picks = { champ: null, rules: {} };
+    this.sent = {};
+    this.confirmed = 0;
+    this.onReset();
   }
 
   #apply(select: ChampSelect | null) {
@@ -146,6 +166,8 @@ class DraftStore {
       return;
     }
     this.overrides = { ...this.overrides, [side]: swapLanes(this.board[side], a, b) };
+    // The user just looked at the enemy lanes: no need to ask about the opponent they left.
+    if (side === 'enemy') this.confirmed = this.board.enemy[this.board.me]?.championId ?? 0;
   }
 
   /** The alternative the user picked for a kind, if it was picked for this champion. */
@@ -174,6 +196,7 @@ class DraftStore {
 
   reset(side: Side) {
     this.overrides = { ...this.overrides, [side]: {} };
+    if (side === 'enemy') this.confirmed = 0;
   }
 }
 

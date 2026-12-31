@@ -85,7 +85,8 @@ During the draft, each champion in your pool gets a score. It depends on your ma
 ### The board and lanes
 Your team's lanes come from the client. The enemy lanes are **guessed**, from each champion's lane order. In some modes, both are guessed.
 
-- To fix them, **drag a champion** to another lane, or click two slots in the same column to swap them. Escape cancels a swap in progress.
+- To fix them, **drag a champion** to another lane, or click one champion then the other. Possible slots are dashed, and the slot you aim at says "Swap with…" before you let go. Escape cancels a swap in progress.
+- Once every enemy is known, Scrybe asks whether **your lane opponent** is the right one. If not, click the right champion in the question: the lanes are swapped.
 - "Reset my team" and "Reset enemy lanes" go back to the original lanes.
 - Your slot has the "★ You" badge.
 
@@ -99,11 +100,14 @@ In blind pick, the client shows the enemies only on the loading screen: the "Ene
 ### Which champion to play?
 The champions in your pool, ranked by score. Each line says why: mastery, lane, what your team lacks, and the "Pick choice" rules that apply.
 
+A champion that is banned, or already picked by your team or the enemy, stays in the list with its score, but small and grey. The best choice still available is highlighted.
+
 **Team analysis** shows, for each team, the share of AD and AP damage and warnings: no frontline, lots of CC, several healing sources, two or more assassins…
 
 ### Recommendations
 They show as soon as your champion is picked or hovered: summoner spells, rune page, build, then "Items and adjustments" and "Game plan".
 
+- The build's **skill max order** shows in large, under the summoner spells.
 - **"Why?"** shows the rule that applied, its conditions, its text and the description of the page or build.
 - **"Also possible"** lists the other rules that apply. Clicking one replaces the rules' choice on screen, and it is the one that will be sent. "↺ Rules' choice" goes back.
 - **"Provisional"**: the draft isn't finished (your champion isn't locked in, allies or enemies are missing). Results can still change. Matchup rules wait until your lane opponent is known.
@@ -115,6 +119,7 @@ Click **"Send to client"**, or press **Ctrl + Enter** (except while you are typi
 
 - Scrybe updates its "Grimoire" rune page, its "Grimoire – …" item set for that champion, and your spells. It touches nothing else.
 - The **"Send"** button of each block applies only that part (spells, runes or build).
+- If the recommendations change after you send them (a new lane opponent, for example), Scrybe tells you, and **"Send again"** updates what changed.
 - Flash goes on the key chosen in the settings (F by default).
 - If all your rune pages are used, Scrybe asks you which one to replace: only that one is renamed "Grimoire".
 - Spells can only be changed during champion select. Nothing is sent during a game, nor during the demo.

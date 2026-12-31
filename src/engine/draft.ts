@@ -264,3 +264,42 @@ export function progress(board: Board, select: ChampSelect): Progress {
     complete: meLocked && alliesLocked >= allySeats && enemiesKnown >= enemySeats,
   };
 }
+
+/** A slot chosen to be moved: followed by its seat, since guessed lanes can change meanwhile. */
+export interface Moving {
+  lane: number;
+  /** The seat of the champion being moved, or null for an empty lane. */
+  cellId: number | null;
+}
+
+/** Where the slot being moved is now, or -1 once it is no longer on the board. */
+export function movingLane(column: Column, moving: Moving): number {
+  if (moving.cellId === null) return column[moving.lane] ? -1 : moving.lane;
+  return column.findIndex((slot) => slot?.cellId === moving.cellId);
+}
+
+/** Why a champion can no longer be picked by the user. */
+export type Unavailable = 'banned' | 'ally' | 'enemy';
+
+/** Bans and picks only: a champion an ally hovers or declares can still be picked. */
+export function unavailable(championId: number, select: ChampSelect): Unavailable | null {
+  if (championId <= 0) return null;
+  if (select.myBans.includes(championId) || select.theirBans.includes(championId)) return 'banned';
+  if (select.theirTeam.some((seat) => seat.championId === championId)) return 'enemy';
+  const ally = select.myTeam.some(
+    (seat) => seat.championId === championId && seat.locked && seat.cellId !== select.localCellId,
+  );
+  return ally ? 'ally' : null;
+}
+
+/**
+ * The lane opponent to confirm, or 0 when there is nothing to ask: once every enemy is known, their
+ * lanes are still guessed, and a wrong opponent means wrong runes and items.
+ */
+export function opponentToConfirm(board: Board, select: ChampSelect, confirmed: number): number {
+  if (board.blind || board.me < 0) return 0;
+  const { enemiesKnown, enemySeats } = progress(board, select);
+  if (!enemySeats || enemiesKnown < enemySeats) return 0;
+  const opponent = board.enemy[board.me]?.championId ?? 0;
+  return opponent === confirmed ? 0 : opponent;
+}

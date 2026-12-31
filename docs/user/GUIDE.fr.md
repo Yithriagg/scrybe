@@ -85,7 +85,8 @@ Pendant la draft, chaque champion du pool reçoit une note. Elle dépend de ta m
 ### Le plateau et les lanes
 Les lanes de ton équipe viennent du client. Celles d'en face sont **devinées**, d'après l'ordre des lanes de chaque champion. Dans certains modes, les deux sont devinées.
 
-- Pour corriger, **glisse un champion** sur une autre lane, ou touche deux cases de la même colonne pour les échanger. Échap annule un échange en cours.
+- Pour corriger, **glisse un champion** sur une autre lane, ou clique sur un champion puis sur l'autre. Les cases possibles sont en pointillés, et la case visée dit « Échanger avec… » avant que tu relâches. Échap annule un échange en cours.
+- Quand tous les adversaires sont connus, Scrybe te demande si **ton adversaire de lane** est le bon. Sinon, clique sur le bon champion dans la question : les lanes sont échangées.
 - « Rétablir mon équipe » et « Rétablir les lanes adverses » reviennent aux lanes d'origine.
 - Ta case porte le badge « ★ Toi ».
 
@@ -99,11 +100,14 @@ En partie en aveugle, le client ne montre les adversaires qu'à l'écran de char
 ### Quel champion jouer ?
 Les champions de ton pool, classés par leur note. Chaque ligne dit pourquoi : maîtrise, lane, ce qui manque à ton équipe, et les règles « Choix de pick » qui jouent.
 
+Un champion banni, ou déjà pris par ton équipe ou en face, reste dans la liste avec sa note, mais en petit et en gris. Le meilleur choix encore disponible est mis en avant.
+
 L'**Analyse des compositions** montre, pour chaque équipe, la part de dégâts AD et AP et des alertes : aucune frontline, beaucoup de CC, plusieurs sources de soins, deux assassins ou plus…
 
 ### Les recommandations
 Elles s'affichent dès que ton champion est choisi ou survolé : sorts d'invocateur, page de runes, build, puis « Items et ajustements » et « Plan de jeu ».
 
+- L'**ordre de max des compétences** du build s'affiche en grand, sous les sorts d'invocateur.
 - **« Pourquoi ? »** montre la règle qui a joué, ses conditions, son texte et la description de la page ou du build.
 - **« Aussi possible »** liste les autres règles qui s'appliquent. Un clic sur l'une d'elles remplace le choix des règles à l'écran, et c'est elle qui sera envoyée. « ↺ Choix des règles » revient en arrière.
 - **« Provisoire »** : la draft n'est pas finie (ton champion n'est pas verrouillé, des alliés ou des adversaires manquent). Les résultats peuvent encore changer. Les règles de matchup attendent que ton adversaire de lane soit connu.
@@ -115,6 +119,7 @@ Clique sur **« Envoyer au client »**, ou appuie sur **Ctrl + Entrée** (sauf p
 
 - Scrybe met à jour sa page de runes « Grimoire », son set d'objets « Grimoire – … » pour ce champion, et tes sorts. Il ne touche à rien d'autre.
 - Le bouton **« Envoyer »** de chaque bloc n'applique que cette partie (sorts, runes ou build).
+- Si les recommandations changent après ton envoi (nouvel adversaire de lane, par exemple), Scrybe te le dit et **« Renvoyer »** remet à jour ce qui a changé.
 - Saut éclair est placé sur la touche choisie dans les paramètres (F par défaut).
 - Si toutes tes pages de runes sont prises, Scrybe te demande laquelle remplacer : seule celle-là est renommée « Grimoire ».
 - Les sorts ne se changent qu'en sélection des champions. Rien n'est envoyé pendant une partie, ni pendant la démo.

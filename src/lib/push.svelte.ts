@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { PushRequest } from '../engine/push';
+import { draft } from './draft.svelte';
 import { fromBackend, t } from './i18n.svelte';
 
 /** Mirrors `PageInfo` in src-tauri/src/lcu/push.rs. */
@@ -35,6 +36,9 @@ class PushStore {
     try {
       const report = await invoke<PushReport>('apply_to_client', { request });
       const lines = [...notes];
+      for (const part of ['runes', 'itemSet', 'spells'] as const) {
+        if (report[part]?.status === 'done') draft.sent[part] = JSON.stringify(request[part]);
+      }
       for (const part of [report.runes, report.spells, report.itemSet]) {
         if (!part) continue;
         if (part.status === 'needSlot') {
@@ -66,3 +70,4 @@ class PushStore {
 }
 
 export const push = new PushStore();
+draft.onReset = () => push.clear();
