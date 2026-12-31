@@ -6,7 +6,9 @@
   import HelpTip from '../components/HelpTip.svelte';
   import { onboarding } from '../lib/onboarding.svelte';
   import Picker from '../components/Picker.svelte';
+  import { suggestBans } from '../engine/bans';
   import {
+    beforePicks,
     LANES,
     movingLane,
     progress,
@@ -25,6 +27,7 @@
   import { motion } from '../lib/motion';
   import { userData } from '../lib/userData.svelte';
   import DraftAnalysis from './DraftAnalysis.svelte';
+  import DraftBans from './DraftBans.svelte';
   import DraftPicks from './DraftPicks.svelte';
   import DraftRecos from './DraftRecos.svelte';
   import DraftSources from './DraftSources.svelte';
@@ -92,6 +95,17 @@
   const ranked = $derived(
     data && draft.lanes ? rankPool(data.pool, draft.lanes, data.champions, data.rules) : [],
   );
+  /** The champion the user declared or hovers, if any: bans then protect that one. */
+  const wanted = $derived(
+    draft.lanes && draft.lanes.me >= 0 ? (draft.lanes.ally[draft.lanes.me] ?? null) : null,
+  );
+  const bans = $derived.by(() => {
+    if (!data || !draft.lanes || !draft.select || !beforePicks(draft.select)) return [];
+    const { myBans, theirBans } = draft.select;
+    const banned = [...myBans, ...theirBans].map((key) => gameData.champion(key)?.id);
+    const excluded = new Set([...banned, ...draft.lanes.ally].filter((id): id is string => !!id));
+    return suggestBans(draft.lanes, data.pool, wanted, data.champions, data.rules, excluded);
+  });
   /** The pool champions that can no longer be picked, and why. */
   const gone = $derived.by(() => {
     const out: Record<string, Unavailable> = {};
@@ -495,6 +509,7 @@
         </p>
       </section>
     {:else}
+      {#if bans.length}<DraftBans {bans} focus={wanted} />{/if}
       <div class="below">
         <div class="side">
           <DraftPicks {ranked} {gone} subtitle={pickSubtitle} {provisional} />

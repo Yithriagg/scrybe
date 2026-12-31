@@ -43,7 +43,13 @@ export const draft = {
   'draft.push.block.sit': 'Situationnels',
   'draft.push.noRunes': 'Aucune page de runes recommandée.',
   'draft.push.legacyRunes': 'Page à l’ancien format : refais-la dans « {tab} ».',
-  'draft.push.incompleteRunes': 'Page de runes incomplète : complète-la dans « {tab} ».',
+  'draft.push.incompleteRunes':
+    'Page de runes sans arbre ou sans keystone : complète-la dans « {tab} ».',
+  'draft.push.finishRunes': {
+    one: 'Il manque {count} rune ou fragment : complète la page « Grimoire » dans le client avant la fin de la sélection.',
+    other:
+      'Il manque {count} runes ou fragments : complète la page « Grimoire » dans le client avant la fin de la sélection.',
+  },
   'draft.push.noBuild': 'Aucun build recommandé.',
   'draft.push.legacyBuild': 'Build à l’ancien format : refais-le dans « {tab} ».',
   'draft.push.noItems': 'Aucun objet reconnu dans ce build.',
@@ -157,6 +163,11 @@ export const draft = {
   'draft.suppose.remove': 'Retirer',
   'draft.close': 'Fermer',
   'draft.cancel': 'Annuler',
+  'draft.banAdvice.title': 'Bans conseillés',
+  'draft.banAdvice.forChampion': 'pour {name}, d’après tes règles',
+  'draft.banAdvice.forPool': 'pour ton pool, d’après tes règles',
+  'draft.banAdvice.hardFor': 'Dur pour {champions}',
+  'draft.banAdvice.difficulty': 'Difficulté du matchup',
   'draft.picks.title': 'Quel champion jouer ?',
   'draft.picks.empty': 'Ton pool est vide : ajoute les champions que tu joues dans « {tab} ».',
   'draft.picks.banned': 'banni',
@@ -182,6 +193,11 @@ export const draft = {
   'draft.recos.part.spells': 'sorts',
   'draft.recos.part.runes': 'runes',
   'draft.recos.part.itemSet': 'set d’objets',
+  'draft.recos.missingRunes': {
+    one: 'Page incomplète : il manque {count} rune ou fragment. Tu peux l’envoyer, puis la compléter dans le client.',
+    other:
+      'Page incomplète : il manque {count} runes ou fragments. Tu peux l’envoyer, puis la compléter dans le client.',
+  },
   'draft.recos.condNone': 'sans condition (choix par défaut)',
   'draft.recos.runesProblem': 'Runes : {problem}',
   'draft.recos.itemSetProblem': 'Set d’objets : {problem}',

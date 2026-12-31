@@ -16,6 +16,8 @@ export const help: Record<keyof typeof fr, Message> = {
     'In blind pick, the client hides the enemies until the loading screen. Choose your likely opponent on their lane to get matchup advice.',
   'help.tip.sources':
     'The sites open with the role actually played in the draft. A rare or off-role matchup (Lee Sin top, for example) has few games: their numbers are then not reliable.',
+  'help.tip.bans':
+    'The hardest lane opponents for your champion (or your pool), from your “Pick choice” rules. Champions already banned or wanted by an ally are left out. You ban in the client yourself.',
   'help.tip.picks':
     'Score = mastery bonus (main +3, comfortable +1.5, backup 0) + the “Pick choice” rules that apply to the draft.',
 

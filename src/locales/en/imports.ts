@@ -56,7 +56,7 @@ export const imports: Record<keyof typeof fr, Message> = {
   'imports.pack.tooManyRunes': 'at most 3 primary runes, 2 secondary runes and 3 shards',
   'imports.pack.unknownRunes': 'unrecognized rune or tree names: {names}',
   'imports.pack.incompleteNote':
-    'Import: incomplete page, complete it before sending it to the client.',
+    'Import: incomplete page, finish it here or in the client after sending it.',
   'imports.pack.incomplete': 'incomplete page, kept and marked to check',
   'imports.pack.issuesNote': 'Import: {issues}.',
   'imports.pack.issueSeparator': '; ',

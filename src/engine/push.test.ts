@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { i18n } from '../lib/i18n.svelte';
 import type { BuildSet, LegacySet, Rule, RuneSet } from '../lib/model';
-import { changedParts, isProblem, itemSet, runePage, spells } from './push';
+import { changedParts, isProblem, itemSet, missingRunes, runePage, spells } from './push';
 
 const page: RuneSet = {
   id: 'r',
@@ -25,9 +25,27 @@ describe('runePage', () => {
     });
   });
 
-  it('refuses incomplete and old pages', () => {
+  it('sends an incomplete page with 0 for each missing rune', () => {
+    const ids = (change: Partial<RuneSet>, rowOf?: (rune: number) => number) => {
+      const result = runePage({ ...page, ...change }, rowOf);
+      return isProblem(result) ? null : [result.selectedPerkIds, missingRunes(result)];
+    };
+    expect(ids({})?.[1]).toBe(0);
+    expect(ids({ sr: [8444] })).toEqual([[8010, 9111, 9104, 8299, 8444, 0, 5008, 5008, 5011], 1]);
+    expect(ids({ pr: [null, 9104, null], sh: [] })).toEqual([
+      [8010, 0, 9104, 0, 8444, 8242, 0, 0, 0],
+      5,
+    ]);
+    // Without all three rows, each primary rune goes to its own row.
+    const rows: Record<number, number> = { 9111: 0, 8299: 2 };
+    expect(ids({ pr: [9111, 8299] }, (rune) => rows[rune] ?? -1)?.[0]).toEqual([
+      8010, 9111, 0, 8299, 8444, 8242, 5008, 5008, 5011,
+    ]);
+  });
+
+  it('refuses old pages and pages without a keystone or a tree', () => {
     expect(isProblem(runePage({ ...page, key: null }))).toBe(true);
-    expect(isProblem(runePage({ ...page, sr: [8444] }))).toBe(true);
+    expect(isProblem(runePage({ ...page, s: 0 }))).toBe(true);
     const legacy: LegacySet = {
       id: 'l',
       champ: '*',

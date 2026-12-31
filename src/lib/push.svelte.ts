@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { PushRequest } from '../engine/push';
+import { missingRunes, type PushRequest } from '../engine/push';
 import { draft } from './draft.svelte';
 import { fromBackend, t } from './i18n.svelte';
 
@@ -26,11 +26,11 @@ export interface PushReport {
 class PushStore {
   busy = $state(false);
   /** Lines to show after a push, ✓ or ✗, already translated. */
-  lines = $state<{ ok: boolean; text: string }[]>([]);
+  lines = $state<{ ok: boolean; text: string; warn?: boolean }[]>([]);
   /** Every rune page slot is used: the pages the user can choose to replace. */
   slot = $state<{ pages: PageInfo[]; request: PushRequest } | null>(null);
 
-  async send(request: PushRequest, notes: { ok: boolean; text: string }[] = []) {
+  async send(request: PushRequest, notes: typeof this.lines = []) {
     this.busy = true;
     this.slot = null;
     try {
@@ -45,7 +45,12 @@ class PushStore {
           this.slot = { pages: part.pages, request: { runes: request.runes } };
           lines.push({ ok: false, text: t('settings.push.runesPending') });
         } else {
-          lines.push({ ok: part.status === 'done', text: fromBackend(part.message) });
+          const ok = part.status === 'done';
+          lines.push({ ok, text: fromBackend(part.message) });
+          const missing = part === report.runes && request.runes ? missingRunes(request.runes) : 0;
+          if (ok && missing) {
+            lines.push({ ok, warn: true, text: t('draft.push.finishRunes', { count: missing }) });
+          }
         }
       }
       this.lines = lines;

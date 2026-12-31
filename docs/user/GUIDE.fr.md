@@ -97,6 +97,13 @@ En partie en aveugle, le client ne montre les adversaires qu'à l'écran de char
 - Il est marqué « supposé », il est oublié à la sélection suivante, et il n'est jamais envoyé au client.
 - « Effacer les adversaires supposés » les retire tous.
 
+### Bans conseillés
+Tant que personne n'a choisi, Scrybe liste jusqu'à cinq adversaires de lane à bannir, du plus dur au moins dur, d'après tes règles « Choix de pick ».
+
+- Si tu as déclaré ou survolé un champion, les bans sont pour lui. Sinon, ils sont pour tout ton pool, et tes champions principaux comptent plus.
+- Les champions déjà bannis, ou voulus par un allié, n'y sont pas.
+- C'est toi qui bannis dans le client. La carte n'apparaît pas en aveugle, ni sans règle de matchup.
+
 ### Quel champion jouer ?
 Les champions de ton pool, classés par leur note. Chaque ligne dit pourquoi : maîtrise, lane, ce qui manque à ton équipe, et les règles « Choix de pick » qui jouent.
 
@@ -120,6 +127,7 @@ Clique sur **« Envoyer au client »**, ou appuie sur **Ctrl + Entrée** (sauf p
 - Scrybe met à jour sa page de runes « Grimoire », son set d'objets « Grimoire – … » pour ce champion, et tes sorts. Il ne touche à rien d'autre.
 - Le bouton **« Envoyer »** de chaque bloc n'applique que cette partie (sorts, runes ou build).
 - Si les recommandations changent après ton envoi (nouvel adversaire de lane, par exemple), Scrybe te le dit et **« Renvoyer »** remet à jour ce qui a changé.
+- Si la page de runes est incomplète, Scrybe l'envoie quand même et te dit combien de runes manquent : **finis-la dans le client avant la fin de la sélection**.
 - Saut éclair est placé sur la touche choisie dans les paramètres (F par défaut).
 - Si toutes tes pages de runes sont prises, Scrybe te demande laquelle remplacer : seule celle-là est renommée « Grimoire ».
 - Les sorts ne se changent qu'en sélection des champions. Rien n'est envoyé pendant une partie, ni pendant la démo.
@@ -168,7 +176,7 @@ Une ligne en bas te dit si la règle s'applique à la draft actuelle pendant que
 La bibliothèque de tes pages de runes et de tes builds. Chaque élément indique son champion et combien de règles l'utilisent. Filtre par champion, par type, ou avec « À vérifier ».
 
 ### L'éditeur de runes
-Il ressemble à celui du client : arbre principal (keystone et trois runes), arbre secondaire (deux runes sur des lignes différentes) et fragments. Une page incomplète est gardée, mais ne peut pas être envoyée au client.
+Il ressemble à celui du client : arbre principal (keystone et trois runes), arbre secondaire (deux runes sur des lignes différentes) et fragments. Une page incomplète est gardée. Tu peux l'envoyer quand même et la finir dans le client, sauf s'il manque un arbre ou la keystone.
 
 ### L'éditeur de build
 Quatre listes d'objets : Départ, Core (dans l'ordre), Bottes et Situationnels, avec autocomplétion et icônes. Tu peux réordonner les objets. Un objet non reconnu est gardé en texte, mais n'est pas envoyé au client. Ajoute l'ordre des sorts (par exemple Q > E > W) et une description : plan de jeu, pics de puissance.

@@ -57,7 +57,7 @@ export const imports = {
   'imports.pack.tooManyRunes': 'il faut au plus 3 runes principales, 2 secondaires et 3 fragments',
   'imports.pack.unknownRunes': 'noms de runes ou d’arbres non reconnus : {names}',
   'imports.pack.incompleteNote':
-    'Import : page incomplète, à compléter avant de l’envoyer au client.',
+    'Import : page incomplète, à compléter ici ou dans le client après l’envoi.',
   'imports.pack.incomplete': 'page incomplète, gardée et marquée à vérifier',
   'imports.pack.issuesNote': 'Import : {issues}.',
   'imports.pack.issueSeparator': ' ; ',

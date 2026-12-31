@@ -18,7 +18,7 @@ export const backend: Record<keyof typeof fr, Message> = {
   'backend.reason.noAnswer': 'the client is not answering (details in the log)',
   'backend.reason.offline': 'the client stopped answering',
   'backend.reason.refused': 'the client refused the request (details in the log)',
-  'backend.reason.incompletePage': 'incomplete page',
+  'backend.reason.incompletePage': 'the client does not accept this incomplete page',
   'backend.reason.pageNotKept': 'the client did not keep the page as sent',
   'backend.reason.createdPageMissing': 'the new page cannot be found',
   'backend.reason.noSummonerId': 'summoner ID not found',

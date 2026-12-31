@@ -67,6 +67,16 @@
   const builds = $derived(choose(recos.build, draft.picked(me, 'build')));
 
   const setOf = (rule: Rule | undefined) => sets.find((s) => s.id === rule?.set);
+  /** The row of a primary rune in its tree (0 to 2), under the keystones. */
+  const rowOf = (rune: number) => {
+    for (const tree of gameData.trees) {
+      const row = tree.slots.findIndex((slot) => slot.some((r) => r.id === rune));
+      if (row >= 0) return row - 1;
+    }
+    return -1;
+  };
+  const runesToSend = $derived(build.runePage(setOf(runes.rule), rowOf));
+  const missing = $derived(build.isProblem(runesToSend) ? 0 : build.missingRunes(runesToSend));
   const spell = (key: number) => gameData.spells.find((s) => s.key === key);
   const conds = (rule: Rule) =>
     rule.conds.length
@@ -86,8 +96,7 @@
   /** What "Envoyer" would send now, to compare with what was sent. */
   const now = $derived.by(() => {
     const out: build.Sent = {};
-    const page = build.runePage(setOf(runes.rule));
-    if (!build.isProblem(page)) out.runes = JSON.stringify(page);
+    if (!build.isProblem(runesToSend)) out.runes = JSON.stringify(runesToSend);
     const set = championKey ? build.itemSet(setOf(builds.rule), championKey) : null;
     if (set && !build.isProblem(set)) {
       out.itemSet = JSON.stringify({ ...set, skipped: undefined });
@@ -113,7 +122,7 @@
     const request: build.PushRequest = {};
     const notes: { ok: boolean; text: string }[] = [];
     if (parts.includes('runes')) {
-      const page = build.runePage(setOf(runes.rule));
+      const page = runesToSend;
       if (build.isProblem(page))
         notes.push({ ok: false, text: t('draft.recos.runesProblem', { problem: page.problem }) });
       else request.runes = page;
@@ -278,10 +287,13 @@
     </div>
   {/if}
 
-  {#if push.lines.length && !(outdated.length && push.lines.every((line) => line.ok))}
+  {#if push.lines.length && !(outdated.length && push.lines.every((line) => line.ok && !line.warn))}
     <ul class="report" aria-live="polite">
       {#each push.lines as line, i (i)}
-        <li class:ok={line.ok}>{line.ok ? '✓' : '✗'} {line.text}</li>
+        <li class:ok={line.ok} class:warn-text={line.warn}>
+          {line.warn ? '⚠' : line.ok ? '✓' : '✗'}
+          {line.text}
+        </li>
       {/each}
       <li class="close">
         <button class="link" onclick={() => push.clear()}>{t('draft.recos.hide')}</button>
@@ -360,6 +372,9 @@
           {#if rule}
             <p class="set-name">{set?.name ?? t('draft.recos.setMissing')}</p>
             {#if set}<SetDetail {set} skills={false} />{/if}
+            {#if group.kind === 'runes' && missing}
+              <p class="warn-text small">{t('draft.recos.missingRunes', { count: missing })}</p>
+            {/if}
             {@render alternatives(group.kind as PickKind, group.choice)}
             {@render why(rule, set)}
           {:else}
@@ -504,6 +519,10 @@
 
   .report li.ok {
     color: var(--accent);
+  }
+
+  .report li.warn-text {
+    color: var(--warn);
   }
 
   .report li + li {

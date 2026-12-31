@@ -127,7 +127,8 @@ export const edit: Record<keyof typeof fr, Message> = {
   'edit.runeEditor.missingPrimary': 'primary runes',
   'edit.runeEditor.missingSecondary': 'secondary runes',
   'edit.runeEditor.missingShards': 'shards',
-  'edit.runeEditor.incomplete': 'Missing {missing}: this page can’t be sent to the client.',
+  'edit.runeEditor.incomplete':
+    'Missing {missing}: finish the page here, or in the client after sending it.',
   'edit.runeEditor.complete': 'Page complete.',
 
   'edit.buildEditor.unknownItem': '(unknown item)',

@@ -128,7 +128,7 @@ export const edit = {
   'edit.runeEditor.missingSecondary': 'des runes secondaires',
   'edit.runeEditor.missingShards': 'des fragments',
   'edit.runeEditor.incomplete':
-    'Il manque {missing} : cette page ne pourra pas être envoyée au client.',
+    'Il manque {missing} : complète la page ici, ou dans le client après l’envoi.',
   'edit.runeEditor.complete': 'Page complète.',
 
   'edit.buildEditor.unknownItem': '(objet inconnu)',

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  beforePicks,
   buildBoard,
   guessLanes,
   movingLane,
@@ -253,5 +254,14 @@ describe('unavailable champions', () => {
     expect(opponentToConfirm(board, full, 122)).toBe(0);
     expect(opponentToConfirm({ ...board, blind: true }, full, 0)).toBe(0);
     expect(opponentToConfirm({ ...board, me: -1 }, full, 0)).toBe(0);
+  });
+  it('suggests bans until someone has picked', () => {
+    const none = { ...select, myTeam: [seat(0, 83, false)], theirTeam: [seat(5, 0)] };
+    expect(beforePicks(none)).toBe(true);
+    expect(beforePicks({ ...none, timerPhase: 'PLANNING' })).toBe(true);
+    expect(beforePicks({ ...none, blind: true })).toBe(false);
+    expect(beforePicks({ ...none, timerPhase: 'FINALIZATION' })).toBe(false);
+    expect(beforePicks({ ...none, theirTeam: [seat(5, 122)] })).toBe(false);
+    expect(beforePicks({ ...none, myTeam: [seat(0, 83)] })).toBe(false);
   });
 });

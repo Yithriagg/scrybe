@@ -13,6 +13,8 @@ export const help = {
     'En aveugle, le client cache les adversaires jusqu’à l’écran de chargement. Choisis ton adversaire probable sur sa lane pour avoir des conseils de matchup.',
   'help.tip.sources':
     'Les sites s’ouvrent avec le rôle réellement joué dans la draft. Un matchup rare ou hors rôle (Lee Sin top, par exemple) a peu de parties : leurs chiffres sont alors peu fiables.',
+  'help.tip.bans':
+    'Les adversaires de lane les plus durs pour ton champion (ou ton pool), d’après tes règles « Choix de pick ». Ceux déjà bannis ou voulus par un allié n’y sont pas. C’est à toi de bannir dans le client.',
   'help.tip.picks':
     'Score = bonus de maîtrise (main +3, confortable +1,5, dépannage 0) + les règles « Choix de pick » qui s’appliquent à la draft.',
 

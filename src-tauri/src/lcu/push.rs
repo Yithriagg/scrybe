@@ -157,6 +157,20 @@ pub fn page_body(page: &RunePage, id: Option<i64>) -> Value {
     body
 }
 
+/// A page may lack runes: 0 holds their place, and the user finishes it in the client.
+fn is_incomplete(page: &RunePage) -> bool {
+    page.selected_perk_ids.contains(&0)
+}
+
+/// Whether the client holds the runes sent. It may write the missing ones its own way.
+fn same_perks(page: &RunePage, held: &[i64]) -> bool {
+    if is_incomplete(page) {
+        let known = |perks: &[i64]| perks.iter().copied().filter(|p| *p > 0).collect::<Vec<_>>();
+        return known(&page.selected_perk_ids) == known(held);
+    }
+    page.selected_perk_ids == held
+}
+
 fn is_ours_for(set: &Value, champion_key: i64) -> bool {
     set["title"]
         .as_str()
@@ -300,6 +314,11 @@ impl Session<'_> {
     async fn runes(&self, page: &RunePage, replace: Option<i64>) -> PartResult {
         match self.try_runes(page, replace).await {
             Ok(result) => result,
+            Err(message) if is_incomplete(page) && message == "backend.reason.refused" => {
+                PartResult::Error {
+                    message: "backend.push.runesFailed|reason=backend.reason.incompletePage".into(),
+                }
+            }
             Err(message) => PartResult::Error {
                 message: format!("backend.push.runesFailed|reason={message}"),
             },
@@ -308,7 +327,7 @@ impl Session<'_> {
 
     async fn try_runes(&self, page: &RunePage, replace: Option<i64>) -> Result<PartResult, String> {
         if page.selected_perk_ids.len() != 9 {
-            return Err("backend.reason.incompletePage".into());
+            return Err("backend.reason.refused".into());
         }
         let pages = self.get("/lol-perks/v1/pages").await?;
         let owned = self
@@ -362,7 +381,7 @@ impl Session<'_> {
             .flatten()
             .filter_map(Value::as_i64)
             .collect();
-        if current["name"].as_str() != Some(PAGE_NAME) || perks != page.selected_perk_ids {
+        if current["name"].as_str() != Some(PAGE_NAME) || !same_perks(page, &perks) {
             return Err("backend.reason.pageNotKept".into());
         }
         Ok(PartResult::Done {
@@ -539,6 +558,24 @@ mod tests {
             rune_action(&pages(), Some(2), Some(2)),
             RuneAction::Refuse("backend.reason.pageGone".into())
         );
+    }
+
+    #[test]
+    fn checks_the_runes_kept_even_when_some_are_missing() {
+        let page = |perks: &[i64]| RunePage {
+            primary_style_id: 8400,
+            sub_style_id: 8200,
+            selected_perk_ids: perks.to_vec(),
+        };
+        let full = page(&[1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        assert!(!is_incomplete(&full));
+        assert!(same_perks(&full, &[1, 2, 3, 4, 5, 6, 7, 8, 9]));
+        assert!(!same_perks(&full, &[1, 2, 3, 4, 5, 0, 7, 8, 9]));
+        let partial = page(&[1, 2, 3, 4, 5, 0, 7, 8, 9]);
+        assert!(is_incomplete(&partial));
+        assert!(same_perks(&partial, &[1, 2, 3, 4, 5, 0, 7, 8, 9]));
+        assert!(same_perks(&partial, &[1, 2, 3, 4, 5, 7, 8, 9]));
+        assert!(!same_perks(&partial, &[1, 2, 3, 4, 0, 0, 7, 8, 9]));
     }
 
     #[test]

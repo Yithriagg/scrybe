@@ -65,12 +65,19 @@ it('remembers only what was really sent, until the next champion select', async 
   expect(draft.sent).toEqual({ runes: JSON.stringify(runes) });
   expect(push.lines).toHaveLength(2);
 
+  await push.send({ runes: { ...runes, selectedPerkIds: [1, 0, 0] } });
+  expect(push.lines.map((line) => [line.ok, !!line.warn])).toEqual([
+    [true, false],
+    [true, true],
+    [false, false],
+  ]);
+
   emit(select); // Same champion select: nothing is forgotten.
-  expect(push.lines).toHaveLength(2);
+  expect(push.lines).toHaveLength(3);
 
   emit(null);
   expect(draft.toConfirm).toBe(0);
-  expect(push.lines).toHaveLength(2);
+  expect(push.lines).toHaveLength(3);
 
   emit(select);
   expect(draft.sent).toEqual({});

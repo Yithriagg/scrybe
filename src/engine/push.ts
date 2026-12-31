@@ -52,16 +52,39 @@ export interface Problem {
   problem: string;
 }
 
-export function runePage(set: AnySet | undefined): RunePage | Problem {
+/**
+ * The page to send. A page with missing runes is sent too, with 0 in their place, so that the user
+ * can finish it in the client; it only needs its two trees and its keystone.
+ * @param rowOf the row of a primary rune (0 to 2), to place the runes of a page that lacks some
+ */
+export function runePage(
+  set: AnySet | undefined,
+  rowOf: (rune: number) => number = () => -1,
+): RunePage | Problem {
   if (!set) return { problem: t('draft.push.noRunes') };
   if (isLegacy(set) || set.kind !== 'runes') {
     return { problem: t('draft.push.legacyRunes', SETS_TAB()) };
   }
-  const ids = [set.key, ...set.pr, ...set.sr, ...set.sh];
-  if (ids.length !== 9 || ids.some((id) => !id) || !set.p || !set.s) {
+  if (!set.key || !set.p || !set.s) {
     return { problem: t('draft.push.incompleteRunes', SETS_TAB()) };
   }
-  return { primaryStyleId: set.p, subStyleId: set.s, selectedPerkIds: ids as number[] };
+  const slots = (runes: (number | null)[], n: number) =>
+    Array.from({ length: n }, (_, i) => runes[i] || 0);
+  let primary = slots(set.pr, 3);
+  if (set.pr.length < 3) {
+    primary = [0, 0, 0];
+    for (const rune of set.pr) if (rune && rowOf(rune) in primary) primary[rowOf(rune)] = rune;
+  }
+  return {
+    primaryStyleId: set.p,
+    subStyleId: set.s,
+    selectedPerkIds: [set.key, ...primary, ...slots(set.sr, 2), ...slots(set.sh, 3)],
+  };
+}
+
+/** How many runes and shards a page lacks. */
+export function missingRunes(page: RunePage): number {
+  return page.selectedPerkIds.filter((id) => !id).length;
 }
 
 export function itemSet(

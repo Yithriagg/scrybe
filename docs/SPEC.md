@@ -116,7 +116,7 @@ interface BuildSet {
 // RuneSet and BuildSet also accept two optional fields:
 //   source?: string   where the set comes from (as for rules)
 //   review?: string   why the set must be checked by the user (French). Show a "À vérifier" badge until the user clears it.
-//                     A rune page with review may be incomplete (sr with fewer than 2 runes): recommend it, but refuse to push it.
+//                     A rune page with review may be incomplete (sr with fewer than 2 runes): recommend it, and push it with a warning (§7).
 
 interface Settings {
   flashKey: 'D' | 'F';          // default 'F'
@@ -259,9 +259,14 @@ Round to 0.1. Sort descending. Show each component as a labelled chip (+/−), s
 
 "Best pick overall" = links to the opponent's counters pages (section 8). No scraping.
 
----
-
 Champions that are banned, picked by the enemy or locked by an ally stay in the list with their score, small and grey. The best one still available is highlighted. A champion an ally only hovers still counts as available.
+
+**Suggested bans** (`src/engine/bans.ts`): from the intents until someone has picked, and never in blind pick, the app lists up to five lane opponents, hardest first.
+- Only `pick` rules with a condition on the lane opponent (`opp_is`, `opp_tag`, `opp_nottag`) count, evaluated with each champion that plays the user's lane as the opponent. The heaviest malus and the heaviest bonus are added: two rules saying the same thing do not add up, unlike in the pick score.
+- With a declared or hovered champion, the list protects that champion; otherwise it is the average over the pool, weighted by mastery (main 4, conf 2.5, dep 1). Ties go to the opponents that also trouble the rest of the pool, then to those whose main lane it is.
+- Left out: champions already banned, wanted by an ally, or being protected. Display only: the user bans in the client.
+
+---
 
 ## 7. Pushing to the client (Phase 5)
 
@@ -278,15 +283,15 @@ All through a single **"Appliquer dans le client"** button. Each part (runes, it
 As built (`src/engine/push.ts` builds the request, `src-tauri/src/lcu/push.rs` talks to the client):
 - What is sent is what the card shows: the user can pick an "Aussi possible" alternative for spells, runes and build (alternatives with the same effect are shown once). The pick lasts until the user's champion changes or a new champion select starts.
 - Each part is applied on its own: one failing does not stop the others. Nothing is written while a game is starting or running (gameflow phase `GameStart`, `InProgress`, `Reconnect` or `WaitingForStats`, read at each push); spells only during champion select. While the demo draft is shown (§9), every push is refused in the UI.
-- Rune page: refused unless it has 9 perk ids. The first **editable** page named exactly "Grimoire" is reused. Otherwise a page is created, unless the editable pages already reach `ownedPageCount` (`GET /lol-perks/v1/inventory`): then the UI asks which page to replace. After writing, the page is made current and `GET /lol-perks/v1/currentpage` must show the name "Grimoire" and the same perks, else the part is reported as failed.
+- Rune page: always 9 perk ids. A page that lacks runes or shards is sent with 0 in their place and a warning, so that the user finishes it in the client; it is refused without its two trees and its keystone. Not yet confirmed with the real client. The first **editable** page named exactly "Grimoire" is reused. Otherwise a page is created, unless the editable pages already reach `ownedPageCount` (`GET /lol-perks/v1/inventory`): then the UI asks which page to replace. After writing, the page is made current and `GET /lol-perks/v1/currentpage` must show the name "Grimoire" and the same perks (for an incomplete page, the same runes, wherever the client puts the gaps), else the part is reported as failed.
 - Full page inventory: the user picks one of their editable pages; it is **updated in place** (renamed "Grimoire", content replaced), never deleted. Preset pages are never offered. The app never deletes a rune page.
 - Item sets: the whole collection is read, our set for that champion is replaced (stable `uid` per champion), every other set is written back unchanged, then the collection is read again to check that our set is there and the count of other sets is unchanged. The title must start with `Grimoire – ` (checked again in Rust).
 - Spells: `PATCH /lol-champ-select/v1/session/my-selection`, then the session is read again to check the user's seat shows both spells.
 - Writes are recorded in the journal, with the summoner id masked in the item set path.
 
----
-
 The app remembers what it sent during the draft. When the recommendation for a part already sent changes while champion select is live, it says so and offers to send that part again (always on a click).
+
+---
 
 ## 8. Internet sources (simple option)
 

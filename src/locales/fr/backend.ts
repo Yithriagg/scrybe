@@ -16,7 +16,7 @@ export const backend = {
   'backend.reason.noAnswer': 'le client ne répond pas (détails dans le journal)',
   'backend.reason.offline': 'le client ne répond plus',
   'backend.reason.refused': 'le client a refusé la demande (détails dans le journal)',
-  'backend.reason.incompletePage': 'page incomplète',
+  'backend.reason.incompletePage': 'le client n’accepte pas cette page incomplète',
   'backend.reason.pageNotKept': 'le client n’a pas gardé la page telle quelle',
   'backend.reason.createdPageMissing': 'page créée introuvable',
   'backend.reason.noSummonerId': 'identifiant d’invocateur introuvable',

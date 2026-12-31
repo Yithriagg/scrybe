@@ -97,6 +97,13 @@ In blind pick, the client shows the enemies only on the loading screen: the "Ene
 - It is marked "assumed", it is forgotten at the next champion select, and it is never sent to the client.
 - "Clear assumed opponents" removes them all.
 
+### Suggested bans
+Until someone has picked, Scrybe lists up to five lane opponents to ban, hardest first, from your "Pick choice" rules.
+
+- If you declared or hovered a champion, the bans are for that one. Otherwise they are for your whole pool, and your main champions count more.
+- Champions already banned, or wanted by an ally, are left out.
+- You ban in the client yourself. The card doesn't show in blind pick, nor without matchup rules.
+
 ### Which champion to play?
 The champions in your pool, ranked by score. Each line says why: mastery, lane, what your team lacks, and the "Pick choice" rules that apply.
 
@@ -120,6 +127,7 @@ Click **"Send to client"**, or press **Ctrl + Enter** (except while you are typi
 - Scrybe updates its "Grimoire" rune page, its "Grimoire – …" item set for that champion, and your spells. It touches nothing else.
 - The **"Send"** button of each block applies only that part (spells, runes or build).
 - If the recommendations change after you send them (a new lane opponent, for example), Scrybe tells you, and **"Send again"** updates what changed.
+- If the rune page is incomplete, Scrybe still sends it and tells you how many runes are missing: **finish it in the client before champion select ends**.
 - Flash goes on the key chosen in the settings (F by default).
 - If all your rune pages are used, Scrybe asks you which one to replace: only that one is renamed "Grimoire".
 - Spells can only be changed during champion select. Nothing is sent during a game, nor during the demo.
@@ -168,7 +176,7 @@ A line at the bottom tells you whether the rule applies to the current draft whi
 The library of your rune pages and builds. Each one shows its champion and how many rules use it. Filter by champion, by type, or with "To check".
 
 ### The rune editor
-It looks like the client's: primary path (keystone and three runes), secondary path (two runes on different rows) and shards. An incomplete page is kept, but can't be sent to the client.
+It looks like the client's: primary path (keystone and three runes), secondary path (two runes on different rows) and shards. An incomplete page is kept. You can still send it and finish it in the client, unless a path or the keystone is missing.
 
 ### The build editor
 Four item lists: Starting, Core (in order), Boots and Situational, with autocomplete and icons. You can reorder items. An unrecognized item is kept as text, but isn't sent to the client. Add the skill order (for example Q > E > W) and a description: game plan, power spikes.

@@ -17,7 +17,7 @@ import { context, matching, stats, type Context, type LaneDraft, type TeamStats 
 
 type Champions = Record<string, ChampionData>;
 
-const MASTERY_SCORE: Record<Mastery, number> = { main: 3, conf: 1.5, dep: 0 };
+export const MASTERY_SCORE: Record<Mastery, number> = { main: 3, conf: 1.5, dep: 0 };
 
 // ---- Alerts (SPEC §4) --------------------------------------------------------------------------
 

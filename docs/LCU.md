@@ -85,7 +85,7 @@ Map `assignedPosition` to our lanes: `top` → top, `jungle` → jungle, `middle
 | DELETE | `/lol-perks/v1/pages/{id}` | **no** | Never called: a full inventory is handled by updating a page the user chose, in place. |
 | GET | `/lol-perks/v1/perks` | **no** | All perks with ids. Not called by the app; useful by hand to verify rune and shard ids. |
 
-`selectedPerkIds` order: keystone, 3 primary runes, 2 secondary runes, 3 shards (offense, flex, defense).
+`selectedPerkIds` order: keystone, 3 primary runes, 2 secondary runes, 3 shards (offense, flex, defense). A missing rune is sent as 0 (incomplete page, to be confirmed with the real client).
 
 ### Item sets
 | Method | Path | Used | Notes |

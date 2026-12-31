@@ -303,3 +303,12 @@ export function opponentToConfirm(board: Board, select: ChampSelect, confirmed: 
   const opponent = board.enemy[board.me]?.championId ?? 0;
   return opponent === confirmed ? 0 : opponent;
 }
+
+/** Bans are suggested until someone has picked: intents, then the ban phase. */
+export function beforePicks(select: ChampSelect): boolean {
+  if (select.blind || !['PLANNING', 'BAN_PICK'].includes(select.timerPhase)) return false;
+  return (
+    !select.myTeam.some((seat) => seat.locked && seat.championId > 0) &&
+    !select.theirTeam.some((seat) => seat.championId > 0)
+  );
+}
