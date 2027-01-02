@@ -62,7 +62,7 @@ Une règle est liée à un champion, ou à « Tous les champions » : c'est alor
 
 ### Comment Scrybe choisit
 - Pour les **sorts, les runes et le build**, une seule règle gagne : celle de **plus forte priorité**. À égalité, celle de ton champion passe avant les règles générales, puis celle qui a **le plus de conditions** (la plus précise). Les autres sont proposées en « Aussi possible ».
-- Les **objets et les conseils** s'additionnent : tous ceux qui s'appliquent sont affichés, de la plus forte priorité à la plus faible.
+- Les **objets et les conseils** s'additionnent : tous ceux qui s'appliquent sont affichés, de la plus forte priorité à la plus faible. Si une règle contient de vrais objets, ils s'ajoutent aussi au build (voir « En plus, selon la draft »).
 - Les **choix de pick** s'additionnent aussi : chaque bonus ou malus qui s'applique change la note du champion.
 - Une règle **sans condition** s'applique toujours : c'est ton choix par défaut.
 - Chaque recommandation affiche **la règle qui l'a déclenchée**, pour que tu comprennes pourquoi.
@@ -115,6 +115,7 @@ L'**Analyse des compositions** montre, pour chaque équipe, la part de dégâts 
 Elles s'affichent dès que ton champion est choisi ou survolé : sorts d'invocateur, page de runes, build, puis « Items et ajustements » et « Plan de jeu ».
 
 - L'**ordre de max des compétences** du build s'affiche en grand, sous les sorts d'invocateur.
+- **« En plus, selon la draft »**, sous le build, ajoute les objets de tes règles « Objet / ajustement » qui s'appliquent : plusieurs soins en face, beaucoup de CC, trop d'AP… Le build, lui, ne change pas. Il y a trois raisons au maximum : d'abord celles qui parlent de la compo des équipes, et les règles de ton champion avant les règles générales. Un objet pâle est déjà dans ton build.
 - **« Pourquoi ? »** montre la règle qui a joué, ses conditions, son texte et la description de la page ou du build.
 - **« Aussi possible »** liste les autres règles qui s'appliquent. Un clic sur l'une d'elles remplace le choix des règles à l'écran, et c'est elle qui sera envoyée. « ↺ Choix des règles » revient en arrière.
 - **« Provisoire »** : la draft n'est pas finie (ton champion n'est pas verrouillé, des alliés ou des adversaires manquent). Les résultats peuvent encore changer. Les règles de matchup attendent que ton adversaire de lane soit connu.
@@ -125,6 +126,7 @@ Elles s'affichent dès que ton champion est choisi ou survolé : sorts d'invocat
 Clique sur **« Envoyer au client »**, ou appuie sur **Ctrl + Entrée** (sauf pendant que tu tapes du texte). Le bouton affiche « Envoyé ✓ » quand tout est passé.
 
 - Scrybe met à jour sa page de runes « Grimoire », son set d'objets « Grimoire – … » pour ce champion, et tes sorts. Il ne touche à rien d'autre.
+- Dans la boutique, les objets « En plus, selon la draft » ont chacun leur bloc, au nom de la règle, juste avant les situationnels.
 - Le bouton **« Envoyer »** de chaque bloc n'applique que cette partie (sorts, runes ou build).
 - Si les recommandations changent après ton envoi (nouvel adversaire de lane, par exemple), Scrybe te le dit et **« Renvoyer »** remet à jour ce qui a changé.
 - Si la page de runes est incomplète, Scrybe l'envoie quand même et te dit combien de runes manquent : **finis-la dans le client avant la fin de la sélection**.
@@ -160,6 +162,9 @@ Les champions que tu joues. Scrybe ne propose des picks que parmi eux.
 - Une règle qui s'applique à la draft en cours est **encadrée**.
 - Chaque règle se modifie, se duplique ou se supprime.
 
+### Les objets cités dans tes textes
+Si des règles « Objet / ajustement » citent des objets sans les contenir, un bandeau te propose de **« Choisir les objets »**. Scrybe retrouve les objets dans les textes et coche ceux qui sont conseillés ; relis la liste, surtout les règles générales, qui valent pour tous tes champions. Rien ne change avant « Enregistrer ces choix ». Une règle déjà passée en revue n'est plus proposée.
+
 ### L'éditeur de règle
 « Nouvelle règle » ouvre l'éditeur :
 
@@ -168,6 +173,7 @@ Les champions que tu joues. Scrybe ne propose des picks que parmi eux.
 - **Priorité (plus haut = gagne)**.
 - **Conditions (toutes doivent être vraies)** : « Ajouter une condition », puis choisis son type et ses valeurs (lane, tag, champions, comparaison et nombre).
 - **Effet** : selon l'effet, choisis les deux sorts, la page de runes ou le build à utiliser, ou le bonus (par exemple 2 ou -3).
+- **Objets à ajouter au build** (effet « Objet / ajustement ») : ceux qui s'affichent sous le build et partent dans le client quand la règle s'applique.
 - **Texte** : l'explication, l'objet ou le conseil à afficher.
 
 Une ligne en bas te dit si la règle s'applique à la draft actuelle pendant que tu la modifies. Pratique avec la démo.
@@ -244,13 +250,13 @@ Attention : une règle générale de priorité plus haute bat une règle de ton 
 ### Recette 3 : beaucoup d'AD en face, un objet d'armure
 - **Situation** : l'équipe adverse fait presque tout en dégâts physiques.
 - **Conditions** : « Part de dégâts ennemis (%) », AD, ≥ 70. Mon champion : « Tous les champions ».
-- **Effet** : Objet / ajustement, « Coques en acier et un objet d'armure tôt ».
+- **Effet** : Objet / ajustement, « Coques en acier et un objet d'armure tôt ». Objets à ajouter : Coques en acier.
 - **Priorité** : 2. Les objets s'additionnent : pas de conflit avec la règle AP.
 
 ### Recette 4 : beaucoup de CC, la ténacité
 - **Situation** : trois contrôles lourds ou plus en face.
 - **Conditions** : « Nb d'ennemis avec le tag… » CC lourd, ≥ 3.
-- **Effet** : Objet / ajustement, « Sandales de Mercure pour la ténacité ».
+- **Effet** : Objet / ajustement, « Sandales de Mercure pour la ténacité ». Objets à ajouter : Sandales de Mercure.
 - **Priorité** : 2. Variante bot : un effet Sorts avec Purge, et la condition « Ma lane est… » Bot.
 
 ### Recette 5 : les sorts contre un duelliste all-in

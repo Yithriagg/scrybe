@@ -6,6 +6,7 @@
 import { t, type MessageKey } from '../lib/i18n.svelte';
 import { isItemId, isLegacy, type AnySet, type BuildList, type Rule } from '../lib/model';
 import { spellSlots } from './recommend';
+import type { Situational } from './situational';
 
 /** Mirrors `RunePage` in src-tauri/src/lcu/push.rs. */
 export interface RunePage {
@@ -87,21 +88,28 @@ export function missingRunes(page: RunePage): number {
   return page.selectedPerkIds.filter((id) => !id).length;
 }
 
+/** @param extra items the draft calls for: one block per reason, before the situational ones */
 export function itemSet(
   set: AnySet | undefined,
   championKey: number,
+  extra: Situational[] = [],
 ): (ItemSet & { skipped: string[] }) | Problem {
   if (!set) return { problem: t('draft.push.noBuild') };
   if (isLegacy(set) || set.kind !== 'build') {
     return { problem: t('draft.push.legacyBuild', SETS_TAB()) };
   }
   const skipped: string[] = [];
-  const blocks = BLOCKS.map(([list, key]) => {
+  const own = BLOCKS.map(([list, key]) => {
     const entries = set.items[list] ?? [];
     skipped.push(...entries.filter((e) => !isItemId(e)));
     return { type: t(key), items: entries.filter(isItemId) };
-  }).filter((block) => block.items.length > 0);
-  if (!blocks.length) return { problem: t('draft.push.noItems') };
+  });
+  if (own.every((block) => !block.items.length)) return { problem: t('draft.push.noItems') };
+  const added = extra.map(({ rule, items }) => ({
+    type: rule.name,
+    items: items.filter((item) => !item.inBuild).map((item) => item.id),
+  }));
+  const blocks = [...own.slice(0, -1), ...added, ...own.slice(-1)].filter((b) => b.items.length);
   return { championKey, title: `${ITEM_SET_PREFIX}${set.name}`, blocks, skipped };
 }
 

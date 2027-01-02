@@ -10,6 +10,8 @@ export const help: Record<keyof typeof fr, Message> = {
     'The draft is not finished: your champion is not locked, or some allies and enemies are still missing. The advice updates with each pick.',
   'help.tip.toCheck':
     'This page or build carries a “to check” note: its author (you or an imported guide) is unsure of a choice. The note is under “Why?”.',
+  'help.tip.extra':
+    'Your item rules that apply to this draft, mostly about both team comps. The build stays the same: these items are added to it, with one block per reason in the shop (three at most). Faded items are already in your build.',
   'help.tip.grimoire':
     'Scrybe only writes its own “Grimoire” rune page and its “Grimoire – …” item sets. If there is no room left for the page, it asks you which one to replace. Nothing is sent without this button.',
   'help.tip.blind':

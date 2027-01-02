@@ -255,6 +255,7 @@ export function patchReport(data: UserData, now: Snapshot, before: Snapshot | nu
       set.kind === 'build' ? itemIssues(set, now, before) : runeIssues(set, now, before);
     if (issues.length) sets.push({ setId: set.id, name: set.name, champ: set.champ, issues });
   }
+  for (const rule of data.rules) rule.items?.forEach((id) => items.add(id));
   const used = new Set<string>([
     ...data.pool.map((p) => p.champ),
     ...data.rules.flatMap((r) => [r.champ, ...r.conds.flatMap((c) => c.ids ?? [])]),

@@ -1,6 +1,7 @@
 <script lang="ts">
   import ChampIcon from '../components/ChampIcon.svelte';
   import Dialog from '../components/Dialog.svelte';
+  import ItemPicks from '../components/ItemPicks.svelte';
   import RuleEditor from '../components/RuleEditor.svelte';
   import { ownCopy, ownIfChanged } from '../engine/pack';
   import { context, ruleApplies } from '../engine/rules';
@@ -130,6 +131,7 @@
     </button>
   </div>
   <p class="muted">{t('edit.rules.intro')}</p>
+  <ItemPicks />
   <div class="toolbar" data-tour="rules-filters">
     <input
       type="search"
@@ -184,6 +186,16 @@
               ? t('edit.rules.setWithText', { set: setName(rule.set), text: rule.text })
               : setName(rule.set) || (rule.text ?? '')}
           </div>
+          {#if rule.items?.length}
+            <div class="items">
+              {#each rule.items as id (id)}
+                {@const item = gameData.items.get(id)}
+                {#if item}
+                  <img src={item.icon} alt={item.name} title={item.name} width="28" height="28" />
+                {/if}
+              {/each}
+            </div>
+          {/if}
           {#if rule.source}<div class="source">
               {t('edit.common.source', { source: rule.source })}
             </div>{/if}
@@ -324,6 +336,17 @@
   .effect {
     margin-top: 6px;
     font-size: 14px;
+  }
+
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .items img {
+    border-radius: 2px;
   }
 
   .kind {

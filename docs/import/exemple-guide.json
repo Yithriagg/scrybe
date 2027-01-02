@@ -110,6 +110,7 @@
       "kind": "item",
       "priority": 2,
       "when": [{ "type": "enemyCount", "tag": "HL", "op": ">=", "count": 2 }],
+      "items": ["Cotte épineuse"],
       "text": "Cotte épineuse en deuxième objet.",
       "source": "partie Objets"
     },

@@ -374,6 +374,27 @@ describe('exportPack', () => {
   });
 });
 
+describe('items of item rules', () => {
+  const item = { id: 'i', champion: '*', name: 'Soins', kind: 'item', text: 'Anti-soin.' };
+  const read = (rule: object) =>
+    readPack({ ...guide, rules: [{ ...item, ...rule }] }, lookup, [], now);
+
+  it('reads names and ids, and keeps the rule when an item is unknown', () => {
+    const pack = read({ items: ['Couperet noir', 3075, 'Objet inventé', '3071'] });
+    expect(pack.rules[0]!.items).toEqual(['3071', '3075']);
+    expect(pack.problems.some((p) => p.message.includes('Objet inventé'))).toBe(true);
+    expect(read({}).rules[0]).not.toHaveProperty('items');
+  });
+
+  it('exports them, an empty list included', () => {
+    for (const items of [['3075'], []]) {
+      const data = { ...emptyData(), rules: read({ items }).rules };
+      const file = exportPack(data, { champions: ['*'] }, { id: 'x', title: 'X' });
+      expect(file.rules![0]!.items).toEqual(items);
+    }
+  });
+});
+
 describe('JSON Schema (docs/import/pack.schema.json)', () => {
   const ajv = new Ajv({ allErrors: true });
   const validate = ajv.compile(schema);

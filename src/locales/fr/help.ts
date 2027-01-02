@@ -7,6 +7,8 @@ export const help = {
     'La draft n’est pas finie : ton champion n’est pas verrouillé, ou des alliés et des adversaires manquent encore. Les conseils se mettent à jour à chaque pick.',
   'help.tip.toCheck':
     'Cette page ou ce build porte une note « à vérifier » : son auteur (toi ou un guide importé) doute d’un choix. La note est dans « Pourquoi ? ».',
+  'help.tip.extra':
+    'Tes règles d’objets qui s’appliquent à cette draft, surtout à la compo des deux équipes. Le build ne change pas : ces objets s’y ajoutent, avec un bloc par raison dans la boutique (trois au maximum). Les objets pâles sont déjà dans ton build.',
   'help.tip.grimoire':
     'Scrybe écrit seulement sa propre page de runes « Grimoire » et ses sets d’objets « Grimoire – … ». S’il n’y a plus de place pour la page, il te demande laquelle remplacer. Rien n’est envoyé sans ce bouton.',
   'help.tip.blind':

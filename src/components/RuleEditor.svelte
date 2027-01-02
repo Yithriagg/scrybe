@@ -77,6 +77,7 @@
     else delete r.spells;
     if (kind === 'pick') r.bonus ??= 1;
     else delete r.bonus;
+    if (kind !== 'item') delete r.items;
   }
 
   function save() {
@@ -88,6 +89,17 @@
     onsave(rule);
   }
 
+  const itemOptions = $derived(
+    [...gameData.items.values()]
+      .filter((i) => i.shop && !r.items?.includes(i.id))
+      .sort((a, b) => a.name.localeCompare(b.name, i18n.locale))
+      .map((i) => ({
+        value: i.id,
+        name: i.name,
+        icon: i.icon,
+        hint: t('edit.common.gold', { gold: i.gold }),
+      })),
+  );
   const champ = (id: string) => gameData.championsById.get(id);
 </script>
 
@@ -261,6 +273,39 @@
 </div>
 {#if r.kind === 'pick'}
   <p class="muted">{t('edit.ruleEditor.pickHint')}</p>
+{/if}
+
+{#if r.kind === 'item'}
+  <div class="field">
+    <span class="label">
+      {t('edit.ruleEditor.items')}
+      <HelpTip text={t('help.screen.ruleItems')} />
+    </span>
+    <div class="ids">
+      {#each r.items ?? [] as id, i (id)}
+        {@const item = gameData.items.get(id)}
+        {@const name = item?.name ?? t('edit.setDetail.itemNumber', { id })}
+        <span class="chip champ">
+          {#if item}<img src={item.icon} alt="" width="24" height="24" />{/if}
+          {name}
+          <button
+            onclick={() => r.items!.splice(i, 1)}
+            aria-label={t('edit.common.removeNamed', { name })}
+          >
+            ✕
+          </button>
+        </span>
+      {/each}
+      <div class="pick">
+        <Picker
+          options={itemOptions}
+          label={t('edit.ruleEditor.addItem')}
+          placeholder={t('edit.buildEditor.itemPlaceholder')}
+          onpick={(id) => (r.items = [...(r.items ?? []), String(id)])}
+        />
+      </div>
+    </div>
+  </div>
 {/if}
 
 <div class="field">

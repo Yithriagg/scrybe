@@ -31,6 +31,8 @@ export const helpScreens: Record<keyof typeof fr, Message> = {
     'All conditions must be true at the same time for the rule to apply. With no condition, the rule always applies: it is your default choice.',
   'help.screen.kind':
     'The effect says what the rule suggests: summoner spells, one of your rune pages, one of your builds, an item adjustment, a game tip, or a bonus or penalty to the ranking of a pick from your pool.',
+  'help.screen.ruleItems':
+    'When the rule applies, these items show under the build and are sent to the client, in a block named after the rule. The text stays a tip shown in the draft.',
   'help.screen.ruleSet':
     'A runes or build rule points to a page or build you made in the “Runes & builds” tab. Only those for the same champion, or for all champions, are offered.',
 

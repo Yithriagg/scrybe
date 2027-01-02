@@ -62,7 +62,7 @@ A rule is tied to one champion, or to "All champions": it is then a **general ru
 
 ### How Scrybe chooses
 - For **summoner spells, runes and the build**, a single rule wins: the one with the **highest priority**. On a tie, your champion's rule comes before general rules, then the one with **the most conditions** (the most precise). The others are offered under "Also possible".
-- **Items and tips** add up: every one that applies is shown, from highest priority to lowest.
+- **Items and tips** add up: every one that applies is shown, from highest priority to lowest. If a rule holds real items, they are also added to the build (see "Extra items for this draft").
 - **Pick choices** add up too: each bonus or penalty that applies changes the champion's score.
 - A rule **with no condition** always applies: it is your default choice.
 - Each recommendation shows **the rule that triggered it**, so you understand why.
@@ -115,6 +115,7 @@ A champion that is banned, or already picked by your team or the enemy, stays in
 They show as soon as your champion is picked or hovered: summoner spells, rune page, build, then "Items and adjustments" and "Game plan".
 
 - The build's **skill max order** shows in large, under the summoner spells.
+- **"Extra items for this draft"**, under the build, adds the items of your "Item / adjustment" rules that apply: several healers, lots of CC, too much AP… The build itself doesn't change. There are three reasons at most: first those about the team comps, and your champion's rules before general rules. A faded item is already in your build.
 - **"Why?"** shows the rule that applied, its conditions, its text and the description of the page or build.
 - **"Also possible"** lists the other rules that apply. Clicking one replaces the rules' choice on screen, and it is the one that will be sent. "↺ Rules' choice" goes back.
 - **"Provisional"**: the draft isn't finished (your champion isn't locked in, allies or enemies are missing). Results can still change. Matchup rules wait until your lane opponent is known.
@@ -125,6 +126,7 @@ They show as soon as your champion is picked or hovered: summoner spells, rune p
 Click **"Send to client"**, or press **Ctrl + Enter** (except while you are typing). The button shows "Sent ✓" when everything went through.
 
 - Scrybe updates its "Grimoire" rune page, its "Grimoire – …" item set for that champion, and your spells. It touches nothing else.
+- In the shop, "Extra items for this draft" each get their own block, named after the rule, just before the situational items.
 - The **"Send"** button of each block applies only that part (spells, runes or build).
 - If the recommendations change after you send them (a new lane opponent, for example), Scrybe tells you, and **"Send again"** updates what changed.
 - If the rune page is incomplete, Scrybe still sends it and tells you how many runes are missing: **finish it in the client before champion select ends**.
@@ -160,6 +162,9 @@ The champions you play. Scrybe suggests picks only among them.
 - A rule that applies to the current draft is **outlined**.
 - Each rule can be edited, duplicated or deleted.
 
+### Items mentioned in your texts
+If some "Item / adjustment" rules mention items without holding them, a banner offers **"Choose the items"**. Scrybe finds the items in the texts and ticks the ones that are advised; read the list again, especially general rules, which count for all your champions. Nothing changes before "Save these choices". A rule you have already reviewed is not offered again.
+
 ### The rule editor
 "New rule" opens the editor:
 
@@ -168,6 +173,7 @@ The champions you play. Scrybe suggests picks only among them.
 - **Priority (higher wins)**.
 - **Conditions (all must be true)**: "Add condition", then choose its type and values (lane, tag, champions, comparison and number).
 - **Effect**: depending on the effect, choose the two spells, the rune page or build to use, or the bonus (for example 2 or -3).
+- **Items to add to the build** ("Item / adjustment" effect): those shown under the build and sent to the client when the rule applies.
 - **Text**: the explanation, item or tip to show.
 
 A line at the bottom tells you whether the rule applies to the current draft while you edit it. Handy with the demo.
@@ -244,13 +250,13 @@ Careful: a general rule with a higher priority beats your champion's rule. Examp
 ### Recipe 3: lots of AD on the enemy team, an armor item
 - **Situation**: the enemy team deals almost only physical damage.
 - **Conditions**: "Enemy damage share (%)", AD, ≥ 70. My champion: "All champions".
-- **Effect**: Item / adjustment, "Plated Steelcaps and an early armor item".
+- **Effect**: Item / adjustment, "Plated Steelcaps and an early armor item". Items to add: Plated Steelcaps.
 - **Priority**: 2. Items add up: no conflict with the AP rule.
 
 ### Recipe 4: lots of CC, tenacity
 - **Situation**: three or more heavy crowd controls on the enemy team.
 - **Conditions**: "Number of enemies with the tag…" Heavy CC, ≥ 3.
-- **Effect**: Item / adjustment, "Mercury's Treads for the tenacity".
+- **Effect**: Item / adjustment, "Mercury's Treads for the tenacity". Items to add: Mercury's Treads.
 - **Priority**: 2. Bot lane variant: a Summoner spells effect with Cleanse, and the condition "My lane is…" Bot.
 
 ### Recipe 5: spells against an all-in duelist

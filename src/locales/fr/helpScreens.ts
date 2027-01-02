@@ -28,6 +28,8 @@ export const helpScreens = {
     'Toutes les conditions doivent être vraies en même temps pour que la règle s’applique. Sans condition, la règle s’applique toujours : c’est ton choix par défaut.',
   'help.screen.kind':
     'L’effet dit ce que la règle propose : des sorts d’invocateur, une de tes pages de runes, un de tes builds, un objet à ajuster, un conseil de jeu, ou un bonus ou malus au classement d’un pick de ton pool.',
+  'help.screen.ruleItems':
+    'Quand la règle s’applique, ces objets s’affichent sous le build et partent dans le client, dans un bloc au nom de la règle. Le texte, lui, reste un conseil affiché dans la draft.',
   'help.screen.ruleSet':
     'Une règle de runes ou de build pointe vers une page ou un build que tu as créé dans l’onglet « Runes et builds ». Seuls ceux du même champion, ou pour tous les champions, sont proposés.',
 

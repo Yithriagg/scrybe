@@ -17,6 +17,7 @@
     type Choice,
     type Recommendations,
   } from '../engine/recommend';
+  import { situational } from '../engine/situational';
   import { conditionText, spellsText, type Names } from '../lib/describe';
   import { draft, type PickKind } from '../lib/draft.svelte';
   import { gameData } from '../lib/gameData.svelte';
@@ -85,6 +86,11 @@
   const label = (kind: PickKind, rule: Rule) =>
     kind === 'sorts' ? spellsText(rule, names) : (setOf(rule)?.name ?? rule.name);
 
+  /** Items that the draft calls for on top of the build shown. */
+  const extra = $derived(
+    situational(recos.items, setOf(builds.rule), (id) => gameData.items.get(id)?.shop ?? false),
+  );
+
   type Part = build.Part;
 
   /** The skill order of the build shown, next to the summoner spells. */
@@ -97,7 +103,7 @@
   const now = $derived.by(() => {
     const out: build.Sent = {};
     if (!build.isProblem(runesToSend)) out.runes = JSON.stringify(runesToSend);
-    const set = championKey ? build.itemSet(setOf(builds.rule), championKey) : null;
+    const set = championKey ? build.itemSet(setOf(builds.rule), championKey, extra) : null;
     if (set && !build.isProblem(set)) {
       out.itemSet = JSON.stringify({ ...set, skipped: undefined });
     }
@@ -129,7 +135,7 @@
     }
     if (parts.includes('itemSet')) {
       const set = championKey
-        ? build.itemSet(setOf(builds.rule), championKey)
+        ? build.itemSet(setOf(builds.rule), championKey, extra)
         : { problem: t('draft.recos.unknownChampion') };
       if (build.isProblem(set)) {
         notes.push({ ok: false, text: t('draft.recos.itemSetProblem', { problem: set.problem }) });
@@ -374,6 +380,39 @@
             {#if set}<SetDetail {set} skills={false} />{/if}
             {#if group.kind === 'runes' && missing}
               <p class="warn-text small">{t('draft.recos.missingRunes', { count: missing })}</p>
+            {/if}
+            {#if group.kind === 'build' && extra.length}
+              <div class="extra">
+                <h4>{t('draft.recos.extra')} <HelpTip text={t('help.tip.extra')} /></h4>
+                <ul>
+                  {#each extra as { rule: reason, items } (reason.id)}
+                    <li title={reason.text}>
+                      <span>{reason.name}</span>
+                      <span class="extra-items">
+                        {#each items as { id, inBuild } (id)}
+                          {@const item = gameData.items.get(id)}
+                          {#if item}
+                            {@const label = inBuild
+                              ? t('draft.recos.extraInBuild', { item: item.name })
+                              : item.name}
+                            <img
+                              src={item.icon}
+                              alt={label}
+                              title={label}
+                              width="34"
+                              height="34"
+                              class:in-build={inBuild}
+                            />
+                          {/if}
+                        {/each}
+                        {#if items.every((item) => item.inBuild)}
+                          <small class="muted">{t('draft.recos.extraAllInBuild')}</small>
+                        {/if}
+                      </span>
+                    </li>
+                  {/each}
+                </ul>
+              </div>
             {/if}
             {@render alternatives(group.kind as PickKind, group.choice)}
             {@render why(rule, set)}
@@ -653,6 +692,54 @@
     border-color: var(--accent);
     color: var(--accent);
     font-size: 20px;
+  }
+
+  .extra {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .extra h4 {
+    margin: 0 0 8px;
+    color: var(--warn);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .extra ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .extra li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  .extra-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .extra img {
+    display: block;
+    border: 1px solid var(--warn);
+    border-radius: 2px;
+  }
+
+  .extra img.in-build {
+    border-color: var(--line);
+    opacity: 0.45;
   }
 
   .outdated {

@@ -9,6 +9,7 @@ import {
   LANES,
   VERSION,
   emptyData,
+  isItemId,
   newId,
   type AnySet,
   type ChampionData,
@@ -69,6 +70,7 @@ function rule(raw: unknown): Rule | null {
     set: isStr,
     spells: (s) => numbers(s).length === 2,
     bonus: isNum,
+    items: Array.isArray,
     text: isStr,
     source: isStr,
     origin: isStr,
@@ -79,6 +81,7 @@ function rule(raw: unknown): Rule | null {
     name: isStr(raw.name) ? raw.name : '',
     prio: isNum(raw.prio) ? raw.prio : 1,
     conds,
+    ...(clean.items !== undefined && { items: strings(clean.items).filter(isItemId) }),
   } as unknown as Rule;
 }
 

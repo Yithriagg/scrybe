@@ -21,6 +21,7 @@ Ce que je veux :
    - `language` : `"fr"`.
    - Une page de runes ou un build par variante décrite dans le guide, avec `source` (page ou passage).
    - Une règle par situation, avec la priorité conseillée dans `FORMAT.fr.md`, et une règle par défaut (sans condition, priorité 1) pour les runes, le build et les sorts.
+   - Les objets à prendre selon la composition adverse ou alliée en règles `item`, avec les objets eux-mêmes dans `items`.
    - Les conseils sur le déroulé de la partie en règles `tip`.
    - Les noms officiels des champions, objets, runes et sorts, en français de préférence (l'anglais est accepté).
    - Les codes de tags existants ; un nouveau tag seulement si le guide en a vraiment besoin.

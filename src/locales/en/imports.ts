@@ -61,6 +61,7 @@ export const imports: Record<keyof typeof fr, Message> = {
   'imports.pack.issuesNote': 'Import: {issues}.',
   'imports.pack.issueSeparator': '; ',
   'imports.pack.buildNoId': 'build without a valid "id" or without a "name"',
+  'imports.pack.unknownRuleItems': 'unrecognized items, left out (the text is kept): {names}',
   'imports.pack.unknownItems': 'unrecognized items, kept as text (not sent to the client): {names}',
   'imports.pack.ruleNoId': 'rule without a valid "id" or without a "name"',
   'imports.pack.unknownKind': 'unknown type "{kind}" (runes, build, spells, item, tip or pick)',

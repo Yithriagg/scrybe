@@ -172,9 +172,23 @@ Selon `kind` :
 | `runes` | `runePage` : l'`id` d'une page de ce pack | recommande cette page |
 | `build` | `build` : l'`id` d'un build de ce pack | recommande ce build |
 | `spells` | `spells` : deux sorts différents | recommande ces sorts (Saut éclair est placé sur la touche choisie par l'utilisateur) |
-| `item` | `text` | ajustement d'objet affiché quand la règle s'applique |
+| `item` | `text`, et si possible `items` : une liste d'objets | affiche le texte ; ajoute ces objets au build, dans l'app et dans le client |
 | `tip` | `text` | conseil affiché quand la règle s'applique |
 | `pick` | `bonus` : nombre, négatif possible | modifie le score du champion dans « Quel champion jouer ? » |
+
+Mets dans `items` les objets que le texte conseille vraiment dans cette situation, pas ceux qu'il déconseille :
+
+```json
+{
+  "id": "soins-en-face",
+  "champion": "Dr. Mundo",
+  "name": "Plusieurs soins en face",
+  "kind": "item",
+  "when": [{ "type": "enemyCount", "tag": "HL", "op": ">=", "count": 2 }],
+  "items": ["Cotte épineuse"],
+  "text": "L'anti-soin habituel de Mundo."
+}
+```
 
 **Priorités conseillées** : 1 pour le choix par défaut (sans condition), 2 à 3 pour une situation générale (tags), 4 à 5 pour un adversaire précis.
 

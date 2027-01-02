@@ -415,6 +415,10 @@
         "bonus": {
           "type": "number"
         },
+        "items": {
+          "$ref": "#/definitions/items",
+          "description": "Règle item : objets à ajouter au build quand la règle s'applique."
+        },
         "text": {
           "$ref": "#/definitions/text"
         },

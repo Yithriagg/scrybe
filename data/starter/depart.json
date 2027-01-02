@@ -2197,6 +2197,9 @@
           "damage": "AP"
         }
       ],
+      "items": [
+        "3111"
+      ],
       "text": "Sandales de Mercure + un objet de résistance magique tôt (Force de la nature, Visage spirituel, Rookern kaénique)."
     },
     {
@@ -2213,6 +2216,7 @@
           "count": 2
         }
       ],
+      "items": [],
       "text": "Anti-heal tôt : Marque du bourreau puis Épée dentelée chimico-punk."
     },
     {
@@ -2228,6 +2232,9 @@
           "op": ">=",
           "count": 3
         }
+      ],
+      "items": [
+        "3111"
       ],
       "text": "Sandales de Mercure pour la ténacité."
     },
@@ -2245,6 +2252,9 @@
           "damage": "AD"
         }
       ],
+      "items": [
+        "3047"
+      ],
       "text": "Coques en acier et un objet d'armure tôt."
     },
     {
@@ -2261,6 +2271,7 @@
           "count": 2
         }
       ],
+      "items": [],
       "text": "En build létalité : Crochet de serpent réduit leurs boucliers."
     },
     {

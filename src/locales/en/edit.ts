@@ -36,6 +36,16 @@ export const edit: Record<keyof typeof fr, Message> = {
   'edit.rules.new': 'New rule',
   'edit.rules.intro':
     'A rule = conditions (all must be true) and an effect. For summoner spells, runes and the build, the rule with the highest priority wins; on a tie, the champion’s rule comes before general rules, then the one with the most conditions. Items and tips all add up. A rule with no condition is the default choice.',
+  'edit.itemPicks.banner': {
+    one: '{count} rule mentions items in its text. Choose the ones to add to the build and send to the client.',
+    other:
+      '{count} rules mention items in their text. Choose the ones to add to the build and send to the client.',
+  },
+  'edit.itemPicks.open': 'Choose the items',
+  'edit.itemPicks.title': 'Items mentioned in your rules',
+  'edit.itemPicks.intro':
+    'Tick the items each rule should add to the build. Not ticked: those the text seems to advise against or keep for some cases, and those of rules that apply in every game. Read them again. The text of the rules does not change, and you can change this choice later in each rule.',
+  'edit.itemPicks.save': 'Save these choices',
   'edit.rules.searchPlaceholder': 'Search names and texts…',
   'edit.rules.searchLabel': 'Search rules',
   'edit.rules.generalRules': 'General rules',
@@ -78,6 +88,8 @@ export const edit: Record<keyof typeof fr, Message> = {
   'edit.ruleEditor.bonus': 'Ranking bonus or penalty (e.g. 2 or -3)',
   'edit.ruleEditor.pickHint':
     'For a pick choice, “My champion” is the pool champion being evaluated.',
+  'edit.ruleEditor.items': 'Items to add to the build',
+  'edit.ruleEditor.addItem': 'Add an item to the rule',
   'edit.ruleEditor.text': 'Text (explanation, item, tip)',
   'edit.ruleEditor.applies': 'This rule applies to the current draft.',
   'edit.ruleEditor.notApplies': 'This rule doesn’t apply to the current draft.',

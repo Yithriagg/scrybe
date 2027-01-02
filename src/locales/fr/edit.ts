@@ -30,6 +30,16 @@ export const edit = {
   'edit.rules.new': 'Nouvelle règle',
   'edit.rules.intro':
     'Une règle = des conditions (toutes doivent être vraies) et un effet. Pour les sorts, les runes et le build, la règle de plus forte priorité gagne ; à égalité, celle du champion passe avant les règles générales, puis celle qui a le plus de conditions. Les objets et les conseils s’ajoutent tous. Une règle sans condition sert de choix par défaut.',
+  'edit.itemPicks.banner': {
+    one: '{count} règle cite des objets dans son texte. Choisis ceux à ajouter au build et à envoyer au client.',
+    other:
+      '{count} règles citent des objets dans leur texte. Choisis ceux à ajouter au build et à envoyer au client.',
+  },
+  'edit.itemPicks.open': 'Choisir les objets',
+  'edit.itemPicks.title': 'Objets cités dans tes règles',
+  'edit.itemPicks.intro':
+    'Coche les objets que chaque règle doit ajouter au build. Ne sont pas cochés : ceux que le texte semble déconseiller ou réserver à certains cas, et ceux des règles valables à chaque partie. Relis-les. Le texte des règles ne change pas, et tu pourras modifier ce choix dans chaque règle.',
+  'edit.itemPicks.save': 'Enregistrer ces choix',
   'edit.rules.searchPlaceholder': 'Rechercher dans les noms et textes…',
   'edit.rules.searchLabel': 'Rechercher une règle',
   'edit.rules.generalRules': 'Règles générales',
@@ -75,6 +85,8 @@ export const edit = {
   'edit.ruleEditor.bonus': 'Bonus ou malus au classement (ex. 2 ou -3)',
   'edit.ruleEditor.pickHint':
     'Pour un choix de pick, « Mon champion » est le champion du pool évalué.',
+  'edit.ruleEditor.items': 'Objets à ajouter au build',
+  'edit.ruleEditor.addItem': 'Ajouter un objet à la règle',
   'edit.ruleEditor.text': 'Texte (explication, objet, conseil)',
   'edit.ruleEditor.applies': 'Cette règle s’applique à la draft actuelle.',
   'edit.ruleEditor.notApplies': 'Cette règle ne s’applique pas à la draft actuelle.',

@@ -105,6 +105,8 @@ export interface PackRule {
   build?: string;
   spells?: Ref[];
   bonus?: number;
+  /** item: the items to add to the build. */
+  items?: Ref[];
   text?: string;
   source?: string;
 }
@@ -591,6 +593,14 @@ export function readPack(
       skip(where, t('imports.pack.textNeeded'));
       continue;
     }
+    if (kind === 'item' && Array.isArray(r.items)) {
+      const refs = r.items.filter(isRef);
+      const ids = refs.map((ref) => lookup.item(ref));
+      const unknown = refs.filter((_, i) => !ids[i]);
+      if (unknown.length)
+        warn(where, t('imports.pack.unknownRuleItems', { names: unknown.join(', ') }));
+      rule.items = [...new Set(ids.filter((id): id is string => !!id))];
+    }
     if (text(r.text)) rule.text = text(r.text);
     if (text(r.source, 300)) rule.source = text(r.source, 300);
     ruleIds.add(r.id);
@@ -914,6 +924,7 @@ export function exportPack(
       }
       if (r.spells) out.spells = [...r.spells];
       if (r.kind === 'pick') out.bonus = r.bonus ?? 0;
+      if (r.kind === 'item' && r.items) out.items = [...r.items];
       if (r.text) out.text = r.text;
       if (r.source) out.source = r.source;
       return [out];

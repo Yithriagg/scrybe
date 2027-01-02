@@ -20,6 +20,7 @@ What I want:
    - `id`: `<champion>-<author>` in lower case with hyphens; `title`, `author`, `source` and `patch` from the guide; `language`: `"en"`.
    - One rune page or build per variant described in the guide, with `source` (page or passage).
    - One rule per situation, with the priority advised in `FORMAT.en.md`, and one default rule (no condition, priority 1) for runes, build and summoner spells.
+   - Items to buy depending on the enemy or ally comp as `item` rules, with the items themselves in `items`.
    - Advice about how the game unfolds as `tip` rules.
    - The official names of champions, items, runes and spells, in English (French is accepted too).
    - The existing tag codes; a new tag only if the guide really needs one.

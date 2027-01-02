@@ -91,6 +91,7 @@ interface Rule {
   kind: RuleKind;
   set?: string;                 // runes/build: id of a RuneSet/BuildSet
   spells?: [number, number];    // sorts: two summoner spell ids
+  items?: string[];             // item (app only): item ids added to the build; [] = reviewed, none; absent = never reviewed
   bonus?: number;               // pick: score bonus (can be negative)
   text?: string;                // explanation / item advice / tip (French, user-written)
   source?: string;              // where the rule comes from, e.g. "Guide Yorick de Kampsycho, p. 152" (shown in the editor)
@@ -233,6 +234,8 @@ In the app (`src/engine/rules.ts`), `opp_is` and `e_has` compare Data Dragon ids
    - `sorts`, `runes`, `build`: the **first** rule wins. The others are shown as "Aussi possible".
    - `item`, `conseil`: **all** are shown, in sorted order.
    - `pick`: used only in pick scoring (section 6).
+   - **Extra items** (`src/engine/situational.ts`, agreed with the user, January 2027): `item` rules that hold `items` also add them to the chosen build, which is never changed. Rules about the teams (`e_has`, `e_count`, `a_count`, `e_dmg`, `a_dmg`) come first, the champion's before the general ones. A general rule is left out when a rule of the champion that applies has the same subject (same condition type, tag or damage, and comparison). At most three rules with something new; an item is listed once, marked when it is already in the start, core or boots, and hidden when no longer sold.
+   - Older rules only name items in their text. The "Règles" tab finds those names (both languages) and the user ticks them once; items the text seems to advise against, and those of rules that do not depend on the draft, are not ticked.
 4. Every recommendation shows **why**: the rule name and its conditions in French.
 5. If no rule of a kind applies, show a hint to add a default rule (no conditions) for that champion.
 6. In the app (`src/engine/recommend.ts`), summoner spells are shown on their keys: Flash on the Flash key from the settings, the other spell on the other key; without Flash the rule's order is kept.
@@ -276,7 +279,7 @@ All through a single **"Appliquer dans le client"** button. Each part (runes, it
   - `name: "Grimoire"`, `primaryStyleId: p`, `subStyleId: s`;
   - `selectedPerkIds: [key, pr[0], pr[1], pr[2], sr[0], sr[1], sh[0], sh[1], sh[2]]`, `current: true`.
   - Reuse the existing "Grimoire" page (update it) if present. Otherwise create it. If the page limit is reached, ask the user which page to replace.
-- **Item set** → an LCU item set titled `Grimoire – {build name}`, `associatedChampions: [championKey]`, `associatedMaps: [11]`. Blocks in this order, titled in the interface language: "Départ", "Core", "Bottes", "Situationnels" in French, "Starting items", "Core", "Boots", "Situational" in English. Empty blocks are left out. Free-text entries are skipped, with a warning. Replace only sets whose title starts with `Grimoire – ` for that champion.
+- **Item set** → an LCU item set titled `Grimoire – {build name}`, `associatedChampions: [championKey]`, `associatedMaps: [11]`. Blocks in this order, titled in the interface language: "Départ", "Core", "Bottes", "Situationnels" in French, "Starting items", "Core", "Boots", "Situational" in English. Extra items (§5) get one block per rule, titled with the rule name, before "Situationnels", without the items already in the build. Empty blocks are left out. Free-text entries are skipped, with a warning. Replace only sets whose title starts with `Grimoire – ` for that champion.
 - **Spells** → `spell1Id` (D) and `spell2Id` (F). If one of the two spells is Flash (4), put it on the key configured in settings (default F). The other spell takes the other key.
 - After applying, re-read the client state and confirm in the UI what was applied.
 

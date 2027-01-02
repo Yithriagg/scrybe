@@ -2197,6 +2197,9 @@
           "damage": "AP"
         }
       ],
+      "items": [
+        "3111"
+      ],
       "text": "Mercury's Treads + an early magic resist item (Force of Nature, Spirit Visage, Kaenic Rookern)."
     },
     {
@@ -2213,6 +2216,7 @@
           "count": 2
         }
       ],
+      "items": [],
       "text": "Early anti-heal: Executioner's Calling, then Chempunk Chainsword."
     },
     {
@@ -2228,6 +2232,9 @@
           "op": ">=",
           "count": 3
         }
+      ],
+      "items": [
+        "3111"
       ],
       "text": "Mercury's Treads for the tenacity."
     },
@@ -2245,6 +2252,9 @@
           "damage": "AD"
         }
       ],
+      "items": [
+        "3047"
+      ],
       "text": "Plated Steelcaps and an early armor item."
     },
     {
@@ -2261,6 +2271,7 @@
           "count": 2
         }
       ],
+      "items": [],
       "text": "In a lethality build: Serpent's Fang cuts down their shields."
     },
     {

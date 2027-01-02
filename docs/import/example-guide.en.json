@@ -110,6 +110,7 @@
       "kind": "item",
       "priority": 2,
       "when": [{ "type": "enemyCount", "tag": "HL", "op": ">=", "count": 2 }],
+      "items": ["Thornmail"],
       "text": "Thornmail as your second item.",
       "source": "Items section"
     },

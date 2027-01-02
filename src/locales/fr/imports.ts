@@ -62,6 +62,7 @@ export const imports = {
   'imports.pack.issuesNote': 'Import : {issues}.',
   'imports.pack.issueSeparator': ' ; ',
   'imports.pack.buildNoId': 'build sans « id » valide ou sans « name »',
+  'imports.pack.unknownRuleItems': 'objets non reconnus, ignorés (le texte est gardé) : {names}',
   'imports.pack.unknownItems':
     'objets non reconnus, gardés en texte (non envoyés au client) : {names}',
   'imports.pack.ruleNoId': 'règle sans « id » valide ou sans « name »',

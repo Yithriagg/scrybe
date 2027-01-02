@@ -166,6 +166,11 @@ export interface Rule {
   set?: string;
   /** sorts: two summoner spell ids. */
   spells?: [number, number];
+  /**
+   * item: ids of the items to add to the build, shown and sent to the client. Empty once the user
+   * said that the text names none; absent when nobody looked yet.
+   */
+  items?: string[];
   /** pick: score bonus, can be negative. */
   bonus?: number;
   text?: string;

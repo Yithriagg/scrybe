@@ -172,9 +172,23 @@ Depending on `kind`:
 | `runes` | `runePage`: the `id` of a page in this pack | recommends this page |
 | `build` | `build`: the `id` of a build in this pack | recommends this build |
 | `spells` | `spells`: two different summoner spells | recommends these spells (Flash goes on the key the user chose) |
-| `item` | `text` | item adjustment shown when the rule applies |
+| `item` | `text`, and `items` when possible: a list of items | shows the text; adds these items to the build, in the app and in the client |
 | `tip` | `text` | tip shown when the rule applies |
 | `pick` | `bonus`: a number, can be negative | changes the champion's score in "Which champion to play?" |
+
+In `items`, put the items the text really advises in this situation, not those it advises against:
+
+```json
+{
+  "id": "enemy-healing",
+  "champion": "Dr. Mundo",
+  "name": "Several healers on the enemy team",
+  "kind": "item",
+  "when": [{ "type": "enemyCount", "tag": "HL", "op": ">=", "count": 2 }],
+  "items": ["Thornmail"],
+  "text": "Mundo's usual anti-heal."
+}
+```
 
 **Advised priorities**: 1 for the default choice (no condition), 2 to 3 for a general situation (tags), 4 to 5 for a specific opponent.
 
