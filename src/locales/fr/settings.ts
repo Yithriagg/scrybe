@@ -47,6 +47,31 @@ export const settings = {
   'settings.journal.export': 'Exporter le journal',
   'settings.journal.exported': 'Journal enregistré : {path}',
   'settings.journal.exportFailed': 'Impossible d’enregistrer le journal : {error}',
+  'settings.news.title': 'Nouveautés',
+  'settings.news.version': 'Version {version}',
+  'settings.news.close': 'C’est noté',
+  'settings.news.open': 'Voir les nouveautés',
+  'settings.news.091.items':
+    'Objets selon la draft : sous le build, Scrybe ajoute des objets selon la compo des deux équipes et les envoie dans le client. Pour tes règles existantes, commence par « Choisir les objets » dans l’onglet Règles.',
+  'settings.news.091.bans':
+    'Bans conseillés : avant les picks, les adversaires de lane les plus durs pour ton pool, d’après tes règles de pick.',
+  'settings.news.091.lanes':
+    'Échanger deux lanes est plus simple, et Scrybe te demande de confirmer ton adversaire de lane. Dans ton pool, les champions bannis ou déjà pris passent en gris.',
+  'settings.news.091.resend':
+    'Si les recommandations changent après ton envoi, « Renvoyer » met à jour ce qui a changé.',
+  'settings.news.091.runes':
+    'Une page de runes incomplète s’envoie quand même : tu la finis dans le client.',
+  'settings.news.091.skills':
+    'L’ordre de max des compétences s’affiche en grand, sous les sorts d’invocateur.',
+  'settings.news.091.copy':
+    'Scrybe te rappelle de temps en temps d’exporter une copie de tes données.',
+  'settings.copy.title': 'Pense à exporter une copie de tes données.',
+  'settings.copy.none':
+    'Tu n’en as pas encore fait. Désinstaller Scrybe efface tes données et leurs sauvegardes : une copie dans tes téléchargements les protège.',
+  'settings.copy.old':
+    'La dernière date du {date}, et tes données ont changé depuis. Désinstaller Scrybe les efface, sauvegardes comprises.',
+  'settings.copy.later': 'Plus tard',
+  'settings.copy.never': 'Ne plus me le rappeler',
   'settings.about.title': 'À propos',
   'settings.about.tagline': '{app}, ton coach de draft.',
   'settings.about.version': 'Version {version}.',

@@ -123,6 +123,8 @@ interface Settings {
   flashKey: 'D' | 'F';          // default 'F'
   lang?: 'fr' | 'en';           // app only (phase 10): absent until the user picks a language
   onboarding?: { done: string[]; hidden: boolean; skipped?: string[] };   // app only (phase 11), §9
+  seenVersion?: string;         // app only: last version whose news was read, §9
+  copy?: { last?: string; content?: string; remindAt: string; off?: boolean };   // app only: exported copy and its reminder, §9
 }
 ```
 
@@ -349,6 +351,8 @@ As built (`src/engine/sources.ts`, `src-tauri/src/sources.rs`): one "Sources" wi
 4. **Runes et builds**: list. The rune editor works like the client (tree, keystone, rows, secondary with 2 runes on different rows, shards). The build editor has the 4 item lists with autocomplete, reorder and remove.
 5. **Mon pool**: add, remove, mastery level.
 6. **Paramètres** (new in the app; the client connection status is in the header): sections "Préférences" (language, Flash key), "Guides et packs" (import a guide, a pack, the prototype export or a full copy of the data; export or remove a pack), "Mes données" (export a copy, restore a backup), "Données du jeu" (Data Dragon version and refresh), "Journal de débogage" (export) and "À propos".
+   - **Nouveautés** (`src/engine/news.ts`): a window lists the changes since the last version read, once after an update, never during a champion select nor for a new user. Data without `seenVersion` comes from 0.9.0. "Voir les nouveautés" shows them again.
+   - **Copy reminder** (`src/engine/copyReminder.ts`): uninstalling the Store version deletes the data, so a banner asks for an exported copy 7 days after the first launch, then 30 days after each export, only if the data has changed (fingerprint). It can be put off for 7 days or turned off.
 7. **Aide** (phase 11), the seventh tab:
    - **Premiers pas**: a checklist of five steps (client connected, pool, lanes and tags, Flash key, a first draft), stored in `settings.onboarding = { done, hidden, skipped? }`. The client, pool and draft steps tick themselves (`doneByItself`); every step can be skipped. A fresh start from the starter pack turns it on and shows it on the draft tab; data made before phase 11 has no `onboarding`, so the checklist stays hidden until "Revoir les premiers pas" (Aide or Paramètres).
    - **Démo**: `draft.startDemo()` shows the recorded draft of `fixtures/champ-select-draft-synthetic.json` (`src/lib/demo.ts`), with the user on the first champion of their pool and its first lane. Every push is refused while it is shown, and a real champion select replaces it.

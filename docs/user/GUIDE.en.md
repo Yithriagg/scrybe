@@ -202,7 +202,7 @@ Four item lists: Starting, Core (in order), Boots and Situational, with autocomp
 Import a guide, remove an imported pack, share your rules. See the sections "Importing a guide" and "Sharing packs".
 
 ### My data
-- "Export a copy" saves all your data in your Downloads folder.
+- "Export a copy" saves all your data in your Downloads folder. Scrybe reminds you a week after installing, then a month after each copy if your data has changed. "Later" puts it off for a week, "Don't remind me again" stops the reminders.
 - "View backups" lists the automatic backups, with their reason (start, before an import, before a patch…). "Restore" replaces your data, after confirmation and a new backup.
 - "Start over…" reopens the first launch screen. What you choose there replaces all your data, after a backup.
 
@@ -213,7 +213,7 @@ Champion, item, rune and spell names and icons come from Riot Data Dragon and ar
 The log holds what Scrybe received from the client. "Export log" saves it in your Downloads folder. Player names and IDs are masked in it.
 
 ### About
-The app's name and version. Give this version when you report a problem.
+The app's name and version. Give this version when you report a problem. "See what's new" reopens the list of changes, shown once after each update.
 
 ## Help
 The Help tab gathers the getting started list, the guided tours of each screen, this guide with a search, and the "Export log" button ("Something wrong?").

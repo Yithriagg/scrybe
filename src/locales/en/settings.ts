@@ -48,6 +48,28 @@ export const settings: Record<keyof typeof fr, Message> = {
   'settings.journal.export': 'Export log',
   'settings.journal.exported': 'Log saved: {path}',
   'settings.journal.exportFailed': 'Could not save the log: {error}',
+  'settings.news.title': 'What’s new',
+  'settings.news.version': 'Version {version}',
+  'settings.news.close': 'Got it',
+  'settings.news.open': 'See what’s new',
+  'settings.news.091.items':
+    'Items for the draft: under the build, Scrybe adds items based on both team comps and sends them to the client. For your existing rules, start with “Choose the items” in the Rules tab.',
+  'settings.news.091.bans':
+    'Suggested bans: before the picks, the toughest lane opponents for your pool, based on your pick rules.',
+  'settings.news.091.lanes':
+    'Swapping two lanes is easier, and Scrybe asks you to confirm your lane opponent. In your pool, champions that are banned or already picked turn grey.',
+  'settings.news.091.resend':
+    'If the recommendations change after you send them, “Send again” updates what changed.',
+  'settings.news.091.runes': 'An incomplete rune page is sent anyway: you finish it in the client.',
+  'settings.news.091.skills': 'The skill max order shows in large, under the summoner spells.',
+  'settings.news.091.copy': 'Scrybe reminds you from time to time to export a copy of your data.',
+  'settings.copy.title': 'Remember to export a copy of your data.',
+  'settings.copy.none':
+    'You haven’t made one yet. Uninstalling Scrybe deletes your data and its backups: a copy in your downloads keeps it safe.',
+  'settings.copy.old':
+    'The last one is from {date}, and your data has changed since. Uninstalling Scrybe deletes it, backups included.',
+  'settings.copy.later': 'Later',
+  'settings.copy.never': 'Don’t remind me again',
   'settings.about.title': 'About',
   'settings.about.tagline': '{app}, your draft coach.',
   'settings.about.version': 'Version {version}.',

@@ -34,6 +34,7 @@ const isObj = (x: unknown): x is Raw => typeof x === 'object' && x !== null && !
 const arr = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 const isStr = (x: unknown): x is string => typeof x === 'string';
+const isDate = (x: unknown) => isStr(x) && !Number.isNaN(Date.parse(x));
 const strings = (x: unknown): string[] => [...new Set(arr(x).filter(isStr))];
 const numbers = (x: unknown): number[] => arr(x).filter(isNum);
 /** Absent, or of the right type. */
@@ -118,7 +119,17 @@ function settings(raw: unknown): Settings {
   const s = isObj(raw) ? raw : {};
   const onboarding = s.onboarding;
   return {
-    ...without(s, { lang: (l) => l === 'fr' || l === 'en', onboarding: isObj }),
+    ...without(s, {
+      lang: (l) => l === 'fr' || l === 'en',
+      onboarding: isObj,
+      seenVersion: isStr,
+      copy: (c) =>
+        isObj(c) &&
+        isDate(c.remindAt) &&
+        optional(c.last, isDate) &&
+        optional(c.content, isStr) &&
+        optional(c.off, (off) => typeof off === 'boolean'),
+    }),
     flashKey: s.flashKey === 'D' ? 'D' : 'F',
     ...(isObj(onboarding) && {
       onboarding: {

@@ -248,6 +248,13 @@ export interface Settings {
    * Absent for data made before it existed: the checklist is then hidden.
    */
   onboarding?: { done: string[]; hidden: boolean; skipped?: string[] };
+  /** Last app version whose news the user has read. Absent for data saved by 0.9.0. */
+  seenVersion?: string;
+  /**
+   * Copy of the data exported by the user: date and content of the last one, when to remind them
+   * (ISO dates), and whether they turned the reminder off.
+   */
+  copy?: { last?: string; content?: string; remindAt: string; off?: boolean };
 }
 
 /** A guide or pack imported from a file (PLAN phase 8). */

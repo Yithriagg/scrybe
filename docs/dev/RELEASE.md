@@ -10,7 +10,7 @@ Scrybe will be distributed through the **Microsoft Store** (decided with the use
 
 ## Version number
 
-**Today.** `0.9.0`, in two places:
+**Today.** `0.9.1` on `develop` (`0.9.0` is in the Store), in two places:
 
 - `package.json`, `"version"`. `src-tauri/tauri.conf.json` reads it from there (`"version": "../package.json"`), so the app and its bundle use it.
 - `src-tauri/Cargo.toml`, `version` under `[package]`. The Rust side prints it in the journal (`env!("CARGO_PKG_VERSION")`).
@@ -45,7 +45,7 @@ Smoke test ([dev/msix/smoke.ps1](../../dev/msix/smoke.ps1)): a copy signed with 
 
 1. On `develop`: all checks pass; the user has tested the change with the real client.
 2. If the change alters what the app reads or writes in the client: update the product on the **Riot Developer Portal** first, and [SECURITY.md](../SECURITY.md), [LCU.md](../LCU.md) and the user guides.
-3. Update the version in `package.json` and `src-tauri/Cargo.toml`.
+3. Update the version in `package.json` and `src-tauri/Cargo.toml`, and write its "Nouveautés" in `src/engine/news.ts` and `src/locales/*/settings.ts` (a test fails without an entry for the version).
 4. Update the docs touched by the change (each phase updates them; [PLAN.md](../PLAN.md), phase 12).
 5. Merge into `main` and wait for its checks, which compile the app. When the Rust code or the packaging changed, run the Windows workflow by hand on `main`.
 6. Tag the commit (for example `v0.2.0`), push the tag.

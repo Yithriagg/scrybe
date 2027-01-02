@@ -5,27 +5,14 @@
   import Backups from '../components/Backups.svelte';
   import HelpTip from '../components/HelpTip.svelte';
   import { fromBackend, i18n, t, type Lang, type MessageKey } from '../lib/i18n.svelte';
+  import { dataCopy } from '../lib/dataCopy.svelte';
+  import { news } from '../lib/news.svelte';
   import { onboarding } from '../lib/onboarding.svelte';
   import { userData } from '../lib/userData.svelte';
   import PacksSettings from './PacksSettings.svelte';
   import RecoveryView from './RecoveryView.svelte';
 
-  let dataMessage = $state<{ ok: boolean; text: string } | null>(null);
   let showBackups = $state(false);
-
-  async function exportData() {
-    dataMessage = null;
-    try {
-      await userData.flush();
-      const path = await invoke<string>('export_user_data');
-      dataMessage = { ok: true, text: t('settings.data.exported', { path }) };
-    } catch (error) {
-      dataMessage = {
-        ok: false,
-        text: t('settings.data.exportFailed', { error: fromBackend(String(error)) }),
-      };
-    }
-  }
 
   function setFlash(key: 'D' | 'F') {
     userData.change((d) => {
@@ -122,7 +109,7 @@
       <p class="muted">{t('settings.data.intro')}</p>
       <p class="muted">{t('settings.data.uninstall')}</p>
       <div class="row">
-        <button class="btn" onclick={exportData}>{t('settings.data.export')}</button>
+        <button class="btn" onclick={() => dataCopy.export()}>{t('settings.data.export')}</button>
         <button
           class="btn"
           onclick={() => (showBackups = !showBackups)}
@@ -135,7 +122,7 @@
         </button>
       </div>
       <div role="status">
-        {#if dataMessage}<p class:error={!dataMessage.ok}>{dataMessage.text}</p>{/if}
+        {#if dataCopy.message}<p class:error={!dataCopy.message.ok}>{dataCopy.message.text}</p>{/if}
       </div>
       {#if showBackups}<Backups />{/if}
     </section>
@@ -197,6 +184,7 @@
         {/await}
       </span>
     </p>
+    <button class="btn" onclick={() => news.showAll()}>{t('settings.news.open')}</button>
     <h3>{t('settings.about.privacyTitle')}</h3>
     <p class="muted">{t('settings.about.privacy')}</p>
     <!-- i18n-ignore-start: Riot's legal notice, the official English text, in both languages. -->

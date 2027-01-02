@@ -7,11 +7,15 @@
   import { draft } from './lib/draft.svelte';
   import { gameData } from './lib/gameData.svelte';
   import { lcu } from './lib/lcuStatus.svelte';
+  import { dataCopy } from './lib/dataCopy.svelte';
+  import { news } from './lib/news.svelte';
   import { patch } from './lib/patch.svelte';
   import { userData } from './lib/userData.svelte';
   import DraftView from './views/DraftView.svelte';
   import ChampionsView from './views/ChampionsView.svelte';
   import EmptyView from './views/EmptyView.svelte';
+  import CopyBanner from './views/CopyBanner.svelte';
+  import News from './views/News.svelte';
   import PatchBanner from './views/PatchBanner.svelte';
   import ImportView from './views/ImportView.svelte';
   import PoolView from './views/PoolView.svelte';
@@ -60,6 +64,16 @@
   $effect(() => {
     void [gameData.snapshot, userData.data?.gameVersion];
     void patch.check();
+  });
+
+  // Once the data is there (or known to be missing): news of an update, reminder to make a copy.
+  const hasData = $derived(userData.loaded && !!userData.data);
+  $effect(() => {
+    void [userData.loaded, hasData];
+    untrack(() => {
+      void news.check();
+      dataCopy.check();
+    });
   });
 
   /** Ctrl + 1 to 7 open the tabs, unless a dialog or the tour is open. */
@@ -126,6 +140,7 @@
       {/snippet}
       {#if userData.data && !userData.reimport}
         <PatchBanner />
+        <CopyBanner />
       {/if}
       {#if current === 'settings'}
         <SettingsView />
@@ -156,6 +171,7 @@
 </main>
 
 <Tour />
+<News />
 
 <style>
   .tour-button {

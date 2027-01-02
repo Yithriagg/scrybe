@@ -202,7 +202,7 @@ Quatre listes d'objets : Départ, Core (dans l'ordre), Bottes et Situationnels, 
 Importer un guide, retirer un pack importé, partager tes règles. Voir les parties « Importer un guide » et « Partager des packs ».
 
 ### Mes données
-- « Exporter une copie » enregistre toutes tes données dans ton dossier Téléchargements.
+- « Exporter une copie » enregistre toutes tes données dans ton dossier Téléchargements. Scrybe te le rappelle une semaine après l'installation, puis un mois après chaque copie si tes données ont changé. « Plus tard » repousse d'une semaine, « Ne plus me le rappeler » arrête les rappels.
 - « Voir les sauvegardes » liste les sauvegardes automatiques, avec leur raison (démarrage, avant un import, avant un patch…). « Restaurer » remplace tes données, après confirmation et une nouvelle sauvegarde.
 - « Repartir de zéro… » rouvre l'écran du premier lancement. Ce que tu y choisis remplace toutes tes données, après une sauvegarde.
 
@@ -213,7 +213,7 @@ Les noms et icônes des champions, objets, runes et sorts viennent de Riot Data 
 Le journal contient ce que Scrybe a reçu du client. « Exporter le journal » l'enregistre dans ton dossier Téléchargements. Les noms des joueurs et leurs identifiants y sont masqués.
 
 ### À propos
-Le nom et la version de l'app. Donne cette version quand tu signales un problème.
+Le nom et la version de l'app. Donne cette version quand tu signales un problème. « Voir les nouveautés » rouvre la liste des changements, affichée une fois après chaque mise à jour.
 
 ## Aide
 L'onglet Aide regroupe les premiers pas, les visites guidées de chaque écran, ce guide avec une recherche, et le bouton « Exporter le journal » (« Un problème ? »).
